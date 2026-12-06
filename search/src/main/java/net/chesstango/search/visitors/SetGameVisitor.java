@@ -230,11 +230,6 @@ public class SetGameVisitor implements Visitor {
         nodeMoveSorter.setGame(game);
     }
 
-    @Override
-    public void visit(MoveSorterDebug moveSorterDebug) {
-        moveSorterDebug.setGame(game);
-    }
-
 
     /**
      *

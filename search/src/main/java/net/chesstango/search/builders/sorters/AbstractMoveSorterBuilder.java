@@ -7,6 +7,8 @@ import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparat
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
 import net.chesstango.search.sorters.*;
+import net.chesstango.search.sorters.MoveSorter;
+import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.comparators.MvvLvaComparator;
 import net.chesstango.search.sorters.comparators.PromotionComparator;
 import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;

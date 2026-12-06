@@ -24,9 +24,6 @@ public class MoveSorterDebug implements MoveSorter, Acceptor {
     @Setter
     private DebugNodeTracker debugNodeTracker;
 
-    @Setter
-    private Game game;
-
     @Override
     public void accept(Visitor visitor) {
         visitor.visit(this);

@@ -8,6 +8,7 @@ import net.chesstango.board.moves.containers.MoveContainerReader;
 import net.chesstango.board.moves.containers.MoveToHashMap;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
+import net.chesstango.search.sorters.comparators.MoveComparator;
 
 import java.util.ArrayList;
 import java.util.LinkedList;

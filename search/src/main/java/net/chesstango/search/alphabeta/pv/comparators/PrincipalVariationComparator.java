@@ -8,7 +8,7 @@ import net.chesstango.search.Acceptor;
 import net.chesstango.search.PVMove;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.SearchListener;
-import net.chesstango.search.sorters.MoveComparator;
+import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.SortListener;
 
 import java.util.List;

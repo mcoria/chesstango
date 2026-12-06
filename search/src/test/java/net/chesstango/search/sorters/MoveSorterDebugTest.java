@@ -65,7 +65,6 @@ public class MoveSorterDebugTest {
         theMoves.sort(Comparator.comparing(Move::coordinateEncoding));
 
         // Arrange
-        moveSorterDebug.setGame(game);
         when(nextMock.getOrderedMoves(1)).thenReturn(theMoves);
         when(debugNodeTracker.getCurrentNode()).thenReturn(debugNode);
 
