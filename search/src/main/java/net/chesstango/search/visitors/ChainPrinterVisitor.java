@@ -558,14 +558,6 @@ public class ChainPrinterVisitor implements Visitor {
         nestedChain--;
     }
 
-    private void printGroupSorter(GroupSorter groupSorter) {
-        printChainDownLine();
-        printChainText(" -> GroupSorter");
-        nestedChain++;
-        traverse(groupSorter);
-        nestedChain--;
-    }
-
     ///
     ///
     /// Traverse methods
@@ -599,14 +591,6 @@ public class ChainPrinterVisitor implements Visitor {
         }
     }
 
-    private void traverse(GroupSorter groupSorter) {
-        if (groupSorter instanceof Acceptor acceptor) {
-            acceptor.accept(this);
-        } else {
-            throw new IllegalArgumentException("Unknown group sorter: " + groupSorter.getClass().getSimpleName());
-        }
-    }
-
     private void traverse(AlphaBetaFilter filter) {
         if (filter instanceof Acceptor acceptor) {
             acceptor.accept(this);
@@ -622,15 +606,6 @@ public class ChainPrinterVisitor implements Visitor {
     ///
 
     private void print(Object object, MoveSorter next) {
-        printChainDownLine();
-        printNodeObjectText(object);
-
-        if (next instanceof Acceptor acceptor) {
-            acceptor.accept(this);
-        }
-    }
-
-    private void print(Object object, GroupSorter next) {
         printChainDownLine();
         printNodeObjectText(object);
 
