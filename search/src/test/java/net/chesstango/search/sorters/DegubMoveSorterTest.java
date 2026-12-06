@@ -1,8 +1,6 @@
 package net.chesstango.search.sorters;
 
-import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;
-import net.chesstango.gardel.fen.FEN;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.debug.DebugNodeTracker;
 import net.chesstango.search.alphabeta.debug.model.DebugNode;
@@ -12,11 +10,14 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Comparator;
-import java.util.LinkedList;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -31,51 +32,50 @@ public class DegubMoveSorterTest {
     @Mock
     private DebugNodeTracker debugNodeTracker;
 
-    @Mock
-    private DebugNode debugNode;
-
-
     /**
-     * Tests the accept() method of the MoveSorterDebug class.
-     * Ensures that the accept method properly interacts with a Visitor instance.
-     */
-    @Test
-    void testAccept() {
-        // Arrange
-        Visitor mockVisitor = mock(Visitor.class);
-
-        // Act
-        degubMoveSorter.accept(mockVisitor);
-
-        // Assert
-        verify(mockVisitor).visit(degubMoveSorter);
-    }
-
-    /**
-     * Tests the getOrderedMoves() method of the MoveSorterDebug class.
-     * Ensures that this method delegates sorting to the next MoveSorter and tracks debugging operations.
+     * Tests that the sorter delegates and records moves as they are consumed.
      */
     @Test
     void testGetOrderedMoves() {
-        Game game = Game.from(FEN.START_POSITION);
-        List<Move> theMoves = new LinkedList<>();
-        for (Move move : game.getPossibleMoves()) {
-            theMoves.add(move);
-        }
-        theMoves.sort(Comparator.comparing(Move::coordinateEncoding));
+        DebugNode debugNode = new DebugNode();
+        Move firstMove = mock(Move.class);
+        Move secondMove = mock(Move.class);
+        List<Move> moves = Arrays.asList(firstMove, null, secondMove);
 
-        // Arrange
-        when(nextMock.getOrderedMoves(1)).thenReturn(theMoves);
         when(debugNodeTracker.getCurrentNode()).thenReturn(debugNode);
+        when(nextMock.getOrderedMoves(4)).thenReturn(moves);
+        when(firstMove.coordinateEncoding()).thenReturn("e2e4");
+        when(secondMove.coordinateEncoding()).thenReturn("d2d4");
 
-        // Act
-        Iterable<Move> resultMoves = degubMoveSorter.getOrderedMoves(1);
+        Iterable<Move> orderedMoves = degubMoveSorter.getOrderedMoves(4);
 
-        // Assert
-        assertEquals(theMoves, resultMoves);
+        verify(nextMock).getOrderedMoves(4);
+        assertTrue(debugNode.getSortedMoves().isEmpty());
 
-        verify(nextMock).getOrderedMoves(1);
+        var iterator = orderedMoves.iterator();
+        assertTrue(iterator.hasNext());
+        assertSame(firstMove, iterator.next());
+        assertEquals(List.of("e2e4"), debugNode.getSortedMoves());
 
-        verify(debugNode).setSortedMoves(List.of("a2a3", "a2a4", "b1a3", "b1c3", "b2b3", "b2b4", "c2c3", "c2c4", "d2d3", "d2d4", "e2e3", "e2e4", "f2f3", "f2f4", "g1f3", "g1h3", "g2g3", "g2g4", "h2h3", "h2h4")); // Placeholder for move string via SimpleMoveEncoder
+        assertTrue(iterator.hasNext());
+        assertNull(iterator.next());
+        assertEquals(List.of("e2e4"), debugNode.getSortedMoves());
+
+        assertTrue(iterator.hasNext());
+        assertSame(secondMove, iterator.next());
+        assertEquals(List.of("e2e4", "d2d4"), debugNode.getSortedMoves());
+        assertFalse(iterator.hasNext());
+
+        verify(firstMove).coordinateEncoding();
+        verify(secondMove).coordinateEncoding();
+    }
+
+    @Test
+    void testAccept() {
+        Visitor mockVisitor = mock(Visitor.class);
+
+        degubMoveSorter.accept(mockVisitor);
+
+        verify(mockVisitor).visit(degubMoveSorter);
     }
 }
