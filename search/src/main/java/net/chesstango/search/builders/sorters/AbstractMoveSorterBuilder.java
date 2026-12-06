@@ -53,7 +53,7 @@ public abstract class AbstractMoveSorterBuilder implements MoveSorterBuilder {
             MoveSorter currentSorter = chain.get(i);
             MoveSorter next = chain.get(i + 1);
             switch (currentSorter) {
-                case DegubMoveSorter degubMoveSorter -> degubMoveSorter.setNext(next);
+                case DebugMoveSorter debugMoveSorter -> debugMoveSorter.setNext(next);
 
                 case RootMoveSorter rootMoveSorter -> {}
 

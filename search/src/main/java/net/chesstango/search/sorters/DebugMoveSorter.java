@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * @author Mauricio Coria
  */
-public class DegubMoveSorter implements MoveSorter, Acceptor {
+public class DebugMoveSorter implements MoveSorter, Acceptor {
 
     @Setter
     @Getter

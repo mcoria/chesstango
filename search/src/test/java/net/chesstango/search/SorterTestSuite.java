@@ -21,7 +21,7 @@ import org.junit.platform.suite.api.Suite;
         /**
          * Debug
          */
-        DegubMoveSorterTest.class,
+        DebugMoveSorterTest.class,
         TTableComparatorHeadDebugTest.class,
         TTableComparatorTailDebugTest.class,
         EvaluatorCacheDebugTest.class,

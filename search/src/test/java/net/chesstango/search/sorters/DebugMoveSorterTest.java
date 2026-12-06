@@ -21,10 +21,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class DegubMoveSorterTest {
+public class DebugMoveSorterTest {
 
     @InjectMocks
-    private DegubMoveSorter degubMoveSorter;
+    private DebugMoveSorter debugMoveSorter;
 
     @Mock
     private MoveSorter nextMock;
@@ -47,7 +47,7 @@ public class DegubMoveSorterTest {
         when(firstMove.coordinateEncoding()).thenReturn("e2e4");
         when(secondMove.coordinateEncoding()).thenReturn("d2d4");
 
-        Iterable<Move> orderedMoves = degubMoveSorter.getOrderedMoves(4);
+        Iterable<Move> orderedMoves = debugMoveSorter.getOrderedMoves(4);
 
         verify(nextMock).getOrderedMoves(4);
         assertTrue(debugNode.getSortedMoves().isEmpty());
@@ -74,8 +74,8 @@ public class DegubMoveSorterTest {
     void testAccept() {
         Visitor mockVisitor = mock(Visitor.class);
 
-        degubMoveSorter.accept(mockVisitor);
+        debugMoveSorter.accept(mockVisitor);
 
-        verify(mockVisitor).visit(degubMoveSorter);
+        verify(mockVisitor).visit(debugMoveSorter);
     }
 }

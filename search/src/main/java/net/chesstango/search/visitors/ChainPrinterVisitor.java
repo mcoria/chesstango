@@ -330,8 +330,8 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
-    public void visit(DegubMoveSorter degubMoveSorter) {
-        print(degubMoveSorter, degubMoveSorter.getNext());
+    public void visit(DebugMoveSorter debugMoveSorter) {
+        print(debugMoveSorter, debugMoveSorter.getNext());
     }
 
 
