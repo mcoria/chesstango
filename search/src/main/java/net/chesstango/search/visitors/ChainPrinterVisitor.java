@@ -23,7 +23,6 @@ import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
-import net.chesstango.search.alphabeta.pv.groupsorters.PrincipalVariationGroup;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
@@ -45,7 +44,6 @@ import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.groupsorters.CatchAllSortGroup;
 
 import java.io.PrintStream;
 import java.util.HashMap;
@@ -480,21 +478,6 @@ public class ChainPrinterVisitor implements Visitor {
     public void visit(DefaultMoveComparator defaultMoveComparator) {
         printChainDownLine();
         printNodeObjectText(defaultMoveComparator);
-    }
-
-    /**
-     *
-     * GroupSorters
-     */
-    @Override
-    public void visit(PrincipalVariationGroup principalVariationGroup) {
-        print(principalVariationGroup, principalVariationGroup.getNext());
-    }
-
-    @Override
-    public void visit(CatchAllSortGroup catchAllGroup) {
-        printChainDownLine();
-        printNodeObjectText(catchAllGroup);
     }
 
     /**

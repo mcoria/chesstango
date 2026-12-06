@@ -27,7 +27,6 @@ import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
-import net.chesstango.search.alphabeta.pv.groupsorters.PrincipalVariationGroup;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationBest;
@@ -62,7 +61,6 @@ import net.chesstango.search.sorters.MoveSorterDebug;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.groupsorters.CatchAllSortGroup;
 
 /**
  * @author Mauricio Coria
@@ -361,15 +359,5 @@ public interface Visitor {
     }
 
     default void visit(DepthCollector maxRegularDepth) {
-    }
-
-    /**
-     *
-     * GroupSorter elements
-     */
-    default void visit(CatchAllSortGroup catchAllGroup) {
-    }
-
-    default void visit(PrincipalVariationGroup principalVariationGroup) {
     }
 }

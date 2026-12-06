@@ -2,10 +2,7 @@ package net.chesstango.search.builders.sorters;
 
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.MoveSorterDebug;
-import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
-import net.chesstango.search.sorters.comparators.DefaultMoveComparator;
-import net.chesstango.search.sorters.groupsorters.CatchAllSortGroup;
 
 import java.util.LinkedList;
 import java.util.List;
