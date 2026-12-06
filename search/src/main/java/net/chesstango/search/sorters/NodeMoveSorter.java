@@ -32,12 +32,8 @@ public class NodeMoveSorter implements MoveSorter, Acceptor {
     @Setter
     private MoveComparator moveComparator;
 
-    @Getter
-    @Setter
-    private GroupSorter groupSorter;
-
     public NodeMoveSorter() {
-        this(move -> true);
+        this(_ -> true);
     }
 
     public NodeMoveSorter(Predicate<Move> filter) {
@@ -54,17 +50,6 @@ public class NodeMoveSorter implements MoveSorter, Acceptor {
         MoveContainerReader<Move> moves = game.getPossibleMoves();
 
         List<Move> moveList = new ArrayList<>(moves.size());
-        if (groupSorter != null) {
-            triggerBeforeSort(currentPly);
-            for (Move move : moves) {
-                if (filter.test(move) && !groupSorter.offer(move)) {
-                    throw new RuntimeException("GroupSorter offer returned false");
-                }
-            }
-            groupSorter.collect(moveList);
-            triggerAfterSort();
-            return moveList;
-        }
 
         for (Move move : moves) {
             if (filter.test(move)) {

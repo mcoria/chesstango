@@ -176,13 +176,12 @@ Acceptor:
 	ExtendPV @ 36
 	PropagatePV @ 46
 	RootMoveSorter @ 7
-	NodeMoveSorter @ 54
 	RootMoveEvaluationTracker @ 8
 	RootMoveEvaluationBest @ 50
 	RootMoveEvaluationCollection @ 49
 	ExtendPV @ 5
 	PropagatePV @ 9
-	PVCalculator @ 55
+	PVCalculator @ 54
 	AlphaBeta @ 6
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

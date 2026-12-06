@@ -291,13 +291,12 @@ Acceptor:
 	TranspositionTableQ @ 75
 	PropagatePV @ 80
 	RootMoveSorter @ 11
-	NodeMoveSorter @ 98
 	RootMoveEvaluationTracker @ 12
 	RootMoveEvaluationBest @ 93
 	RootMoveEvaluationCollection @ 92
 	ExtendPV @ 5
 	PropagatePV @ 13
-	PVCalculator @ 99
+	PVCalculator @ 98
 	AlphaBeta @ 10
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

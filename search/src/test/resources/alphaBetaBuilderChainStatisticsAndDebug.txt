@@ -344,13 +344,12 @@ Acceptor:
 	PropagatePV @ 98
 	MoveSorterDebug @ 13
 	RootMoveSorter @ 14
-	NodeMoveSorter @ 119
 	RootMoveEvaluationTracker @ 15
 	RootMoveEvaluationBest @ 112
 	RootMoveEvaluationCollection @ 110
 	ExtendPV @ 6
 	PropagatePV @ 16
-	PVCalculator @ 120
+	PVCalculator @ 119
 	AlphaBeta @ 12
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

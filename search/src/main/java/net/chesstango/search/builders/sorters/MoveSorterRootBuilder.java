@@ -15,26 +15,18 @@ import java.util.List;
  */
 public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
     private final RootMoveSorter rootMoveSorter;
-    private final NodeMoveSorter nodeMoveSorter;
-    private final CatchAllSortGroup catchAllSortGroup;
-    private final DefaultMoveComparator defaultMoveComparator;
 
     private MoveSorterDebug moveSorterDebug;
 
-    private boolean withIterativeDeepening;
     private boolean withDebugSearchTree;
 
     public MoveSorterRootBuilder() {
         this.rootMoveSorter = new RootMoveSorter();
-        this.nodeMoveSorter = new NodeMoveSorter();
-        this.catchAllSortGroup = new CatchAllSortGroup();
-        this.defaultMoveComparator = new DefaultMoveComparator();
     }
 
     @Override
     public MoveSorterBuilder withIterativeDeepening() {
-        this.withIterativeDeepening = true;
-        return null;
+        return this;
     }
 
     @Override
@@ -57,14 +49,10 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
         }
 
         listenerMediator.add(rootMoveSorter);
-
-        listenerMediator.add(nodeMoveSorter);
     }
 
     @Override
     protected void link() {
-        catchAllSortGroup.setMoveComparator(defaultMoveComparator);
-        nodeMoveSorter.setGroupSorter(catchAllSortGroup);
     }
 
     @Override
@@ -76,8 +64,6 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
         }
 
         chain.add(rootMoveSorter);
-
-        chain.add(nodeMoveSorter);
 
         return linkMoveSorterChain(chain);
     }

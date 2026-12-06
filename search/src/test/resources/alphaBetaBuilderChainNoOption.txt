@@ -106,12 +106,11 @@ Acceptor:
 	ExtendPV @ 12
 	EgtbEvaluation @ 13
 	RootMoveSorter @ 5
-	NodeMoveSorter @ 31
 	RootMoveEvaluationTracker @ 6
 	RootMoveEvaluationBest @ 28
 	RootMoveEvaluationCollection @ 27
 	ExtendPV @ 3
 	PropagatePV @ 7
-	PVCalculator @ 32
+	PVCalculator @ 31
 	AlphaBeta @ 4
 
