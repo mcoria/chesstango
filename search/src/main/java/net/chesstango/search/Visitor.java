@@ -62,9 +62,7 @@ import net.chesstango.search.sorters.MoveSorterDebug;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.groupsorters.CatchAllNullGroup;
 import net.chesstango.search.sorters.groupsorters.CatchAllSortGroup;
-import net.chesstango.search.sorters.groupsorters.NoQuietBifurcation;
 
 /**
  * @author Mauricio Coria
@@ -372,12 +370,6 @@ public interface Visitor {
     default void visit(CatchAllSortGroup catchAllGroup) {
     }
 
-    default void visit(NoQuietBifurcation noQuietGroup) {
-    }
-
     default void visit(PrincipalVariationGroup principalVariationGroup) {
-    }
-
-    default void visit(CatchAllNullGroup nullGroup) {
     }
 }

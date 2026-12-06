@@ -45,9 +45,7 @@ import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.groupsorters.CatchAllNullGroup;
 import net.chesstango.search.sorters.groupsorters.CatchAllSortGroup;
-import net.chesstango.search.sorters.groupsorters.NoQuietBifurcation;
 
 import java.io.PrintStream;
 import java.util.HashMap;
@@ -488,27 +486,6 @@ public class ChainPrinterVisitor implements Visitor {
      *
      * GroupSorters
      */
-
-    @Override
-    public void visit(NoQuietBifurcation noQuietBifurcation) {
-        printChainDownLine();
-        printNodeObjectText(noQuietBifurcation);
-
-        GroupSorter noQuietGroup = noQuietBifurcation.getNoQuietGroup();
-        printChainDownLine();
-        printChainText(" -> NoQuietGroup");
-        nestedChain++;
-        traverse(noQuietGroup);
-        nestedChain--;
-
-        GroupSorter quietGroup = noQuietBifurcation.getQuietGroup();
-        out.println();
-        printChainText(" -> QuietGroup");
-        nestedChain++;
-        traverse(quietGroup);
-        nestedChain--;
-    }
-
     @Override
     public void visit(PrincipalVariationGroup principalVariationGroup) {
         print(principalVariationGroup, principalVariationGroup.getNext());
@@ -518,12 +495,6 @@ public class ChainPrinterVisitor implements Visitor {
     public void visit(CatchAllSortGroup catchAllGroup) {
         printChainDownLine();
         printNodeObjectText(catchAllGroup);
-    }
-
-    @Override
-    public void visit(CatchAllNullGroup nullGroup) {
-        printChainDownLine();
-        printNodeObjectText(nullGroup);
     }
 
     /**
