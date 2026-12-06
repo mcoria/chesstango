@@ -7,7 +7,7 @@ import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHe
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
 import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.MoveSorter;
-import net.chesstango.search.sorters.MoveSorterDebug;
+import net.chesstango.search.sorters.DegubMoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
 
@@ -23,7 +23,7 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
     private final DefaultMoveComparator defaultMoveComparator;
     private TranspositionHeadMoveComparator transpositionHeadMoveComparator;
     private TranspositionTailMoveComparator transpositionTailMoveComparator;
-    private MoveSorterDebug moveSorterDebug;
+    private DegubMoveSorter degubMoveSorter;
     private EvaluatorCacheComparator evaluatorCacheComparator;
     private RecaptureMoveComparator recaptureMoveComparator;
     private KillerMoveComparator killerMoveComparator;
@@ -96,7 +96,7 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
         }
 
         if (withDebugSearchTree) {
-            moveSorterDebug = new MoveSorterDebug();
+            degubMoveSorter = new DegubMoveSorter();
         }
 
         if (withGameEvaluatorCache) {
@@ -147,8 +147,8 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
             nodeMoveSorter.addSortListener(evaluatorCacheComparator);
         }
 
-        if (moveSorterDebug != null) {
-            listenerMediator.add(moveSorterDebug);
+        if (degubMoveSorter != null) {
+            listenerMediator.add(degubMoveSorter);
         }
 
         if (killerMoveComparator != null) {
@@ -166,8 +166,8 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
     protected MoveSorter buildSorterChain() {
         List<MoveSorter> chain = new LinkedList<>();
 
-        if (moveSorterDebug != null) {
-            chain.add(moveSorterDebug);
+        if (degubMoveSorter != null) {
+            chain.add(degubMoveSorter);
         }
 
         chain.add(nodeMoveSorter);

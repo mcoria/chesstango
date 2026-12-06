@@ -18,7 +18,7 @@ AlphaBeta @ 10
 |
  -> Sorter
 	|
-	MoveSorterDebug @ 11
+	DegubMoveSorter @ 11
 	|
 	RootMoveSorter @ 12
 |
@@ -73,7 +73,7 @@ AlphaBetaFlowControl @ 15
 	|
 	 -> Sorter
 		|
-		MoveSorterDebug @ 39
+		DegubMoveSorter @ 39
 		|
 		NodeMoveSorter @ 40
 		|
@@ -128,7 +128,7 @@ AlphaBetaFlowControl @ 15
 	|
 	 -> Sorter
 		|
-		MoveSorterDebug @ 61
+		DegubMoveSorter @ 61
 		|
 		NodeMoveSorter @ 62
 		|
@@ -167,7 +167,7 @@ AlphaBetaFlowControl @ 15
 	|
 	 -> Sorter
 		|
-		MoveSorterDebug @ 76
+		DegubMoveSorter @ 76
 		|
 		NodeMoveSorter @ 77
 		|
@@ -248,7 +248,7 @@ Acceptor:
 	PrincipalVariationComparator @ 41
 	RecaptureMoveComparator @ 48
 	EvaluatorCacheComparator @ 50
-	MoveSorterDebug @ 39
+	DegubMoveSorter @ 39
 	KillerMoveComparator @ 53
 	AlphaBeta @ 38
 	TranspositionTableInterior @ 35
@@ -267,7 +267,7 @@ Acceptor:
 	PrincipalVariationComparator @ 63
 	RecaptureMoveComparator @ 67
 	EvaluatorCacheComparator @ 69
-	MoveSorterDebug @ 61
+	DegubMoveSorter @ 61
 	QSStandingPat @ 59
 	QSAlphaBeta @ 60
 	TranspositionTableQ @ 58
@@ -275,13 +275,13 @@ Acceptor:
 	ExtendPV @ 57
 	PropagatePV @ 71
 	NodeMoveSorter @ 77
-	MoveSorterDebug @ 76
+	DegubMoveSorter @ 76
 	AlphaBeta @ 75
 	DebugFilter @ 72
 	ExtendPV @ 73
 	TranspositionTableQ @ 74
 	PropagatePV @ 79
-	MoveSorterDebug @ 11
+	DegubMoveSorter @ 11
 	RootMoveSorter @ 12
 	RootMoveEvaluationTracker @ 13
 	RootMoveEvaluationBest @ 85

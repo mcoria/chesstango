@@ -3,7 +3,7 @@ package net.chesstango.search.builders.sorters;
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.MoveSorter;
-import net.chesstango.search.sorters.MoveSorterDebug;
+import net.chesstango.search.sorters.DegubMoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.comparators.DefaultMoveComparator;
 
@@ -16,7 +16,7 @@ import java.util.List;
 public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
     private final DefaultMoveComparator defaultMoveComparator;
     private final NodeMoveSorter nodeMoveSorter;
-    private MoveSorterDebug moveSorterDebug;
+    private DegubMoveSorter degubMoveSorter;
 
     private PrincipalVariationComparator principalVariationComparator;
 
@@ -47,7 +47,7 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
         }
 
         if (withDebugSearchTree) {
-            moveSorterDebug = new MoveSorterDebug();
+            degubMoveSorter = new DegubMoveSorter();
         }
     }
 
@@ -60,8 +60,8 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
             nodeMoveSorter.addSortListener(principalVariationComparator);
         }
 
-        if (moveSorterDebug != null) {
-            listenerMediator.add(moveSorterDebug);
+        if (degubMoveSorter != null) {
+            listenerMediator.add(degubMoveSorter);
         }
     }
 
@@ -74,8 +74,8 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
     protected MoveSorter buildSorterChain() {
         List<MoveSorter> chain = new LinkedList<>();
 
-        if (moveSorterDebug != null) {
-            chain.add(moveSorterDebug);
+        if (degubMoveSorter != null) {
+            chain.add(degubMoveSorter);
         }
 
         chain.add(nodeMoveSorter);

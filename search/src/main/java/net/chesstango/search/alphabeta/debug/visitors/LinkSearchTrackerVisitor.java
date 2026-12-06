@@ -10,7 +10,7 @@ import net.chesstango.search.alphabeta.transposition.TTableComparatorHeadDebug;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorTailDebug;
 import net.chesstango.search.alphabeta.transposition.TTableNodeDebug;
 import net.chesstango.search.alphabeta.transposition.TTablePVDebug;
-import net.chesstango.search.sorters.MoveSorterDebug;
+import net.chesstango.search.sorters.DegubMoveSorter;
 
 /**
  *
@@ -29,8 +29,8 @@ public class LinkSearchTrackerVisitor implements Visitor {
     }
 
     @Override
-    public void visit(MoveSorterDebug moveSorterDebug) {
-        moveSorterDebug.setDebugNodeTracker(debugNodeTracker);
+    public void visit(DegubMoveSorter degubMoveSorter) {
+        degubMoveSorter.setDebugNodeTracker(debugNodeTracker);
     }
 
     @Override

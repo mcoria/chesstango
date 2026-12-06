@@ -2,7 +2,6 @@ package net.chesstango.search.sorters;
 
 import lombok.Getter;
 import lombok.Setter;
-import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
@@ -15,7 +14,7 @@ import java.util.List;
 /**
  * @author Mauricio Coria
  */
-public class MoveSorterDebug implements MoveSorter, Acceptor {
+public class DegubMoveSorter implements MoveSorter, Acceptor {
 
     @Setter
     @Getter

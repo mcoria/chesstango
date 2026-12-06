@@ -1,7 +1,7 @@
 package net.chesstango.search.builders.sorters;
 
 import net.chesstango.search.sorters.MoveSorter;
-import net.chesstango.search.sorters.MoveSorterDebug;
+import net.chesstango.search.sorters.DegubMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 
 import java.util.LinkedList;
@@ -13,7 +13,7 @@ import java.util.List;
 public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
     private final RootMoveSorter rootMoveSorter;
 
-    private MoveSorterDebug moveSorterDebug;
+    private DegubMoveSorter degubMoveSorter;
 
     private boolean withDebugSearchTree;
 
@@ -35,14 +35,14 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
     @Override
     protected void buildObjects() {
         if (withDebugSearchTree) {
-            moveSorterDebug = new MoveSorterDebug();
+            degubMoveSorter = new DegubMoveSorter();
         }
     }
 
     @Override
     protected void setupListeners() {
-        if (moveSorterDebug != null) {
-            listenerMediator.add(moveSorterDebug);
+        if (degubMoveSorter != null) {
+            listenerMediator.add(degubMoveSorter);
         }
 
         listenerMediator.add(rootMoveSorter);
@@ -56,8 +56,8 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
     protected MoveSorter buildSorterChain() {
         List<MoveSorter> chain = new LinkedList<>();
 
-        if (moveSorterDebug != null) {
-            chain.add(moveSorterDebug);
+        if (degubMoveSorter != null) {
+            chain.add(degubMoveSorter);
         }
 
         chain.add(rootMoveSorter);

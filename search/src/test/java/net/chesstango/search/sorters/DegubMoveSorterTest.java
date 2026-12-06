@@ -20,10 +20,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class MoveSorterDebugTest {
+public class DegubMoveSorterTest {
 
     @InjectMocks
-    private MoveSorterDebug moveSorterDebug;
+    private DegubMoveSorter degubMoveSorter;
 
     @Mock
     private MoveSorter nextMock;
@@ -45,10 +45,10 @@ public class MoveSorterDebugTest {
         Visitor mockVisitor = mock(Visitor.class);
 
         // Act
-        moveSorterDebug.accept(mockVisitor);
+        degubMoveSorter.accept(mockVisitor);
 
         // Assert
-        verify(mockVisitor).visit(moveSorterDebug);
+        verify(mockVisitor).visit(degubMoveSorter);
     }
 
     /**
@@ -69,7 +69,7 @@ public class MoveSorterDebugTest {
         when(debugNodeTracker.getCurrentNode()).thenReturn(debugNode);
 
         // Act
-        Iterable<Move> resultMoves = moveSorterDebug.getOrderedMoves(1);
+        Iterable<Move> resultMoves = degubMoveSorter.getOrderedMoves(1);
 
         // Assert
         assertEquals(theMoves, resultMoves);

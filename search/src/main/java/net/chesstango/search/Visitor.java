@@ -57,7 +57,7 @@ import net.chesstango.search.alphabeta.transposition.listeners.TTDump;
 import net.chesstango.search.alphabeta.transposition.listeners.TTListener;
 import net.chesstango.search.alphabeta.transposition.listeners.TTLoad;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
-import net.chesstango.search.sorters.MoveSorterDebug;
+import net.chesstango.search.sorters.DegubMoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
@@ -294,7 +294,7 @@ public interface Visitor {
     }
 
 
-    default void visit(MoveSorterDebug moveSorterDebug) {
+    default void visit(DegubMoveSorter degubMoveSorter) {
     }
 
     default void visit(EvaluatorStatisticsCollector evaluatorStatisticsCollector) {
