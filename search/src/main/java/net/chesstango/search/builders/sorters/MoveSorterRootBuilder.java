@@ -2,7 +2,7 @@ package net.chesstango.search.builders.sorters;
 
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.MoveSorterDebug;
-import net.chesstango.search.sorters.NodeGroupSorter;
+import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.comparators.DefaultMoveComparator;
 import net.chesstango.search.sorters.groupsorters.CatchAllSortGroup;
@@ -15,7 +15,7 @@ import java.util.List;
  */
 public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
     private final RootMoveSorter rootMoveSorter;
-    private final NodeGroupSorter nodeGroupSorter;
+    private final NodeMoveSorter nodeMoveSorter;
     private final CatchAllSortGroup catchAllSortGroup;
     private final DefaultMoveComparator defaultMoveComparator;
 
@@ -26,7 +26,7 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
 
     public MoveSorterRootBuilder() {
         this.rootMoveSorter = new RootMoveSorter();
-        this.nodeGroupSorter = new NodeGroupSorter();
+        this.nodeMoveSorter = new NodeMoveSorter();
         this.catchAllSortGroup = new CatchAllSortGroup();
         this.defaultMoveComparator = new DefaultMoveComparator();
     }
@@ -58,13 +58,13 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
 
         listenerMediator.add(rootMoveSorter);
 
-        listenerMediator.add(nodeGroupSorter);
+        listenerMediator.add(nodeMoveSorter);
     }
 
     @Override
     protected void link() {
         catchAllSortGroup.setMoveComparator(defaultMoveComparator);
-        nodeGroupSorter.setGroupSorter(catchAllSortGroup);
+        nodeMoveSorter.setGroupSorter(catchAllSortGroup);
     }
 
     @Override
@@ -77,7 +77,7 @@ public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
 
         chain.add(rootMoveSorter);
 
-        chain.add(nodeGroupSorter);
+        chain.add(nodeMoveSorter);
 
         return linkMoveSorterChain(chain);
     }

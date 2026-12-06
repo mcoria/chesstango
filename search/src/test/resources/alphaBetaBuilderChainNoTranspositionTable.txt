@@ -176,7 +176,7 @@ Acceptor:
 	ExtendPV @ 36
 	PropagatePV @ 46
 	RootMoveSorter @ 7
-	NodeGroupSorter @ 54
+	NodeMoveSorter @ 54
 	RootMoveEvaluationTracker @ 8
 	RootMoveEvaluationBest @ 50
 	RootMoveEvaluationCollection @ 49

@@ -46,8 +46,6 @@ import org.junit.platform.suite.api.Suite;
 
         CatchAllSortGroupTest.class,
 
-        NodeGroupSorterTest.class,
-
         NodeMoveSorterInteriorTest.class,
 
         /**

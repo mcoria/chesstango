@@ -291,7 +291,7 @@ Acceptor:
 	TranspositionTableQ @ 75
 	PropagatePV @ 80
 	RootMoveSorter @ 11
-	NodeGroupSorter @ 98
+	NodeMoveSorter @ 98
 	RootMoveEvaluationTracker @ 12
 	RootMoveEvaluationBest @ 93
 	RootMoveEvaluationCollection @ 92

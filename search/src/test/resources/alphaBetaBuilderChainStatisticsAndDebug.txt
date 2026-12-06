@@ -344,7 +344,7 @@ Acceptor:
 	PropagatePV @ 98
 	MoveSorterDebug @ 13
 	RootMoveSorter @ 14
-	NodeGroupSorter @ 119
+	NodeMoveSorter @ 119
 	RootMoveEvaluationTracker @ 15
 	RootMoveEvaluationBest @ 112
 	RootMoveEvaluationCollection @ 110

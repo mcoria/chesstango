@@ -106,7 +106,7 @@ Acceptor:
 	ExtendPV @ 12
 	EgtbEvaluation @ 13
 	RootMoveSorter @ 5
-	NodeGroupSorter @ 31
+	NodeMoveSorter @ 31
 	RootMoveEvaluationTracker @ 6
 	RootMoveEvaluationBest @ 28
 	RootMoveEvaluationCollection @ 27
