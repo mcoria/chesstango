@@ -1,0 +1,71 @@
+package net.chesstango.search.sorters;
+
+import net.chesstango.board.moves.Move;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+
+/**
+ * @author Mauricio Coria
+ */
+public class MoveScoreIteratorTest {
+
+    @Test
+    void iteratesMovesByDescendingScore() {
+        Move lowScore = mock(Move.class);
+        Move mediumScore = mock(Move.class);
+        Move highScore = mock(Move.class);
+        List<MoveScore> movesScores = new ArrayList<>(List.of(
+                new MoveScore(lowScore, 10),
+                new MoveScore(highScore, 30),
+                new MoveScore(mediumScore, 20)
+        ));
+        MoveScoreIterator iterator = new MoveScoreIterator(movesScores);
+
+        assertTrue(iterator.hasNext());
+        assertSame(highScore, iterator.next());
+        assertSame(highScore, movesScores.getFirst().move());
+        assertSame(mediumScore, iterator.next());
+        assertSame(lowScore, iterator.next());
+        assertFalse(iterator.hasNext());
+    }
+
+    @Test
+    void preservesInputOrderForEqualScores() {
+        Move first = mock(Move.class);
+        Move second = mock(Move.class);
+        Move lowerScore = mock(Move.class);
+        MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(
+                new MoveScore(first, 10),
+                new MoveScore(lowerScore, 5),
+                new MoveScore(second, 10)
+        )));
+
+        assertSame(first, iterator.next());
+        assertSame(second, iterator.next());
+        assertSame(lowerScore, iterator.next());
+    }
+
+    @Test
+    void emptyAndExhaustedIteratorReturnsNullFromNext() {
+        MoveScoreIterator emptyIterator = new MoveScoreIterator(new ArrayList<>());
+
+        assertFalse(emptyIterator.hasNext());
+        assertNull(emptyIterator.next());
+
+        Move move = mock(Move.class);
+        MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(new MoveScore(move, 1))));
+
+        assertTrue(iterator.hasNext());
+        assertSame(move, iterator.next());
+        assertFalse(iterator.hasNext());
+        assertNull(iterator.next());
+    }
+}
