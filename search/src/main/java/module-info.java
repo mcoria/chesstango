@@ -60,6 +60,7 @@ module net.chesstango.search {
     exports net.chesstango.search.sorters;
     exports net.chesstango.search.visitors;
     exports net.chesstango.search;
+    exports net.chesstango.search.sorters.score;
 
     requires net.chesstango.board;
     requires net.chesstango.evaluation;
