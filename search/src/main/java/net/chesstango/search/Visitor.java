@@ -60,6 +60,7 @@ import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
+import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
 
 /**
@@ -293,6 +294,8 @@ public interface Visitor {
     default void visit(NodeMoveSorter nodeMoveSorter) {
     }
 
+    default void visit(SelNodeMoveSorter selNodeMoveSorter) {
+    }
 
     default void visit(DebugMoveSorter debugMoveSorter) {
     }
