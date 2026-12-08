@@ -9,6 +9,7 @@ import net.chesstango.search.alphabeta.transposition.TTableComparatorTailDebugTe
 import net.chesstango.search.alphabeta.transposition.TTableStatisticsCollectorTest;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparatorTest;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparatorTest;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorerTest;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.DefaultMoveComparatorTest;
 import net.chesstango.search.sorters.score.MvvLvaScorerTest;
@@ -56,6 +57,7 @@ import org.junit.platform.suite.api.Suite;
          * Scorers
          */
         PrincipalMoveScoreTest.class,
+        TranspositionHeadMoveScorerTest.class,
         RecaptureScorer.class,
         MvvLvaScorerTest.class,
 })
