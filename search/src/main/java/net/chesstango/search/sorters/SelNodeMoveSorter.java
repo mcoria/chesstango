@@ -51,7 +51,7 @@ public class SelNodeMoveSorter implements MoveSorter, Acceptor {
 
         for (Move move : moves) {
             if (filter.test(move)) {
-                int score = moveScorer.score(move, 0);
+                int score = moveScorer.score(move);
                 movesScores.add(new MoveScore(move, score));
             }
         }

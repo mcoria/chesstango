@@ -63,6 +63,7 @@ import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
+import net.chesstango.search.sorters.score.MvvLvaScorer;
 
 /**
  * @author Mauricio Coria
@@ -372,6 +373,9 @@ public interface Visitor {
      *
      * Comparator elements
      */
-    default void visit(PrincipalMoveScore rincipalMoveScore) {
+    default void visit(PrincipalMoveScore principalMoveScore) {
+    }
+
+    default void visit(MvvLvaScorer mvvLvaScorer) {
     }
 }

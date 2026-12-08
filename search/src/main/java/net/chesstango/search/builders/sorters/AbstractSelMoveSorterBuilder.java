@@ -6,6 +6,7 @@ import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.score.MvvLvaScorer;
 import net.chesstango.search.sorters.score.NullMoveScore;
 
 import java.util.List;
@@ -68,7 +69,10 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
             switch (currentSorter) {
                 case PrincipalMoveScore principalMoveScore -> principalMoveScore.setNext(next);
 
-                case NullMoveScore nullMoveScore -> {}
+                case MvvLvaScorer mvvLvaScorer -> mvvLvaScorer.setNext(next);
+
+                case NullMoveScore nullMoveScore -> {
+                }
 
                 case null -> throw new RuntimeException(String.format("MoveSorter %d is null", i));
 

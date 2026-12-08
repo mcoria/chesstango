@@ -56,10 +56,10 @@ public class PrincipalMoveScore implements MoveScorer, Acceptor, SearchListener,
     }
 
     @Override
-    public int score(Move move, int baseScore) {
+    public int score(Move move) {
         if (pvMove != null && pvMove.equals(move)) {
-            return baseScore + 1;
+            return 1_000;
         }
-        return next.score(move, baseScore);
+        return next.score(move);
     }
 }

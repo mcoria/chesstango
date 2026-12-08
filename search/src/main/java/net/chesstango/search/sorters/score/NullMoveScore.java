@@ -7,7 +7,7 @@ import net.chesstango.board.moves.Move;
  */
 public class NullMoveScore implements MoveScorer {
     @Override
-    public int score(Move move, int baseScore) {
-        return baseScore;
+    public int score(Move move) {
+        return 0;
     }
 }
