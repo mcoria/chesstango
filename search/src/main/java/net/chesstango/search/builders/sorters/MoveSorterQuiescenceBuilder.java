@@ -5,10 +5,7 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMove
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
-import net.chesstango.search.sorters.score.MoveScorer;
-import net.chesstango.search.sorters.score.MvvLvaScorer;
-import net.chesstango.search.sorters.score.NullMoveScorer;
-import net.chesstango.search.sorters.score.RecaptureScorer;
+import net.chesstango.search.sorters.score.*;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -24,6 +21,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private final NullMoveScorer nullMoveScorer;
     private PrincipalMoveScore principalMoveScore;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
+    private PromotionScorer promotionScorer;
     private RecaptureScorer recaptureScorer;
     private MvvLvaScorer mvvLvaScorer;
 
@@ -88,6 +86,8 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
             //transpositionTailMoveComparator = new TranspositionTailMoveComparator();
         }
 
+        promotionScorer = new PromotionScorer();
+
         if (withRecaptureSorter) {
             recaptureScorer = new RecaptureScorer();
         }
@@ -102,8 +102,6 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
         if (withGameEvaluatorCache) {
             evaluatorCacheComparator = new EvaluatorCacheComparator();
         }
-
-        promotionComparator = new PromotionComparator();
         */
     }
 
@@ -123,6 +121,10 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
         if (transpositionHeadMoveScorer != null) {
             listenerMediator.add(transpositionHeadMoveScorer);
             selNodeMoveSorter.addSortListener(transpositionHeadMoveScorer);
+        }
+
+        if (promotionScorer != null) {
+            listenerMediator.add(promotionScorer);
         }
 
         if (recaptureScorer != null) {
@@ -172,6 +174,10 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
 
         if (transpositionHeadMoveScorer != null) {
             chain.add(transpositionHeadMoveScorer);
+        }
+
+        if (promotionScorer != null) {
+            chain.add(promotionScorer);
         }
 
         if (recaptureScorer != null) {

@@ -6,10 +6,7 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMove
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
-import net.chesstango.search.sorters.score.MoveScorer;
-import net.chesstango.search.sorters.score.MvvLvaScorer;
-import net.chesstango.search.sorters.score.NullMoveScorer;
-import net.chesstango.search.sorters.score.RecaptureScorer;
+import net.chesstango.search.sorters.score.*;
 
 import java.util.List;
 
@@ -71,7 +68,10 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
             switch (currentSorter) {
                 case PrincipalMoveScore principalMoveScore -> principalMoveScore.setNext(next);
 
-                case TranspositionHeadMoveScorer transpositionHeadMoveScorer -> transpositionHeadMoveScorer.setNext(next);
+                case TranspositionHeadMoveScorer transpositionHeadMoveScorer ->
+                        transpositionHeadMoveScorer.setNext(next);
+
+                case PromotionScorer promotionScorer -> promotionScorer.setNext(next);
 
                 case RecaptureScorer recaptureScorer -> recaptureScorer.setNext(next);
 
