@@ -13,6 +13,7 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMove
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.DefaultMoveComparatorTest;
 import net.chesstango.search.sorters.score.MvvLvaScorerTest;
+import net.chesstango.search.sorters.score.PromotionScorerTest;
 import net.chesstango.search.sorters.score.RecaptureScorer;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
@@ -58,6 +59,7 @@ import org.junit.platform.suite.api.Suite;
          */
         PrincipalMoveScoreTest.class,
         TranspositionHeadMoveScorerTest.class,
+        PromotionScorerTest.class,
         RecaptureScorer.class,
         MvvLvaScorerTest.class,
 })
