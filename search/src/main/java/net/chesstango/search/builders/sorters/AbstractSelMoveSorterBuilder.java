@@ -2,6 +2,7 @@ package net.chesstango.search.builders.sorters;
 
 import net.chesstango.search.ListenerMediator;
 import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScore;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
@@ -69,6 +70,8 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
             MoveScorer next = chain.get(i + 1);
             switch (currentSorter) {
                 case PrincipalMoveScore principalMoveScore -> principalMoveScore.setNext(next);
+
+                case TranspositionHeadMoveScorer transpositionHeadMoveScorer -> transpositionHeadMoveScorer.setNext(next);
 
                 case RecaptureScorer recaptureScorer -> recaptureScorer.setNext(next);
 

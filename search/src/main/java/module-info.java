@@ -62,6 +62,7 @@ module net.chesstango.search {
     exports net.chesstango.search;
     exports net.chesstango.search.sorters.score;
     exports net.chesstango.search.alphabeta.pv.score;
+    exports net.chesstango.search.alphabeta.transposition.score;
 
     requires net.chesstango.board;
     requires net.chesstango.evaluation;

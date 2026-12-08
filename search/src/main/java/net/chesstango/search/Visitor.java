@@ -57,6 +57,7 @@ import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.listeners.TTDump;
 import net.chesstango.search.alphabeta.transposition.listeners.TTListener;
 import net.chesstango.search.alphabeta.transposition.listeners.TTLoad;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
@@ -375,6 +376,9 @@ public interface Visitor {
      * Comparator elements
      */
     default void visit(PrincipalMoveScore principalMoveScore) {
+    }
+
+    default void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
     }
 
     default void visit(RecaptureScorer recaptureScorer) {
