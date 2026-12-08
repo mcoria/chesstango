@@ -65,6 +65,7 @@ import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
 import net.chesstango.search.sorters.score.MvvLvaScorer;
+import net.chesstango.search.sorters.score.NullMoveScorer;
 import net.chesstango.search.sorters.score.PromotionScorer;
 import net.chesstango.search.sorters.score.RecaptureScorer;
 
@@ -389,5 +390,8 @@ public interface Visitor {
     }
 
     default void visit(MvvLvaScorer mvvLvaScorer) {
+    }
+
+    default void visit(NullMoveScorer nullMoveScorer) {
     }
 }
