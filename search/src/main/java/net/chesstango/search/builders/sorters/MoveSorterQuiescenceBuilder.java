@@ -15,7 +15,6 @@ import java.util.List;
  */
 public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private final SelNodeMoveSorter selNodeMoveSorter;
-
     private DebugMoveSorter debugMoveSorter;
 
     private final NullMoveScorer nullMoveScorer;
