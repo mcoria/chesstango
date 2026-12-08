@@ -1,19 +1,12 @@
 package net.chesstango.search.builders.sorters;
 
 import net.chesstango.search.ListenerMediator;
-import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
-import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveComparator;
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
+import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScore;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
-import net.chesstango.search.sorters.comparators.MoveComparator;
-import net.chesstango.search.sorters.comparators.MvvLvaComparator;
-import net.chesstango.search.sorters.comparators.PromotionComparator;
-import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;
 import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.score.NullMoveScore;
 
 import java.util.List;
 
@@ -56,7 +49,8 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
             switch (currentSorter) {
                 case DebugMoveSorter debugMoveSorter -> debugMoveSorter.setNext(next);
 
-                case RootMoveSorter rootMoveSorter -> {}
+                case RootMoveSorter rootMoveSorter -> {
+                }
 
                 case null -> throw new RuntimeException(String.format("MoveSorter %d is null", i));
 
@@ -68,6 +62,20 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
     }
 
     protected MoveScorer linkMoveScorerChain(List<MoveScorer> chain) {
-        return null;
+        for (int i = 0; i < chain.size() - 1; i++) {
+            MoveScorer currentSorter = chain.get(i);
+            MoveScorer next = chain.get(i + 1);
+            switch (currentSorter) {
+                case PrincipalMoveScore principalMoveScore -> principalMoveScore.setNext(next);
+
+                case NullMoveScore nullMoveScore -> {}
+
+                case null -> throw new RuntimeException(String.format("MoveSorter %d is null", i));
+
+                default ->
+                        throw new RuntimeException("MoveSorter not found: " + currentSorter.getClass().getSimpleName());
+            }
+        }
+        return chain.getFirst();
     }
 }

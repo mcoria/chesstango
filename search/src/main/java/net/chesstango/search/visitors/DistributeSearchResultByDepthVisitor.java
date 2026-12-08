@@ -3,6 +3,7 @@ package net.chesstango.search.visitors;
 import net.chesstango.search.SearchResultByDepth;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
+import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScore;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
 
 /**
@@ -24,6 +25,11 @@ public class DistributeSearchResultByDepthVisitor implements Visitor {
     @Override
     public void visit(PrincipalVariationComparator principalVariationComparator) {
         principalVariationComparator.setLastPVMoves(searchResultByDepth.getPrincipalVariation().pvMoves());
+    }
+
+    @Override
+    public void visit(PrincipalMoveScore principalMoveScore) {
+        principalMoveScore.setLastPVMoves(searchResultByDepth.getPrincipalVariation().pvMoves());
     }
 
 }

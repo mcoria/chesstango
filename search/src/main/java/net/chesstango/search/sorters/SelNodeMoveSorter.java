@@ -10,7 +10,6 @@ import net.chesstango.search.Visitor;
 import net.chesstango.search.sorters.score.MoveScorer;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -18,6 +17,8 @@ import java.util.function.Predicate;
  * @author Mauricio Coria
  */
 public class SelNodeMoveSorter implements MoveSorter, Acceptor {
+    private final List<SortListener> sortListeners = new ArrayList<>();
+
     private final Predicate<Move> filter;
 
     @Setter
@@ -46,6 +47,8 @@ public class SelNodeMoveSorter implements MoveSorter, Acceptor {
 
         List<MoveScore> movesScores = new ArrayList<>(moves.size());
 
+        triggerBeforeSort(currentPly);
+
         for (Move move : moves) {
             if (filter.test(move)) {
                 int score = moveScorer.score(move, 0);
@@ -53,8 +56,22 @@ public class SelNodeMoveSorter implements MoveSorter, Acceptor {
             }
         }
 
+        triggerAfterSort();
+
 
         return () -> new MoveScoreIterator(movesScores);
+    }
+
+    public void triggerBeforeSort(int currentPly) {
+        sortListeners.forEach(sortListener -> sortListener.beforeSort(currentPly));
+    }
+
+    public void triggerAfterSort() {
+        sortListeners.forEach(SortListener::afterSort);
+    }
+
+    public void addSortListener(SortListener sortListener) {
+        sortListeners.add(sortListener);
     }
 
 }

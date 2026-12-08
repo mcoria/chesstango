@@ -19,7 +19,7 @@ import java.util.function.Predicate;
  * @author Mauricio Coria
  */
 public class NodeMoveSorter implements MoveSorter, Acceptor {
-    private final List<SortListener> sortListeners = new LinkedList<>();
+    private final List<SortListener> sortListeners = new ArrayList<>();
 
     private final Predicate<Move> filter;
 
