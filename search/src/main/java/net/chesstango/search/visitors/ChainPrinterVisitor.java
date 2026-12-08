@@ -43,6 +43,7 @@ import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHe
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.*;
@@ -508,6 +509,11 @@ public class ChainPrinterVisitor implements Visitor {
     @Override
     public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
         print(transpositionHeadMoveScorer, transpositionHeadMoveScorer.getNext());
+    }
+
+    @Override
+    public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
+        print(transpositionTailMoveScorer, transpositionTailMoveScorer.getNext());
     }
 
     @Override

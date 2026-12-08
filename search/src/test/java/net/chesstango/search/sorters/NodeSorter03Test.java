@@ -37,7 +37,7 @@ public class NodeSorter03Test extends AbstractNodeSorterTest {
         loadKillerMoveTables();
 
         moveSorterBuilder
-                .withTranspositionTable()
+                .withTranspositionMoveSorter()
                 .withGameEvaluatorCache();
 
         MoveSorter moveSorter = moveSorterBuilder.build();

@@ -35,6 +35,7 @@ import net.chesstango.search.alphabeta.transposition.TTableNodeDebug;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;
@@ -281,4 +282,11 @@ public class SetGameVisitor implements Visitor {
     public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
         transpositionHeadMoveScorer.setGame(game);
     }
+
+    @Override
+    public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
+        transpositionTailMoveScorer.setGame(game);
+    }
+
+
 }

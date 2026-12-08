@@ -80,7 +80,7 @@ public class QuiescenceChainBuilder extends AbstractChainBuilder {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable QTranspositionTable first");
         }
-        moveSorterBuilder.withTranspositionTable();
+        moveSorterBuilder.withTranspositionMoveSorter();
         return this;
     }
 
