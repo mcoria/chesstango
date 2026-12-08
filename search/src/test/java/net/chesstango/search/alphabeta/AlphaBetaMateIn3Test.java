@@ -12,7 +12,8 @@ public class AlphaBetaMateIn3Test extends MateIn3Test {
 
     @BeforeEach
     public void setup() {
-        this.search = new AlphaBetaBuilder()
+        this.search =  AlphaBetaBuilder
+                .createDefaultBuilderInstance()
                 .withGameEvaluator(new EvaluatorByMaterial())
                 .build();
 

@@ -69,7 +69,7 @@ public class MvvLvaScorerTest {
 
     private MvvLvaScorer createScorer() {
         MvvLvaScorer scorer = new MvvLvaScorer();
-        scorer.setNext(new NullMoveScorer());
+        scorer.setNext(_ -> 0);
         return scorer;
     }
 }
