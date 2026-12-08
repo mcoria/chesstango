@@ -5,7 +5,7 @@ import net.chesstango.board.moves.Move;
 /**
  * @author Mauricio Coria
  */
-public class NullMoveScore implements MoveScorer {
+public class NullMoveScorer implements MoveScorer {
     @Override
     public int score(Move move) {
         return 0;
