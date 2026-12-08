@@ -13,6 +13,9 @@ import net.chesstango.search.sorters.score.MoveScorer;
 
 import java.util.List;
 
+/**
+ * @author Mauricio Coria
+ */
 public class PrincipalMoveScore implements MoveScorer, Acceptor, SearchListener, SortListener {
 
     @Getter

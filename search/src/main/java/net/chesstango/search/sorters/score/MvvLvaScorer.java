@@ -67,11 +67,7 @@ public class MvvLvaScorer implements MoveScorer, Acceptor {
             victimIdx = getIdx(moveCaptureEnPassant.getCapture().piece());
         } else {
             PiecePositioned to = move.getTo();
-            if (to.piece() == null) {
-                victimIdx = 6;
-            } else {
-                victimIdx = getIdx(to.piece());
-            }
+            victimIdx = getIdx(to.piece());
         }
 
         return MVVLVA_MATRIX[victimIdx][attackerIdx];
@@ -85,6 +81,7 @@ public class MvvLvaScorer implements MoveScorer, Acceptor {
             case BISHOP_WHITE, BISHOP_BLACK -> 3;
             case KNIGHT_WHITE, KNIGHT_BLACK -> 4;
             case PAWN_WHITE, PAWN_BLACK -> 5;
+            case null -> 6;
         };
     }
 }
