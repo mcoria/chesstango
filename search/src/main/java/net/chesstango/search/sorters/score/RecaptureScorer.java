@@ -33,12 +33,13 @@ public class RecaptureScorer implements MoveScorer, Acceptor, SortListener {
 
     @Override
     public void beforeSort(final int currentPly) {
+        previousMoveToSquare = null;
         GameHistoryRecord stateHistory = this.game.getHistory().peekLastRecord();
-        Move previousMove = stateHistory.playedMove();
-        if (previousMove != null && !previousMove.isQuiet()) {
-            previousMoveToSquare = previousMove.getTo().square();
-        } else {
-            previousMoveToSquare = null;
+        if(stateHistory!= null) {
+            Move previousMove = stateHistory.playedMove();
+            if (previousMove != null && !previousMove.isQuiet()) {
+                previousMoveToSquare = previousMove.getTo().square();
+            }
         }
     }
 

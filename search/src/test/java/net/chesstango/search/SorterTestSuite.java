@@ -1,8 +1,7 @@
 package net.chesstango.search;
 
-import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebugTest;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArrayTest;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScore;
+import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebugTest;
 import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScoreTest;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationComparatorTest;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorHeadDebugTest;
@@ -13,6 +12,7 @@ import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTa
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.DefaultMoveComparatorTest;
 import net.chesstango.search.sorters.score.MvvLvaScorerTest;
+import net.chesstango.search.sorters.score.RecaptureScorer;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
 
@@ -55,8 +55,9 @@ import org.junit.platform.suite.api.Suite;
         /**
          * Scorers
          */
+        PrincipalMoveScoreTest.class,
+        RecaptureScorer.class,
         MvvLvaScorerTest.class,
-        PrincipalMoveScoreTest.class
 })
 public class SorterTestSuite {
 
