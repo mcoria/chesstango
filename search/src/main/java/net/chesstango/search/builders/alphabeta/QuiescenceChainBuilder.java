@@ -106,7 +106,12 @@ public class QuiescenceChainBuilder extends AbstractChainBuilder {
     }
 
     public QuiescenceChainBuilder withMvvLvaSorter() {
-        moveSorterBuilder.withMvvLva();
+        moveSorterBuilder.withMvvLvaSorter();
+        return this;
+    }
+
+    public QuiescenceChainBuilder withPromotionSorter() {
+        moveSorterBuilder.withPromotionSorter();
         return this;
     }
 

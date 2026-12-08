@@ -116,12 +116,17 @@ public class InteriorChainBuilder extends AbstractChainBuilder {
     }
 
     public InteriorChainBuilder withRecaptureSorter() {
-        moveSorterBuilder.withRecapture();
+        moveSorterBuilder.withRecaptureSorter();
         return this;
     }
 
     public InteriorChainBuilder withMvvLvaSorter() {
-        moveSorterBuilder.withMvvLva();
+        moveSorterBuilder.withMvvLvaSorter();
+        return this;
+    }
+
+    public InteriorChainBuilder withPromotionSorter() {
+        moveSorterBuilder.withPromotionSorter();
         return this;
     }
 

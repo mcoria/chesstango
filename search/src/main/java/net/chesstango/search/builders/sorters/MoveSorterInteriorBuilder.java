@@ -5,9 +5,8 @@ import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveCompara
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
-import net.chesstango.search.sorters.comparators.MoveComparator;
-import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.DebugMoveSorter;
+import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
 
@@ -35,8 +34,9 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
     private boolean withTranspositionTable;
     private boolean withDebugSearchTree;
     private boolean withKillerMove;
-    private boolean withRecapture;
-    private boolean withMvvLva;
+    private boolean withRecaptureSorter;
+    private boolean withMvvLvaSorter;
+    private boolean withPromotionSorter;
     private boolean withGameEvaluatorCache;
 
     public MoveSorterInteriorBuilder() {
@@ -72,13 +72,18 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
         return this;
     }
 
-    public MoveSorterInteriorBuilder withRecapture() {
-        this.withRecapture = true;
+    public MoveSorterInteriorBuilder withRecaptureSorter() {
+        this.withRecaptureSorter = true;
         return this;
     }
 
-    public MoveSorterInteriorBuilder withMvvLva() {
-        this.withMvvLva = true;
+    public MoveSorterInteriorBuilder withMvvLvaSorter() {
+        this.withMvvLvaSorter = true;
+        return this;
+    }
+
+    public MoveSorterInteriorBuilder withPromotionSorter() {
+        this.withPromotionSorter = true;
         return this;
     }
 
@@ -107,15 +112,17 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
             killerMoveComparator = new KillerMoveComparator();
         }
 
-        if (withRecapture) {
+        if (withRecaptureSorter) {
             recaptureMoveComparator = new RecaptureMoveComparator();
         }
 
-        if (withMvvLva) {
+        if (withMvvLvaSorter) {
             mvvLvaComparator = new MvvLvaComparator();
         }
 
-        promotionComparator = new PromotionComparator();
+        if (withPromotionSorter) {
+            promotionComparator = new PromotionComparator();
+        }
     }
 
     @Override
@@ -154,6 +161,10 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
         if (killerMoveComparator != null) {
             listenerMediator.add(killerMoveComparator);
             nodeMoveSorter.addSortListener(killerMoveComparator);
+        }
+
+        if (promotionComparator != null) {
+            listenerMediator.add(promotionComparator);
         }
     }
 
@@ -201,7 +212,9 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
     private MoveComparator buildNoQuietNext(MoveComparator chainTail) {
         List<MoveComparator> chain = new LinkedList<>();
 
-        chain.add(promotionComparator);
+        if (promotionComparator != null) {
+            chain.add(promotionComparator);
+        }
 
         if (recaptureMoveComparator != null) {
             chain.add(recaptureMoveComparator);

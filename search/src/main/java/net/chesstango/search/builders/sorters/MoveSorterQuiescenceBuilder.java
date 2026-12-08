@@ -29,7 +29,8 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private boolean withTranspositionTable;
     private boolean withDebugSearchTree;
     private boolean withRecaptureSorter;
-    private boolean withMvvLva;
+    private boolean withMvvLvaSorter;
+    private boolean withPromotionSorter;
     private boolean withGameEvaluatorCache;
 
     public MoveSorterQuiescenceBuilder() {
@@ -65,8 +66,13 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     }
 
 
-    public MoveSorterQuiescenceBuilder withMvvLva() {
-        this.withMvvLva = true;
+    public MoveSorterQuiescenceBuilder withMvvLvaSorter() {
+        this.withMvvLvaSorter = true;
+        return this;
+    }
+
+    public MoveSorterQuiescenceBuilder withPromotionSorter() {
+        this.withPromotionSorter = true;
         return this;
     }
 
@@ -86,13 +92,15 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
             //transpositionTailMoveComparator = new TranspositionTailMoveComparator();
         }
 
-        promotionScorer = new PromotionScorer();
+        if (withPromotionSorter) {
+            promotionScorer = new PromotionScorer();
+        }
 
         if (withRecaptureSorter) {
             recaptureScorer = new RecaptureScorer();
         }
 
-        if (withMvvLva) {
+        if (withMvvLvaSorter) {
             mvvLvaScorer = new MvvLvaScorer();
         }
 
