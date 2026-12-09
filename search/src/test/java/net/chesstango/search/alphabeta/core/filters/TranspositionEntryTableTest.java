@@ -122,7 +122,8 @@ public class TranspositionEntryTableTest {
                 .withGameEvaluator(new EvaluatorImp04())
                 .withTranspositionTable()
                 .withTranspositionHashSize(1024)
-                .withTranspositionMoveSorter()
+                .transpositionHeadMoveSorter()
+                .transpositionTailMoveSorter()
                 .build();
     }
 }

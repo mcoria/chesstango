@@ -85,11 +85,19 @@ public class InteriorChainBuilder extends AbstractChainBuilder {
         return this;
     }
 
-    public InteriorChainBuilder withTranspositionMoveSorter() {
+    public InteriorChainBuilder transpositionHeadMoveSorter() {
         if (!withTranspositionTable) {
-            throw new RuntimeException("You must enable QTranspositionTable first");
+            throw new RuntimeException("You must enable TranspositionTable first");
         }
-        moveSorterBuilder.withTranspositionMoveSorter();
+        moveSorterBuilder.transpositionHeadMoveSorter();
+        return this;
+    }
+
+    public InteriorChainBuilder transpositionTailMoveSorter() {
+        if (!withTranspositionTable) {
+            throw new RuntimeException("You must enable TranspositionTable first");
+        }
+        moveSorterBuilder.transpositionTailMoveSorter();
         return this;
     }
 

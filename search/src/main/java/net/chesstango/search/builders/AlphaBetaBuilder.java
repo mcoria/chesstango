@@ -209,12 +209,21 @@ public class AlphaBetaBuilder {
     }
 
 
-    public AlphaBetaBuilder withTranspositionMoveSorter() {
+    public AlphaBetaBuilder transpositionHeadMoveSorter() {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable TranspositionTable first");
         }
-        interiorChainBuilder.withTranspositionMoveSorter();
-        quiescenceChainBuilder.withTranspositionMoveSorter();
+        interiorChainBuilder.transpositionHeadMoveSorter();
+        quiescenceChainBuilder.transpositionHeadMoveSorter();
+        return this;
+    }
+
+    public AlphaBetaBuilder transpositionTailMoveSorter() {
+        if (!withTranspositionTable) {
+            throw new RuntimeException("You must enable TranspositionTable first");
+        }
+        interiorChainBuilder.transpositionTailMoveSorter();
+        quiescenceChainBuilder.transpositionTailMoveSorter();
         return this;
     }
 
@@ -501,13 +510,14 @@ public class AlphaBetaBuilder {
                 .withTranspositionTable()
                 .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
                 .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
-                .withTranspositionMoveSorter()
 
                 // Quiescence feature
                 .withQuiescence()
                 .withDeltaPruning()
 
                 // Sorter features
+                .transpositionHeadMoveSorter()
+                .transpositionTailMoveSorter()
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
                 .withMvvLvaSorter()
