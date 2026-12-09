@@ -16,10 +16,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
  * @author Mauricio Coria
@@ -62,9 +59,9 @@ public class TranspositionHeadMoveScorerTest {
 
         scorer.beforeSort(0);
 
-        assertEquals(910, scorer.score(move));
+        assertEquals(900, scorer.score(move));
         assertEquals(20, scorer.score(otherMove));
-        verify(next).score(move);
+        verify(next, never()).score(move);
         verify(next).score(otherMove);
     }
 

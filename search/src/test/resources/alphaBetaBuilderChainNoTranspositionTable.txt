@@ -54,84 +54,64 @@ AlphaBetaFlowControl @ 10
 	|
 	 -> Sorter
 		|
-		NodeMoveSorter @ 25
+		SelNodeMoveSorter @ 25
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			PrincipalVariationComparator @ 26
+			PrincipalMoveScore @ 26
 			|
-			QuietComparator @ 27
+			RecaptureScorer @ 27
 			|
-			 -> NoQuietComparatorNode
-				|
-				PromotionComparator @ 28
-				|
-				RecaptureMoveComparator @ 29
-				|
-				MvvLvaComparator @ 30
-				|
-				EvaluatorCacheComparator @ 31 [EvaluatorCache: EvaluatorCacheArray @ 14]
-				|
-				DefaultMoveComparator @ 32
-
-			 -> QuietComparatorNode
-				|
-				KillerMoveComparator @ 33
-				|
-				EvaluatorCacheComparator @ 31 [EvaluatorCache: EvaluatorCacheArray @ 14]
-				|
-				DefaultMoveComparator @ 32
+			MvvLvaScorer @ 28
+			|
+			NullMoveScorer @ 29
 	|
-	PropagatePV @ 34
+	PropagatePV @ 30
 	|
-	KillerMoveTracker @ 35
+	KillerMoveTracker @ 31
 	|
 	AlphaBetaFlowControl @ 10 -> LOOP
 
  -> QuiescenceNode
 	|
-	ExtendPV @ 36
+	ExtendPV @ 32
 	|
-	QSStandingPat @ 37 [Evaluator: EvaluatorCacheAdapter @ 13 [EvaluatorCache: EvaluatorCacheArray @ 14] -> EvaluatorByMaterial @ 15]
+	QSStandingPat @ 33 [Evaluator: EvaluatorCacheAdapter @ 13 [EvaluatorCache: EvaluatorCacheArray @ 14] -> EvaluatorByMaterial @ 15]
 	|
-	QSAlphaBeta @ 38
+	QSAlphaBeta @ 34
 	|
 	 -> Sorter
 		|
-		NodeMoveSorter @ 39
+		SelNodeMoveSorter @ 35
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			PrincipalVariationComparator @ 40
+			PrincipalMoveScore @ 36
 			|
-			PromotionComparator @ 41
+			RecaptureScorer @ 37
 			|
-			RecaptureMoveComparator @ 42
+			MvvLvaScorer @ 38
 			|
-			MvvLvaComparator @ 43
-			|
-			EvaluatorCacheComparator @ 44 [EvaluatorCache: EvaluatorCacheArray @ 14]
-			|
-			DefaultMoveComparator @ 45
+			NullMoveScorer @ 39
 	|
-	PropagatePV @ 46
+	PropagatePV @ 40
 	|
 	AlphaBetaFlowControl @ 10 -> LOOP
 
 
 SearchByCycleListeners:
-	EvaluatorCacheListener @ 47
-	SetSearchTimers @ 48
+	EvaluatorCacheListener @ 41
+	SetSearchTimers @ 42
 	AlphaBetaFlowControl @ 10
-	PrincipalVariationComparator @ 26
-	PrincipalVariationComparator @ 40
-	RootMoveEvaluationCollection @ 49
+	PrincipalMoveScore @ 26
+	PrincipalMoveScore @ 36
+	RootMoveEvaluationCollection @ 43
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4
 
 SearchByDepthListener:
-	SetSearchTimers @ 48
-	RootMoveEvaluationBest @ 50
+	SetSearchTimers @ 42
+	RootMoveEvaluationBest @ 44
 
 SearchByWindowsListeners:
 
@@ -139,49 +119,45 @@ StopSearchingListener:
 	AlphaBetaFlowControl @ 10
 
 ResetListener:
-	EvaluatorCacheListener @ 47
+	EvaluatorCacheListener @ 41
 
 Acceptor:
-	SetGameToEvaluator @ 51
+	SetGameToEvaluator @ 45
 	EvaluatorCacheAdapter @ 13
-	EvaluatorCacheListener @ 47
-	EvaluatorCacheDump @ 52
-	SetGameToEndGameTableBase @ 53
+	EvaluatorCacheListener @ 41
+	EvaluatorCacheDump @ 46
+	SetGameToEndGameTableBase @ 47
 	SearchByDepthImp @ 2
-	SetSearchTimers @ 48
+	SetSearchTimers @ 42
 	AlphaBetaFlowControl @ 10
 	AlphaBetaEvaluation @ 12
 	ExtendPV @ 11
 	AlphaBetaEvaluation @ 22
 	ExtendPV @ 21
-	NodeMoveSorter @ 25
-	QuietComparator @ 27
-	PrincipalVariationComparator @ 26
-	RecaptureMoveComparator @ 29
-	EvaluatorCacheComparator @ 31
-	KillerMoveComparator @ 33
+	SelNodeMoveSorter @ 25
+	PrincipalMoveScore @ 26
+	RecaptureScorer @ 27
 	AlphaBeta @ 24
 	ExtendPV @ 23
-	PropagatePV @ 34
-	KillerMoveTracker @ 35
+	PropagatePV @ 30
+	KillerMoveTracker @ 31
 	ExtendPV @ 19
 	ExtendPV @ 16
 	EgtbEvaluation @ 17
-	NodeMoveSorter @ 39
-	PrincipalVariationComparator @ 40
-	RecaptureMoveComparator @ 42
-	EvaluatorCacheComparator @ 44
-	QSStandingPat @ 37
-	QSAlphaBeta @ 38
-	ExtendPV @ 36
-	PropagatePV @ 46
+	SelNodeMoveSorter @ 35
+	PrincipalMoveScore @ 36
+	RecaptureScorer @ 37
+	QSStandingPat @ 33
+	QSAlphaBeta @ 34
+	ExtendPV @ 32
+	PropagatePV @ 40
 	RootMoveSorter @ 7
 	RootMoveEvaluationTracker @ 8
-	RootMoveEvaluationBest @ 50
-	RootMoveEvaluationCollection @ 49
+	RootMoveEvaluationBest @ 44
+	RootMoveEvaluationCollection @ 43
 	ExtendPV @ 5
 	PropagatePV @ 9
-	PVCalculator @ 54
+	PVCalculator @ 48
 	AlphaBeta @ 6
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

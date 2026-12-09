@@ -50,35 +50,25 @@ AlphaBetaFlowControl @ 8
 	|
 	 -> Sorter
 		|
-		NodeMoveSorter @ 21
+		SelNodeMoveSorter @ 21
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			QuietComparator @ 22
-			|
-			 -> NoQuietComparatorNode
-				|
-				PromotionComparator @ 23
-				|
-				DefaultMoveComparator @ 24
-
-			 -> QuietComparatorNode
-				|
-				DefaultMoveComparator @ 24
+			NullMoveScorer @ 22
 	|
-	PropagatePV @ 25
+	PropagatePV @ 23
 	|
 	AlphaBetaFlowControl @ 8 -> LOOP
 
 
 SearchByCycleListeners:
-	SetSearchTimers @ 26
+	SetSearchTimers @ 24
 	AlphaBetaFlowControl @ 8
-	RootMoveEvaluationCollection @ 27
+	RootMoveEvaluationCollection @ 25
 
 SearchByDepthListener:
-	SetSearchTimers @ 26
-	RootMoveEvaluationBest @ 28
+	SetSearchTimers @ 24
+	RootMoveEvaluationBest @ 26
 
 SearchByWindowsListeners:
 
@@ -88,29 +78,28 @@ StopSearchingListener:
 ResetListener:
 
 Acceptor:
-	SetGameToEvaluator @ 29
-	SetGameToEndGameTableBase @ 30
+	SetGameToEvaluator @ 27
+	SetGameToEndGameTableBase @ 28
 	SearchByDepthImp @ 2
-	SetSearchTimers @ 26
+	SetSearchTimers @ 24
 	AlphaBetaFlowControl @ 8
 	AlphaBetaEvaluation @ 10
 	ExtendPV @ 9
 	AlphaBetaEvaluation @ 18
 	ExtendPV @ 17
-	NodeMoveSorter @ 21
-	QuietComparator @ 22
+	SelNodeMoveSorter @ 21
 	AlphaBeta @ 20
 	ExtendPV @ 19
-	PropagatePV @ 25
+	PropagatePV @ 23
 	ExtendPV @ 15
 	ExtendPV @ 12
 	EgtbEvaluation @ 13
 	RootMoveSorter @ 5
 	RootMoveEvaluationTracker @ 6
-	RootMoveEvaluationBest @ 28
-	RootMoveEvaluationCollection @ 27
+	RootMoveEvaluationBest @ 26
+	RootMoveEvaluationCollection @ 25
 	ExtendPV @ 3
 	PropagatePV @ 7
-	PVCalculator @ 31
+	PVCalculator @ 29
 	AlphaBeta @ 4
 
