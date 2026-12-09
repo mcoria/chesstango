@@ -10,7 +10,7 @@ import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
 import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
 import net.chesstango.search.sorters.SortListener;
-import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -31,12 +31,11 @@ public class TranspositionTailMoveScorer implements MoveScorer, Acceptor, SortLi
     @Setter
     private Game game;
 
-    private final TranspositionEntry moveEntry;
+    private static final int MAX_MOVES = 100;
 
+    private final TranspositionEntry moveEntry;
     private final MoveToValue[] moveToValues;
     private int movesInArray;
-
-    private static final int MAX_MOVES = 100;
 
     public TranspositionTailMoveScorer() {
         moveEntry = new TranspositionEntry();
@@ -75,8 +74,8 @@ public class TranspositionTailMoveScorer implements MoveScorer, Acceptor, SortLi
     public int score(Move move) {
         for (int i = 0; i < movesInArray; i++) {
             MoveToValue moveToValue = moveToValues[i];
-            if (moveToValue.move == move) {
-                return 700 + i;
+            if (moveToValue.move.equals(move)) {
+                return 1000 * i;
             }
         }
 

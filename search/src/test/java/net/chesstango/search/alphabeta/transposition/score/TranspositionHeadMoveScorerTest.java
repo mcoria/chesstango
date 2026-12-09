@@ -9,7 +9,7 @@ import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
 import net.chesstango.search.alphabeta.transposition.TTableMap;
 import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
-import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

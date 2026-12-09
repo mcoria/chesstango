@@ -1,4 +1,4 @@
-package net.chesstango.search.sorters.score;
+package net.chesstango.search.sorters.scores;
 
 import net.chesstango.board.Piece;
 import net.chesstango.board.PiecePositioned;
@@ -30,7 +30,6 @@ public class NullMoveScorer implements MoveScorer, Acceptor {
             case BISHOP_WHITE, BISHOP_BLACK -> 4;
             case KNIGHT_WHITE, KNIGHT_BLACK -> 5;
             case PAWN_WHITE, PAWN_BLACK -> 6;
-            default -> throw new RuntimeException("Invalid move piece");
         };
     }
 }

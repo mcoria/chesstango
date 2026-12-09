@@ -60,7 +60,7 @@ module net.chesstango.search {
     exports net.chesstango.search.sorters;
     exports net.chesstango.search.visitors;
     exports net.chesstango.search;
-    exports net.chesstango.search.sorters.score;
+    exports net.chesstango.search.sorters.scores;
     exports net.chesstango.search.alphabeta.pv.score;
     exports net.chesstango.search.alphabeta.transposition.score;
 

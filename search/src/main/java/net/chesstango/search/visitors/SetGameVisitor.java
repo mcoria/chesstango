@@ -18,7 +18,7 @@ import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparat
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScore;
+import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationCollection;
 import net.chesstango.search.alphabeta.root.filters.RootMoveEvaluationTracker;
@@ -39,7 +39,7 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMove
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;
-import net.chesstango.search.sorters.score.RecaptureScorer;
+import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 /**
  * Visitor implementation that propagates a Game instance to all components in the search algorithm chain.
@@ -274,8 +274,8 @@ public class SetGameVisitor implements Visitor {
     }
 
     @Override
-    public void visit(PrincipalMoveScore principalMoveScore) {
-        principalMoveScore.setGame(game);
+    public void visit(PrincipalMoveScorer principalMoveScorer) {
+        principalMoveScorer.setGame(game);
     }
 
     @Override

@@ -9,14 +9,14 @@ import net.chesstango.search.PVMove;
 import net.chesstango.search.SearchListener;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.sorters.SortListener;
-import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
 
 import java.util.List;
 
 /**
  * @author Mauricio Coria
  */
-public class PrincipalMoveScore implements MoveScorer, Acceptor, SearchListener, SortListener {
+public class PrincipalMoveScorer implements MoveScorer, Acceptor, SearchListener, SortListener {
 
     @Getter
     @Setter
@@ -61,7 +61,7 @@ public class PrincipalMoveScore implements MoveScorer, Acceptor, SearchListener,
     @Override
     public int score(Move move) {
         if (pvMove != null && pvMove.equals(move)) {
-            return 1_000;
+            return Integer.MAX_VALUE;
         }
         return next.score(move);
     }

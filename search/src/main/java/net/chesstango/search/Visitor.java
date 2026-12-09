@@ -3,7 +3,7 @@ package net.chesstango.search;
 import net.chesstango.search.alphabeta.core.filters.AlphaBeta;
 import net.chesstango.search.alphabeta.core.filters.AlphaBetaFlowControl;
 import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheDump;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScore;
+import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.core.listeners.SetSearchTimers;
@@ -65,10 +65,10 @@ import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.score.MvvLvaScorer;
-import net.chesstango.search.sorters.score.NullMoveScorer;
-import net.chesstango.search.sorters.score.PromotionScorer;
-import net.chesstango.search.sorters.score.RecaptureScorer;
+import net.chesstango.search.sorters.scores.MvvLvaScorer;
+import net.chesstango.search.sorters.scores.NullMoveScorer;
+import net.chesstango.search.sorters.scores.PromotionScorer;
+import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 /**
  * @author Mauricio Coria
@@ -378,7 +378,7 @@ public interface Visitor {
      *
      * Comparator elements
      */
-    default void visit(PrincipalMoveScore principalMoveScore) {
+    default void visit(PrincipalMoveScorer principalMoveScorer) {
     }
 
     default void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {

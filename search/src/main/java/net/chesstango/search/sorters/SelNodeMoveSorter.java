@@ -7,7 +7,7 @@ import net.chesstango.board.moves.Move;
 import net.chesstango.board.moves.containers.MoveContainerReader;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
-import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
 
 import java.util.ArrayList;
 import java.util.List;

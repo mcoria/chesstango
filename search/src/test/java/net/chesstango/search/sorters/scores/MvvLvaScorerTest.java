@@ -1,4 +1,4 @@
-package net.chesstango.search.sorters.score;
+package net.chesstango.search.sorters.scores;
 
 import net.chesstango.board.Game;
 import net.chesstango.board.Square;

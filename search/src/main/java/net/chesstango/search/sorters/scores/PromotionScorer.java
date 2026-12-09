@@ -1,4 +1,4 @@
-package net.chesstango.search.sorters.score;
+package net.chesstango.search.sorters.scores;
 
 import lombok.Getter;
 import lombok.Setter;

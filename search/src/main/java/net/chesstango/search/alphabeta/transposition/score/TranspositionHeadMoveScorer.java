@@ -10,7 +10,7 @@ import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
 import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
 import net.chesstango.search.sorters.SortListener;
-import net.chesstango.search.sorters.score.MoveScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
 
 /**
  * @author Mauricio Coria
@@ -57,7 +57,7 @@ public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortLi
     @Override
     public int score(Move move) {
         if (bestMoveEncoded != 0 && bestMoveEncoded == move.binaryEncoding()) {
-            return 900;
+            return Integer.MAX_VALUE - 1;
         }
         return next.score(move);
     }
