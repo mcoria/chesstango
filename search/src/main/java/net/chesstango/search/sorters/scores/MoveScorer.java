@@ -6,5 +6,5 @@ import net.chesstango.board.moves.Move;
  * @author Mauricio Coria
  */
 public interface MoveScorer {
-    int score(Move move);
+    long score(Move move);
 }

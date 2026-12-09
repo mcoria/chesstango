@@ -54,12 +54,12 @@ public class TranspositionHeadMoveScorerTest {
                 .setDraft((byte) 1)
                 .setMove(move.binaryEncoding())
                 .setValue(1));
-        when(next.score(move)).thenReturn(10);
-        when(next.score(otherMove)).thenReturn(20);
+        when(next.score(move)).thenReturn(10L);
+        when(next.score(otherMove)).thenReturn(20L);
 
         scorer.beforeSort(0);
 
-        assertEquals(900, scorer.score(move));
+        assertEquals(2L * Integer.MAX_VALUE + 1, scorer.score(move));
         assertEquals(20, scorer.score(otherMove));
         verify(next, never()).score(move);
         verify(next).score(otherMove);
@@ -75,7 +75,7 @@ public class TranspositionHeadMoveScorerTest {
                 .setValue(1));
         scorer.beforeSort(0);
         tTable.clear();
-        when(next.score(move)).thenReturn(10);
+        when(next.score(move)).thenReturn(10L);
 
         scorer.beforeSort(0);
 
@@ -93,7 +93,7 @@ public class TranspositionHeadMoveScorerTest {
             return true;
         }).when(mismatchedTTable).load(anyLong(), any(TranspositionEntry.class));
         scorer.setTTable(mismatchedTTable);
-        when(next.score(move)).thenReturn(10);
+        when(next.score(move)).thenReturn(10L);
 
         scorer.beforeSort(0);
 

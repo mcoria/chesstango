@@ -141,7 +141,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
         if (transpositionTailMoveScorer != null) {
             listenerMediator.add(transpositionTailMoveScorer);
-            selNodeMoveSorter.addSortListener(transpositionTailMoveScorer);
+            //selNodeMoveSorter.addSortListener(transpositionTailMoveScorer);
         }
 
         if (promotionScorer != null) {

@@ -283,10 +283,4 @@ public class SetGameVisitor implements Visitor {
         transpositionHeadMoveScorer.setGame(game);
     }
 
-    @Override
-    public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
-        transpositionTailMoveScorer.setGame(game);
-    }
-
-
 }

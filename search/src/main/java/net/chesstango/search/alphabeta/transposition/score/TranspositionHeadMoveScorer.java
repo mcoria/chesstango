@@ -34,6 +34,10 @@ public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortLi
     @Getter(AccessLevel.PACKAGE)
     private short bestMoveEncoded;
 
+    @Setter(AccessLevel.PACKAGE)
+    @Getter(AccessLevel.PACKAGE)
+    private int bestMoveValue;
+
     public TranspositionHeadMoveScorer() {
         entryWorkspace = new TranspositionEntry();
     }
@@ -46,18 +50,18 @@ public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortLi
     @Override
     public void beforeSort(final int currentPly) {
         long hash = game.getPosition().getZobristHash();
-
         if (tTable.load(hash, entryWorkspace) && hash == entryWorkspace.getHash()) {
             bestMoveEncoded = entryWorkspace.getMove();
+            bestMoveValue = entryWorkspace.getValue();
         } else {
             bestMoveEncoded = 0;
         }
     }
 
     @Override
-    public int score(Move move) {
+    public long score(Move move) {
         if (bestMoveEncoded != 0 && bestMoveEncoded == move.binaryEncoding()) {
-            return Integer.MAX_VALUE - 1;
+            return 2L * Integer.MAX_VALUE + bestMoveValue;
         }
         return next.score(move);
     }

@@ -44,7 +44,7 @@ public class RecaptureScorer implements MoveScorer, Acceptor, SortListener {
     }
 
     @Override
-    public int score(Move move) {
+    public long score(Move move) {
         int add = 0;
         if (previousMoveToSquare != null) {
             Square moveToSquare = move.getTo().square();

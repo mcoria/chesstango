@@ -54,7 +54,7 @@ public class MvvLvaScorer implements MoveScorer, Acceptor {
     }
 
     @Override
-    public int score(Move move) {
+    public long score(Move move) {
         int value = getValue(move);
         return value + next.score(move);
     }

@@ -45,11 +45,11 @@ public class PrincipalMoveScorerTest {
         when(position.getZobristHash()).thenReturn(POSITION_HASH);
         principalMoveScorer.setGame(game);
         principalMoveScorer.setLastPVMoves(List.of(new PVMove(456L, otherMove), new PVMove(POSITION_HASH, move)));
-        when(next.score(otherMove)).thenReturn(10);
+        when(next.score(otherMove)).thenReturn(10L);
 
         principalMoveScorer.beforeSort(1);
 
-        assertEquals(1_000, principalMoveScorer.score(move));
+        assertEquals(Long.MAX_VALUE, principalMoveScorer.score(move));
         assertEquals(10, principalMoveScorer.score(otherMove));
         verify(next).score(otherMove);
     }
@@ -62,7 +62,7 @@ public class PrincipalMoveScorerTest {
         when(position.getZobristHash()).thenReturn(POSITION_HASH);
         principalMoveScorer.setGame(game);
         principalMoveScorer.setLastPVMoves(List.of(new PVMove(456L, move)));
-        when(next.score(move)).thenReturn(25);
+        when(next.score(move)).thenReturn(25L);
 
         principalMoveScorer.beforeSort(0);
 
@@ -73,7 +73,7 @@ public class PrincipalMoveScorerTest {
     @Test
     public void score_DelegatesWhenCurrentPlyIsOutsidePrincipalVariation() {
         principalMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
-        when(next.score(move)).thenReturn(25);
+        when(next.score(move)).thenReturn(25L);
 
         principalMoveScorer.beforeSort(1);
 
@@ -89,7 +89,7 @@ public class PrincipalMoveScorerTest {
         when(position.getZobristHash()).thenReturn(POSITION_HASH);
         principalMoveScorer.setGame(game);
         principalMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
-        when(next.score(move)).thenReturn(25);
+        when(next.score(move)).thenReturn(25L);
         principalMoveScorer.beforeSort(0);
 
         principalMoveScorer.afterSort();
@@ -101,7 +101,7 @@ public class PrincipalMoveScorerTest {
     @Test
     public void beforeSearch_ClearsPrincipalVariationLine() {
         principalMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
-        when(next.score(move)).thenReturn(25);
+        when(next.score(move)).thenReturn(25L);
 
         principalMoveScorer.beforeSearch();
         principalMoveScorer.beforeSort(0);

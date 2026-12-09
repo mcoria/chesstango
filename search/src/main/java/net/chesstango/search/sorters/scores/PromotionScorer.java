@@ -23,7 +23,7 @@ public class PromotionScorer implements MoveScorer, Acceptor {
     }
 
     @Override
-    public int score(Move move) {
+    public long score(Move move) {
         int add = 0;
 
         if (move instanceof MovePromotion movePromotion) {

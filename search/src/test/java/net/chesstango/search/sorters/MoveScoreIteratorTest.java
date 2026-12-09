@@ -23,9 +23,9 @@ public class MoveScoreIteratorTest {
         Move mediumScore = mock(Move.class);
         Move highScore = mock(Move.class);
         List<MoveScore> movesScores = new ArrayList<>(List.of(
-                new MoveScore(lowScore, 10),
-                new MoveScore(highScore, 30),
-                new MoveScore(mediumScore, 20)
+                new MoveScore(lowScore, 10L),
+                new MoveScore(highScore, 30L),
+                new MoveScore(mediumScore, 20L)
         ));
         MoveScoreIterator iterator = new MoveScoreIterator(movesScores);
 
@@ -43,9 +43,9 @@ public class MoveScoreIteratorTest {
         Move second = mock(Move.class);
         Move lowerScore = mock(Move.class);
         MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(
-                new MoveScore(first, 10),
-                new MoveScore(lowerScore, 5),
-                new MoveScore(second, 10)
+                new MoveScore(first, 10L),
+                new MoveScore(lowerScore, 5L),
+                new MoveScore(second, 10L)
         )));
 
         assertSame(first, iterator.next());
@@ -61,7 +61,7 @@ public class MoveScoreIteratorTest {
         assertNull(emptyIterator.next());
 
         Move move = mock(Move.class);
-        MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(new MoveScore(move, 1))));
+        MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(new MoveScore(move, 1L))));
 
         assertTrue(iterator.hasNext());
         assertSame(move, iterator.next());

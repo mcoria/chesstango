@@ -17,7 +17,7 @@ public class NullMoveScorer implements MoveScorer, Acceptor {
     }
 
     @Override
-    public int score(Move move) {
+    public long score(Move move) {
         PiecePositioned from = move.getFrom();
         return getMovePieceValue(from.piece());
     }

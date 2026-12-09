@@ -59,9 +59,9 @@ public class PrincipalMoveScorer implements MoveScorer, Acceptor, SearchListener
     }
 
     @Override
-    public int score(Move move) {
+    public long score(Move move) {
         if (pvMove != null && pvMove.equals(move)) {
-            return Integer.MAX_VALUE;
+            return Long.MAX_VALUE;
         }
         return next.score(move);
     }
