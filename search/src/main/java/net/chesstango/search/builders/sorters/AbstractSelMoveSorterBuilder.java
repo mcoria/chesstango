@@ -78,7 +78,7 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
 
                 case RecaptureScorer recaptureScorer -> recaptureScorer.setNext(next);
 
-                case PromotionScorer _, MvvLvaScorer _, NullMoveScorer _ -> {
+                case PromotionScorer _, MvvLvaScorer _, JumpScorer _ -> {
 
                 }
 

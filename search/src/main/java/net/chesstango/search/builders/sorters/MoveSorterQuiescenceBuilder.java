@@ -18,7 +18,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private final SelNodeMoveSorter selNodeMoveSorter;
     private DebugMoveSorter debugMoveSorter;
 
-    private final NullMoveScorer nullMoveScorer;
+    private final JumpScorer jumpScorer;
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
@@ -37,7 +37,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
 
     public MoveSorterQuiescenceBuilder() {
         this.selNodeMoveSorter = new SelNodeMoveSorter(move -> !move.isQuiet());
-        this.nullMoveScorer = new NullMoveScorer();
+        this.jumpScorer = new JumpScorer();
     }
 
     @Override
@@ -217,7 +217,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
         }
          */
 
-        chain.add(nullMoveScorer);
+        chain.add(jumpScorer);
 
         return linkMoveScorerChain(chain);
     }

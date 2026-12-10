@@ -10,12 +10,12 @@ import net.chesstango.search.Visitor;
 public class DefaultScorer implements MoveScorer, Acceptor {
     private final PromotionScorer promotionScorer;
     private final MvvLvaScorer mvvLvaScorer;
-    private final NullMoveScorer nullMoveScorer;
+    private final JumpScorer jumpScorer;
 
     public DefaultScorer() {
         promotionScorer = new PromotionScorer();
         mvvLvaScorer = new MvvLvaScorer();
-        nullMoveScorer = new NullMoveScorer();
+        jumpScorer = new JumpScorer();
     }
 
 
@@ -26,6 +26,6 @@ public class DefaultScorer implements MoveScorer, Acceptor {
 
     @Override
     public long score(Move move) {
-        return promotionScorer.score(move) + mvvLvaScorer.score(move) + nullMoveScorer.score(move);
+        return promotionScorer.score(move) + mvvLvaScorer.score(move) + jumpScorer.score(move);
     }
 }

@@ -390,6 +390,6 @@ public interface Visitor {
     default void visit(RecaptureScorer recaptureScorer) {
     }
 
-    default void visit(NullMoveScorer nullMoveScorer) {
+    default void visit(JumpScorer jumpScorer) {
     }
 }

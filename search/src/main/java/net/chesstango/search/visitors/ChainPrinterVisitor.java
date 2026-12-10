@@ -522,9 +522,9 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
-    public void visit(NullMoveScorer nullMoveScorer) {
+    public void visit(JumpScorer jumpScorer) {
         printChainDownLine();
-        printNodeObjectText(nullMoveScorer);
+        printNodeObjectText(jumpScorer);
     }
 
 

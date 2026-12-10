@@ -19,7 +19,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     private DebugMoveSorter debugMoveSorter;
 
 
-    private final NullMoveScorer nullMoveScorer;
+    private final JumpScorer jumpScorer;
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
@@ -39,7 +39,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
     public MoveSorterInteriorBuilder() {
         this.selNodeMoveSorter = new SelNodeMoveSorter();
-        this.nullMoveScorer = new NullMoveScorer();
+        this.jumpScorer = new JumpScorer();
     }
 
     @Override
@@ -207,7 +207,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
         }
          */
 
-        chain.add(nullMoveScorer);
+        chain.add(jumpScorer);
 
         return linkMoveScorerChain(chain);
     }
