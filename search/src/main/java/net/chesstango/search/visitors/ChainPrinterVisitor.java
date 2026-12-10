@@ -517,18 +517,8 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
-    public void visit(PromotionScorer promotionScorer) {
-        print(promotionScorer, promotionScorer.getNext());
-    }
-
-    @Override
     public void visit(RecaptureScorer recaptureScorer) {
         print(recaptureScorer, recaptureScorer.getNext());
-    }
-
-    @Override
-    public void visit(MvvLvaScorer mvvLvaScorer) {
-        print(mvvLvaScorer, mvvLvaScorer.getNext());
     }
 
     @Override

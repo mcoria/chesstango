@@ -67,7 +67,8 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
             MoveScorer currentSorter = chain.get(i);
             MoveScorer next = chain.get(i + 1);
             switch (currentSorter) {
-                case PrincipalVariationMoveScorer principalVariationMoveScorer -> principalVariationMoveScorer.setNext(next);
+                case PrincipalVariationMoveScorer principalVariationMoveScorer ->
+                        principalVariationMoveScorer.setNext(next);
 
                 case TranspositionHeadMoveScorer transpositionHeadMoveScorer ->
                         transpositionHeadMoveScorer.setNext(next);
@@ -75,13 +76,10 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
                 case TranspositionTailMoveScorer transpositionTailMoveScorer ->
                         transpositionTailMoveScorer.setNext(next);
 
-                case PromotionScorer promotionScorer -> promotionScorer.setNext(next);
-
                 case RecaptureScorer recaptureScorer -> recaptureScorer.setNext(next);
 
-                case MvvLvaScorer mvvLvaScorer -> mvvLvaScorer.setNext(next);
+                case PromotionScorer _, MvvLvaScorer _, NullMoveScorer _ -> {
 
-                case NullMoveScorer nullMoveScorer -> {
                 }
 
                 case null -> throw new RuntimeException(String.format("MoveSorter %d is null", i));

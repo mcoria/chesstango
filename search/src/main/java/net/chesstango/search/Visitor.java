@@ -65,10 +65,7 @@ import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.scores.MvvLvaScorer;
-import net.chesstango.search.sorters.scores.NullMoveScorer;
-import net.chesstango.search.sorters.scores.PromotionScorer;
-import net.chesstango.search.sorters.scores.RecaptureScorer;
+import net.chesstango.search.sorters.scores.*;
 
 /**
  * @author Mauricio Coria
@@ -387,13 +384,10 @@ public interface Visitor {
     default void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
     }
 
-    default void visit(PromotionScorer promotionScorer) {
+    default void visit(DefaultScorer defaultScorer) {
     }
 
     default void visit(RecaptureScorer recaptureScorer) {
-    }
-
-    default void visit(MvvLvaScorer mvvLvaScorer) {
     }
 
     default void visit(NullMoveScorer nullMoveScorer) {

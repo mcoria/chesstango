@@ -9,12 +9,8 @@ import net.chesstango.search.Visitor;
 /**
  * @author Mauricio Coria
  */
-public class NullMoveScorer implements MoveScorer, Acceptor {
+public class NullMoveScorer implements MoveScorer {
 
-    @Override
-    public void accept(Visitor visitor) {
-        visitor.visit(this);
-    }
 
     @Override
     public long score(Move move) {
@@ -22,7 +18,7 @@ public class NullMoveScorer implements MoveScorer, Acceptor {
         return getMovePieceValue(from.piece());
     }
 
-    static int getMovePieceValue(Piece piece) {
+    static long getMovePieceValue(Piece piece) {
         return switch (piece) {
             case KING_WHITE, KING_BLACK -> 0;
             case ROOK_WHITE, ROOK_BLACK -> 1;
