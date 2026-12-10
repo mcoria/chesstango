@@ -28,7 +28,24 @@ public class JumpScorerTest {
 
     @Test
     public void tests() {
+        // no promotion, no captures, no en passant, WITHOUT castling
         executeTest(FEN.START_POSITION_STRING);
+        executeTest("4k3/8/8/8/8/8/8/4K3 w - - 0 1");
+        executeTest("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1");
+        executeTest("4k3/4p3/8/8/8/8/8/4K3 b - - 0 1");
+        executeTest("r3k3/8/8/8/8/8/8/4K2R w - - 0 1");
+        executeTest("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1");
+        executeTest("4k3/8/8/8/8/8/PPPPPPPP/4K3 w - - 0 1");
+        executeTest("4k3/8/8/8/8/8/8/2B1K3 w - - 0 1");
+        executeTest("4k3/pppppppp/8/8/8/8/8/4K3 b - - 0 1");
+        executeTest("4k3/8/8/p7/P7/8/8/4K3 w - - 0 1");
+
+        // no promotion, no captures, no en passant, WITH castling
+        executeTest("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1");
+        executeTest("r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1");
+        executeTest("r3k2r/p6p/8/8/8/8/P6P/R3K2R w KQkq - 0 1");
+        executeTest("r3k2r/p6p/8/8/8/8/P6P/R3K2R b KQkq - 0 1");
+        executeTest("4k3/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1");
     }
 
     void executeTest(String fen) {
