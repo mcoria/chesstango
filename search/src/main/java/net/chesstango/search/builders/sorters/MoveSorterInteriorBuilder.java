@@ -188,12 +188,12 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
             chain.add(transpositionTailMoveScorer);
         }
 
-        if (promotionScorer != null) {
-            chain.add(promotionScorer);
-        }
-
         if (recaptureScorer != null) {
             chain.add(recaptureScorer);
+        }
+
+        if (promotionScorer != null) {
+            chain.add(promotionScorer);
         }
 
         if (mvvLvaScorer != null) {
