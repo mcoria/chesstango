@@ -8,8 +8,8 @@ import net.chesstango.search.Visitor;
  * @author Mauricio Coria
  */
 public class DefaultScorer implements MoveScorer, Acceptor {
-    private static final int PROMOTION_FACTOR = 1;
-    private static final int MVV_LVA_FACTOR = 1;
+    private static final int PROMOTION_FACTOR = 1_500_000;
+    private static final int MVV_LVA_FACTOR = 25_000;
     private static final int JUMP_FACTOR = 1;
 
     private final PromotionScorer promotionScorer;

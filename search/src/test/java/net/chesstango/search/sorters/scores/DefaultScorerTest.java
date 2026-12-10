@@ -30,6 +30,15 @@ public class DefaultScorerTest {
     public void tests() {
         executeTest(FEN.START_POSITION_STRING);
         executeTest("rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w - - 0 1");
+        executeTest("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1");
+        executeTest("4k3/8/8/8/3r4/8/8/3RK3 w - - 0 1");
+        executeTest("4k3/8/8/8/2b5/8/8/4KB2 b - - 0 1");
+        executeTest("4k3/8/8/8/8/2n5/8/2R1K3 w - - 0 1");
+        executeTest("r3k3/8/8/8/8/8/8/R3K3 w - - 0 1");
+        executeTest("r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w - - 2 3");
+        executeTest("4k3/8/8/8/3p4/2P5/8/4K3 b - - 0 1");
+        executeTest("3qk3/8/8/8/8/8/3Q4/3K4 w - - 0 1");
+        executeTest("4k3/8/8/5n2/4B3/8/8/4K3 w - - 0 1");
     }
 
     void executeTest(String fen) {
