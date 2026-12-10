@@ -5,7 +5,7 @@ import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
-import net.chesstango.search.sorters.comparators.DefaultMoveComparator;
+import net.chesstango.search.sorters.comparators.DefaultComparator;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
  * @author Mauricio Coria
  */
 public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
-    private final DefaultMoveComparator defaultMoveComparator;
+    private final DefaultComparator defaultComparator;
     private final NodeMoveSorter nodeMoveSorter;
     private DebugMoveSorter debugMoveSorter;
 
@@ -25,7 +25,7 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
 
     public MoveSorterCheckEvasionBuilder() {
         this.nodeMoveSorter = new NodeMoveSorter();
-        this.defaultMoveComparator = new DefaultMoveComparator();
+        this.defaultComparator = new DefaultComparator();
     }
 
     @Override
@@ -91,7 +91,7 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
             chain.add(principalVariationComparator);
         }
 
-        chain.add(defaultMoveComparator);
+        chain.add(defaultComparator);
 
         return linkMoveComparatorChain(chain);
     }

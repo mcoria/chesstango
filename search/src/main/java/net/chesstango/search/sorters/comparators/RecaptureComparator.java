@@ -15,7 +15,7 @@ import java.util.Objects;
 /**
  * @author Mauricio Coria
  */
-public class RecaptureMoveComparator implements MoveComparator, Acceptor, SortListener {
+public class RecaptureComparator implements MoveComparator, Acceptor, SortListener {
 
     @Getter
     @Setter

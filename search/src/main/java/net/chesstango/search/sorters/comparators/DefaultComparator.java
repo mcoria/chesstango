@@ -15,7 +15,7 @@ import net.chesstango.search.Visitor;
  *
  * @author Mauricio Coria
  */
-public class DefaultMoveComparator implements MoveComparator, Acceptor {
+public class DefaultComparator implements MoveComparator, Acceptor {
 
     @Override
     public void accept(Visitor visitor) {

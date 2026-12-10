@@ -320,7 +320,7 @@ public interface Visitor {
      *
      * Comparator elements
      */
-    default void visit(DefaultMoveComparator defaultMoveComparator) {
+    default void visit(DefaultComparator defaultComparator) {
     }
 
     default void visit(PrincipalVariationComparator principalVariationComparator) {
@@ -344,7 +344,7 @@ public interface Visitor {
     default void visit(PromotionComparator promotionComparator) {
     }
 
-    default void visit(RecaptureMoveComparator recaptureMoveComparator) {
+    default void visit(RecaptureComparator recaptureComparator) {
     }
 
     default void visit(MvvLvaComparator mvvLvaComparator) {

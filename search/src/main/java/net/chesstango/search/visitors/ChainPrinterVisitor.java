@@ -462,8 +462,8 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
-    public void visit(RecaptureMoveComparator recaptureMoveComparator) {
-        print(recaptureMoveComparator, recaptureMoveComparator.getNext());
+    public void visit(RecaptureComparator recaptureComparator) {
+        print(recaptureComparator, recaptureComparator.getNext());
     }
 
     @Override
@@ -492,9 +492,9 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
-    public void visit(DefaultMoveComparator defaultMoveComparator) {
+    public void visit(DefaultComparator defaultComparator) {
         printChainDownLine();
-        printNodeObjectText(defaultMoveComparator);
+        printNodeObjectText(defaultComparator);
     }
 
     /**

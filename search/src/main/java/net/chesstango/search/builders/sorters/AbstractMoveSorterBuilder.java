@@ -11,7 +11,7 @@ import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.comparators.MvvLvaComparator;
 import net.chesstango.search.sorters.comparators.PromotionComparator;
-import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;
+import net.chesstango.search.sorters.comparators.RecaptureComparator;
 
 import java.util.List;
 
@@ -73,8 +73,8 @@ public abstract class AbstractMoveSorterBuilder implements MoveSorterBuilder {
             switch (currentComparator) {
                 case TranspositionHeadMoveComparator headMoveComparator -> headMoveComparator.setNext(next);
                 case TranspositionTailMoveComparator tailMoveComparator -> tailMoveComparator.setNext(next);
-                case RecaptureMoveComparator recaptureMoveComparatorFilter ->
-                        recaptureMoveComparatorFilter.setNext(next);
+                case RecaptureComparator recaptureComparatorFilter ->
+                        recaptureComparatorFilter.setNext(next);
                 case EvaluatorCacheComparator evaluatorCacheComparatorFilter ->
                         evaluatorCacheComparatorFilter.setNext(next);
                 case KillerMoveComparator moveComparator -> moveComparator.setNext(next);

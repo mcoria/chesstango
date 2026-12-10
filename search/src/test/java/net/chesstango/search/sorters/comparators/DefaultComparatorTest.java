@@ -8,7 +8,6 @@ import net.chesstango.board.iterators.Cardinal;
 import net.chesstango.board.moves.Move;
 import net.chesstango.board.moves.containers.MoveContainerReader;
 import net.chesstango.gardel.fen.FEN;
-import net.chesstango.search.sorters.comparators.DefaultMoveComparator;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,13 +23,13 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author Mauricio Coria
  */
-public class DefaultMoveComparatorTest {
+public class DefaultComparatorTest {
 
-    private DefaultMoveComparator defaultMoveComparator;
+    private DefaultComparator defaultComparator;
 
     @BeforeEach
     public void setUp() {
-        defaultMoveComparator = new DefaultMoveComparator();
+        defaultComparator = new DefaultComparator();
     }
 
     @AfterEach
@@ -69,41 +68,41 @@ public class DefaultMoveComparatorTest {
         Move moveKing = createSimpleKnightMove(PiecePositioned.of(Square.e2, Piece.KING_WHITE),
                 PiecePositioned.getPosition(Square.e3));
 
-        assertTrue(defaultMoveComparator.compare(moveQueen, moveKnight) > 0);
-        assertTrue(defaultMoveComparator.compare(moveQueen, moveBishop) > 0);
-        assertTrue(defaultMoveComparator.compare(moveQueen, moveRook) > 0);
-        assertTrue(defaultMoveComparator.compare(moveQueen, movePawn) > 0);
-        assertTrue(defaultMoveComparator.compare(moveQueen, moveKing) > 0);
+        assertTrue(defaultComparator.compare(moveQueen, moveKnight) > 0);
+        assertTrue(defaultComparator.compare(moveQueen, moveBishop) > 0);
+        assertTrue(defaultComparator.compare(moveQueen, moveRook) > 0);
+        assertTrue(defaultComparator.compare(moveQueen, movePawn) > 0);
+        assertTrue(defaultComparator.compare(moveQueen, moveKing) > 0);
 
-        assertTrue(defaultMoveComparator.compare(moveKnight, moveQueen) < 0);
-        assertTrue(defaultMoveComparator.compare(moveKnight, moveBishop) > 0);
-        assertTrue(defaultMoveComparator.compare(moveKnight, moveRook) > 0);
-        assertTrue(defaultMoveComparator.compare(moveKnight, movePawn) > 0);
-        assertTrue(defaultMoveComparator.compare(moveKnight, moveKing) > 0);
+        assertTrue(defaultComparator.compare(moveKnight, moveQueen) < 0);
+        assertTrue(defaultComparator.compare(moveKnight, moveBishop) > 0);
+        assertTrue(defaultComparator.compare(moveKnight, moveRook) > 0);
+        assertTrue(defaultComparator.compare(moveKnight, movePawn) > 0);
+        assertTrue(defaultComparator.compare(moveKnight, moveKing) > 0);
 
-        assertTrue(defaultMoveComparator.compare(moveBishop, moveQueen) < 0);
-        assertTrue(defaultMoveComparator.compare(moveBishop, moveKnight) < 0);
-        assertTrue(defaultMoveComparator.compare(moveBishop, moveRook) > 0);
-        assertTrue(defaultMoveComparator.compare(moveBishop, movePawn) > 0);
-        assertTrue(defaultMoveComparator.compare(moveBishop, moveKing) > 0);
+        assertTrue(defaultComparator.compare(moveBishop, moveQueen) < 0);
+        assertTrue(defaultComparator.compare(moveBishop, moveKnight) < 0);
+        assertTrue(defaultComparator.compare(moveBishop, moveRook) > 0);
+        assertTrue(defaultComparator.compare(moveBishop, movePawn) > 0);
+        assertTrue(defaultComparator.compare(moveBishop, moveKing) > 0);
 
-        assertTrue(defaultMoveComparator.compare(moveRook, moveQueen) < 0);
-        assertTrue(defaultMoveComparator.compare(moveRook, moveKnight) < 0);
-        assertTrue(defaultMoveComparator.compare(moveRook, moveBishop) < 0);
-        assertTrue(defaultMoveComparator.compare(moveRook, movePawn) > 0);
-        assertTrue(defaultMoveComparator.compare(moveRook, moveKing) > 0);
+        assertTrue(defaultComparator.compare(moveRook, moveQueen) < 0);
+        assertTrue(defaultComparator.compare(moveRook, moveKnight) < 0);
+        assertTrue(defaultComparator.compare(moveRook, moveBishop) < 0);
+        assertTrue(defaultComparator.compare(moveRook, movePawn) > 0);
+        assertTrue(defaultComparator.compare(moveRook, moveKing) > 0);
 
-        assertTrue(defaultMoveComparator.compare(movePawn, moveQueen) < 0);
-        assertTrue(defaultMoveComparator.compare(movePawn, moveKnight) < 0);
-        assertTrue(defaultMoveComparator.compare(movePawn, moveBishop) < 0);
-        assertTrue(defaultMoveComparator.compare(movePawn, moveRook) < 0);
-        assertTrue(defaultMoveComparator.compare(movePawn, moveKing) > 0);
+        assertTrue(defaultComparator.compare(movePawn, moveQueen) < 0);
+        assertTrue(defaultComparator.compare(movePawn, moveKnight) < 0);
+        assertTrue(defaultComparator.compare(movePawn, moveBishop) < 0);
+        assertTrue(defaultComparator.compare(movePawn, moveRook) < 0);
+        assertTrue(defaultComparator.compare(movePawn, moveKing) > 0);
 
-        assertTrue(defaultMoveComparator.compare(moveKing, moveQueen) < 0);
-        assertTrue(defaultMoveComparator.compare(moveKing, moveKnight) < 0);
-        assertTrue(defaultMoveComparator.compare(moveKing, moveBishop) < 0);
-        assertTrue(defaultMoveComparator.compare(moveKing, moveRook) < 0);
-        assertTrue(defaultMoveComparator.compare(moveKing, movePawn) < 0);
+        assertTrue(defaultComparator.compare(moveKing, moveQueen) < 0);
+        assertTrue(defaultComparator.compare(moveKing, moveKnight) < 0);
+        assertTrue(defaultComparator.compare(moveKing, moveBishop) < 0);
+        assertTrue(defaultComparator.compare(moveKing, moveRook) < 0);
+        assertTrue(defaultComparator.compare(moveKing, movePawn) < 0);
 
 
         /**
@@ -112,7 +111,7 @@ public class DefaultMoveComparatorTest {
         List<Move> moves = new ArrayList<>(List.of(moveKnight, moveKing, moveBishop, moveQueen, moveRook, movePawn));
 
         // Ordenar de mayor a menor
-        moves.sort(defaultMoveComparator.reversed());
+        moves.sort(defaultComparator.reversed());
 
         assertEquals(moveQueen, moves.get(0));
         assertEquals(moveKnight, moves.get(1));
@@ -127,8 +126,8 @@ public class DefaultMoveComparatorTest {
         Move move1 = createSimpleOneSquarePawnMove(PiecePositioned.of(Square.a2, Piece.PAWN_WHITE), PiecePositioned.getPosition(Square.a3));
         Move move2 = createSimpleTwoSquaresPawnMove(PiecePositioned.of(Square.a2, Piece.PAWN_WHITE), PiecePositioned.getPosition(Square.a4));
 
-        assertTrue(defaultMoveComparator.compare(move1, move2) < 0);
-        assertTrue(defaultMoveComparator.compare(move2, move1) > 0);
+        assertTrue(defaultComparator.compare(move1, move2) < 0);
+        assertTrue(defaultComparator.compare(move2, move1) > 0);
     }
 
     @Test
@@ -136,8 +135,8 @@ public class DefaultMoveComparatorTest {
         Move move1 = createSimpleOneSquarePawnMove(PiecePositioned.of(Square.a7, Piece.PAWN_BLACK), PiecePositioned.getPosition(Square.a6));
         Move move2 = createSimpleTwoSquaresPawnMove(PiecePositioned.of(Square.a7, Piece.PAWN_BLACK), PiecePositioned.getPosition(Square.a5));
 
-        assertTrue(defaultMoveComparator.compare(move1, move2) < 0);
-        assertTrue(defaultMoveComparator.compare(move2, move1) > 0);
+        assertTrue(defaultComparator.compare(move1, move2) < 0);
+        assertTrue(defaultComparator.compare(move2, move1) > 0);
     }
 
 
@@ -147,9 +146,9 @@ public class DefaultMoveComparatorTest {
 
         Move move2 = createSimpleTwoSquaresPawnMove(PiecePositioned.of(Square.a2, Piece.PAWN_WHITE), PiecePositioned.getPosition(Square.a4));
 
-        assertTrue(defaultMoveComparator.compare(move1, move2) > 0);
+        assertTrue(defaultComparator.compare(move1, move2) > 0);
 
-        assertTrue(defaultMoveComparator.compare(move2, move1) < 0);
+        assertTrue(defaultComparator.compare(move2, move1) < 0);
     }
 
     @Test
@@ -159,9 +158,9 @@ public class DefaultMoveComparatorTest {
         Move move2 = createCaptureKnightMove(PiecePositioned.of(Square.g1, Piece.KNIGHT_WHITE), PiecePositioned.getPosition(Square.h3));
 
 
-        assertTrue(defaultMoveComparator.compare(move1, move2) < 0);
+        assertTrue(defaultComparator.compare(move1, move2) < 0);
 
-        assertTrue(defaultMoveComparator.compare(move2, move1) > 0);
+        assertTrue(defaultComparator.compare(move2, move1) > 0);
     }
 
     @Test
@@ -170,9 +169,9 @@ public class DefaultMoveComparatorTest {
 
         Move move2 = createCaptureKnightMove(PiecePositioned.of(Square.h4, Piece.KNIGHT_WHITE), PiecePositioned.of(Square.f5, Piece.QUEEN_BLACK));
 
-        assertTrue(defaultMoveComparator.compare(move1, move2) > 0);
+        assertTrue(defaultComparator.compare(move1, move2) > 0);
 
-        assertTrue(defaultMoveComparator.compare(move2, move1) < 0);
+        assertTrue(defaultComparator.compare(move2, move1) < 0);
     }
 
 
@@ -182,9 +181,9 @@ public class DefaultMoveComparatorTest {
 
         Move move2 = createCaptureKnightMove(PiecePositioned.of(Square.h5, Piece.KNIGHT_BLACK), PiecePositioned.of(Square.f4, Piece.QUEEN_WHITE));
 
-        assertTrue(defaultMoveComparator.compare(move1, move2) > 0);
+        assertTrue(defaultComparator.compare(move1, move2) > 0);
 
-        assertTrue(defaultMoveComparator.compare(move2, move1) < 0);
+        assertTrue(defaultComparator.compare(move2, move1) < 0);
     }
 
     @Test
@@ -211,7 +210,7 @@ public class DefaultMoveComparatorTest {
         moveList.add(createSimpleKnightMove(PiecePositioned.of(Square.e2, Piece.BISHOP_WHITE),
                 PiecePositioned.getPosition(Square.e3)));
 
-        moveList.sort(defaultMoveComparator.reversed());
+        moveList.sort(defaultComparator.reversed());
         Iterator<Move> movesSortedIt = moveList.iterator();
 
         move = movesSortedIt.next();
@@ -260,7 +259,7 @@ public class DefaultMoveComparatorTest {
         moveList.add(createCaptureKnightMove(PiecePositioned.of(Square.e2, Piece.BISHOP_WHITE),
                 PiecePositioned.of(Square.e3, Piece.PAWN_BLACK)));
 
-        moveList.sort(defaultMoveComparator.reversed());
+        moveList.sort(defaultComparator.reversed());
         Iterator<Move> movesSortedIt = moveList.iterator();
 
         move = movesSortedIt.next();
@@ -309,7 +308,7 @@ public class DefaultMoveComparatorTest {
                 PiecePositioned.getPosition(Square.e6)));
 
 
-        moveList.sort(defaultMoveComparator.reversed());
+        moveList.sort(defaultComparator.reversed());
         Iterator<Move> movesSortedIt = moveList.iterator();
 
         move = movesSortedIt.next();
@@ -358,7 +357,7 @@ public class DefaultMoveComparatorTest {
                 PiecePositioned.of(Square.e6, Piece.PAWN_WHITE)));
 
 
-        moveList.sort(defaultMoveComparator.reversed());
+        moveList.sort(defaultComparator.reversed());
         Iterator<Move> movesSortedIt = moveList.iterator();
 
         move = movesSortedIt.next();
@@ -477,7 +476,7 @@ public class DefaultMoveComparatorTest {
             possibleMovesList.add(move);
         }
 
-        possibleMovesList.sort(defaultMoveComparator.reversed());
+        possibleMovesList.sort(defaultComparator.reversed());
 
         List<String> movesStr = possibleMovesList
                 .stream()
@@ -516,8 +515,8 @@ public class DefaultMoveComparatorTest {
             whitePossibleMovesList.add(move);
         }
 
-        blackPossibleMovesList.sort(defaultMoveComparator.reversed());
-        whitePossibleMovesList.sort(defaultMoveComparator.reversed());
+        blackPossibleMovesList.sort(defaultComparator.reversed());
+        whitePossibleMovesList.sort(defaultComparator.reversed());
 
         assertEquals(blackPossibleMovesList.size(), whitePossibleMovesList.size());
 
