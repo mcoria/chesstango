@@ -2,7 +2,7 @@ package net.chesstango.search;
 
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArrayTest;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebugTest;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorerTest;
+import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorerTest;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationComparatorTest;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorHeadDebugTest;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorTailDebugTest;
@@ -57,7 +57,7 @@ import org.junit.platform.suite.api.Suite;
         /**
          * Scorers
          */
-        PrincipalMoveScorerTest.class,
+        PrincipalVariationMoveScorerTest.class,
         TranspositionHeadMoveScorerTest.class,
         PromotionScorerTest.class,
         RecaptureScorer.class,

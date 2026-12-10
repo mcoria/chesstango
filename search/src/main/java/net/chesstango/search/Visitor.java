@@ -3,7 +3,7 @@ package net.chesstango.search;
 import net.chesstango.search.alphabeta.core.filters.AlphaBeta;
 import net.chesstango.search.alphabeta.core.filters.AlphaBetaFlowControl;
 import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheDump;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorer;
+import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.core.listeners.SetSearchTimers;
@@ -378,7 +378,7 @@ public interface Visitor {
      *
      * Comparator elements
      */
-    default void visit(PrincipalMoveScorer principalMoveScorer) {
+    default void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
     }
 
     default void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {

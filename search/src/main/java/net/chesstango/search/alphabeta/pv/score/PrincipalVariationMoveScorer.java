@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * @author Mauricio Coria
  */
-public class PrincipalMoveScorer implements MoveScorer, Acceptor, SearchListener, SortListener {
+public class PrincipalVariationMoveScorer implements MoveScorer, Acceptor, SearchListener, SortListener {
 
     @Getter
     @Setter

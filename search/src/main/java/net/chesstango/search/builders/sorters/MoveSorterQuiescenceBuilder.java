@@ -1,6 +1,6 @@
 package net.chesstango.search.builders.sorters;
 
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorer;
+import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.sorters.DebugMoveSorter;
@@ -19,7 +19,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private DebugMoveSorter debugMoveSorter;
 
     private final NullMoveScorer nullMoveScorer;
-    private PrincipalMoveScorer principalMoveScorer;
+    private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
     private PromotionScorer promotionScorer;
@@ -91,7 +91,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
         }
 
         if (withIterativeDeepening) {
-            principalMoveScorer = new PrincipalMoveScorer();
+            principalVariationMoveScorer = new PrincipalVariationMoveScorer();
         }
 
         if (transpositionHeadMoveSorter) {
@@ -131,9 +131,9 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
             listenerMediator.add(debugMoveSorter);
         }
 
-        if (principalMoveScorer != null) {
-            listenerMediator.add(principalMoveScorer);
-            selNodeMoveSorter.addSortListener(principalMoveScorer);
+        if (principalVariationMoveScorer != null) {
+            listenerMediator.add(principalVariationMoveScorer);
+            selNodeMoveSorter.addSortListener(principalVariationMoveScorer);
         }
 
         if (transpositionHeadMoveScorer != null) {
@@ -187,8 +187,8 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private MoveScorer createMoveScorerChain() {
         List<MoveScorer> chain = new LinkedList<>();
 
-        if (principalMoveScorer != null) {
-            chain.add(principalMoveScorer);
+        if (principalVariationMoveScorer != null) {
+            chain.add(principalVariationMoveScorer);
         }
 
         if (transpositionHeadMoveScorer != null) {

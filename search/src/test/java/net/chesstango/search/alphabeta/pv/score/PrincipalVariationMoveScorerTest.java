@@ -19,22 +19,22 @@ import static org.mockito.Mockito.when;
 /**
  * @author Mauricio Coria
  */
-public class PrincipalMoveScorerTest {
+public class PrincipalVariationMoveScorerTest {
 
     private static final long POSITION_HASH = 123L;
 
-    private PrincipalMoveScorer principalMoveScorer;
+    private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private MoveScorer next;
     private Move move;
     private Move otherMove;
 
     @BeforeEach
     public void setup() {
-        principalMoveScorer = new PrincipalMoveScorer();
+        principalVariationMoveScorer = new PrincipalVariationMoveScorer();
         next = mock(MoveScorer.class);
         move = mock(Move.class);
         otherMove = mock(Move.class);
-        principalMoveScorer.setNext(next);
+        principalVariationMoveScorer.setNext(next);
     }
 
     @Test
@@ -43,14 +43,14 @@ public class PrincipalMoveScorerTest {
         PositionReader position = mock(PositionReader.class);
         when(game.getPosition()).thenReturn(position);
         when(position.getZobristHash()).thenReturn(POSITION_HASH);
-        principalMoveScorer.setGame(game);
-        principalMoveScorer.setLastPVMoves(List.of(new PVMove(456L, otherMove), new PVMove(POSITION_HASH, move)));
+        principalVariationMoveScorer.setGame(game);
+        principalVariationMoveScorer.setLastPVMoves(List.of(new PVMove(456L, otherMove), new PVMove(POSITION_HASH, move)));
         when(next.score(otherMove)).thenReturn(10L);
 
-        principalMoveScorer.beforeSort(1);
+        principalVariationMoveScorer.beforeSort(1);
 
-        assertEquals(Long.MAX_VALUE, principalMoveScorer.score(move));
-        assertEquals(10, principalMoveScorer.score(otherMove));
+        assertEquals(Long.MAX_VALUE, principalVariationMoveScorer.score(move));
+        assertEquals(10, principalVariationMoveScorer.score(otherMove));
         verify(next).score(otherMove);
     }
 
@@ -60,24 +60,24 @@ public class PrincipalMoveScorerTest {
         PositionReader position = mock(PositionReader.class);
         when(game.getPosition()).thenReturn(position);
         when(position.getZobristHash()).thenReturn(POSITION_HASH);
-        principalMoveScorer.setGame(game);
-        principalMoveScorer.setLastPVMoves(List.of(new PVMove(456L, move)));
+        principalVariationMoveScorer.setGame(game);
+        principalVariationMoveScorer.setLastPVMoves(List.of(new PVMove(456L, move)));
         when(next.score(move)).thenReturn(25L);
 
-        principalMoveScorer.beforeSort(0);
+        principalVariationMoveScorer.beforeSort(0);
 
-        assertEquals(25, principalMoveScorer.score(move));
+        assertEquals(25, principalVariationMoveScorer.score(move));
         verify(next).score(move);
     }
 
     @Test
     public void score_DelegatesWhenCurrentPlyIsOutsidePrincipalVariation() {
-        principalMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
+        principalVariationMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
         when(next.score(move)).thenReturn(25L);
 
-        principalMoveScorer.beforeSort(1);
+        principalVariationMoveScorer.beforeSort(1);
 
-        assertEquals(25, principalMoveScorer.score(move));
+        assertEquals(25, principalVariationMoveScorer.score(move));
         verify(next).score(move);
     }
 
@@ -87,26 +87,26 @@ public class PrincipalMoveScorerTest {
         PositionReader position = mock(PositionReader.class);
         when(game.getPosition()).thenReturn(position);
         when(position.getZobristHash()).thenReturn(POSITION_HASH);
-        principalMoveScorer.setGame(game);
-        principalMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
+        principalVariationMoveScorer.setGame(game);
+        principalVariationMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
         when(next.score(move)).thenReturn(25L);
-        principalMoveScorer.beforeSort(0);
+        principalVariationMoveScorer.beforeSort(0);
 
-        principalMoveScorer.afterSort();
+        principalVariationMoveScorer.afterSort();
 
-        assertEquals(25, principalMoveScorer.score(move));
+        assertEquals(25, principalVariationMoveScorer.score(move));
         verify(next).score(move);
     }
 
     @Test
     public void beforeSearch_ClearsPrincipalVariationLine() {
-        principalMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
+        principalVariationMoveScorer.setLastPVMoves(List.of(new PVMove(POSITION_HASH, move)));
         when(next.score(move)).thenReturn(25L);
 
-        principalMoveScorer.beforeSearch();
-        principalMoveScorer.beforeSort(0);
+        principalVariationMoveScorer.beforeSearch();
+        principalVariationMoveScorer.beforeSort(0);
 
-        assertEquals(25, principalMoveScorer.score(move));
+        assertEquals(25, principalVariationMoveScorer.score(move));
         verify(next).score(move);
     }
 
@@ -114,8 +114,8 @@ public class PrincipalMoveScorerTest {
     public void accept_DispatchesToVisitor() {
         Visitor visitor = mock(Visitor.class);
 
-        principalMoveScorer.accept(visitor);
+        principalVariationMoveScorer.accept(visitor);
 
-        verify(visitor).visit(principalMoveScorer);
+        verify(visitor).visit(principalVariationMoveScorer);
     }
 }

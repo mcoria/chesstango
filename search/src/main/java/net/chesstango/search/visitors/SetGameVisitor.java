@@ -18,7 +18,7 @@ import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparat
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorer;
+import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationCollection;
 import net.chesstango.search.alphabeta.root.filters.RootMoveEvaluationTracker;
@@ -35,7 +35,6 @@ import net.chesstango.search.alphabeta.transposition.TTableNodeDebug;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
-import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;
@@ -274,8 +273,8 @@ public class SetGameVisitor implements Visitor {
     }
 
     @Override
-    public void visit(PrincipalMoveScorer principalMoveScorer) {
-        principalMoveScorer.setGame(game);
+    public void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
+        principalVariationMoveScorer.setGame(game);
     }
 
     @Override

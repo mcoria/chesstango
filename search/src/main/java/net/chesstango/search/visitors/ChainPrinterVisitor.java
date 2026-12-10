@@ -23,7 +23,7 @@ import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
-import net.chesstango.search.alphabeta.pv.score.PrincipalMoveScorer;
+import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
@@ -502,8 +502,8 @@ public class ChainPrinterVisitor implements Visitor {
      */
 
     @Override
-    public void visit(PrincipalMoveScorer principalMoveScorer) {
-        print(principalMoveScorer, principalMoveScorer.getNext());
+    public void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
+        print(principalVariationMoveScorer, principalVariationMoveScorer.getNext());
     }
 
     @Override
