@@ -8,6 +8,10 @@ import net.chesstango.search.Visitor;
  * @author Mauricio Coria
  */
 public class DefaultScorer implements MoveScorer, Acceptor {
+    private static final int PROMOTION_FACTOR = 1;
+    private static final int MVV_LVA_FACTOR = 1;
+    private static final int JUMP_FACTOR = 1;
+
     private final PromotionScorer promotionScorer;
     private final MvvLvaScorer mvvLvaScorer;
     private final JumpScorer jumpScorer;
@@ -26,6 +30,6 @@ public class DefaultScorer implements MoveScorer, Acceptor {
 
     @Override
     public long score(Move move) {
-        return promotionScorer.score(move) + mvvLvaScorer.score(move) + jumpScorer.score(move);
+        return PROMOTION_FACTOR * promotionScorer.score(move) + MVV_LVA_FACTOR * mvvLvaScorer.score(move) + JUMP_FACTOR * jumpScorer.score(move);
     }
 }

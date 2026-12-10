@@ -29,6 +29,7 @@ public class DefaultScorerTest {
     @Test
     public void tests() {
         executeTest(FEN.START_POSITION_STRING);
+        executeTest("rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w - - 0 1");
     }
 
     void executeTest(String fen) {
