@@ -79,7 +79,7 @@ AlphaBetaFlowControl @ 15
 		|
 		 -> MoveScorer
 			|
-			PrincipalMoveScore @ 41
+			PrincipalVariationMoveScorer @ 41
 			|
 			TranspositionHeadMoveScorer @ 42
 			|
@@ -120,7 +120,7 @@ AlphaBetaFlowControl @ 15
 		|
 		 -> MoveScorer
 			|
-			PrincipalMoveScore @ 57
+			PrincipalVariationMoveScorer @ 57
 			|
 			TranspositionHeadMoveScorer @ 58
 			|
@@ -169,8 +169,8 @@ SearchByCycleListeners:
 	EvaluatorCacheListener @ 74
 	SetSearchTimers @ 75
 	AlphaBetaFlowControl @ 15
-	PrincipalMoveScore @ 41
-	PrincipalMoveScore @ 57
+	PrincipalVariationMoveScorer @ 41
+	PrincipalVariationMoveScorer @ 57
 	RootMoveEvaluationCollection @ 76
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4
@@ -227,7 +227,7 @@ Acceptor:
 	ExtendPV @ 31
 	SelNodeMoveSorter @ 40
 	DebugMoveSorter @ 39
-	PrincipalMoveScore @ 41
+	PrincipalVariationMoveScorer @ 41
 	TranspositionHeadMoveScorer @ 42
 	TranspositionTailMoveScorer @ 43
 	PromotionScorer @ 44
@@ -245,7 +245,7 @@ Acceptor:
 	EgtbEvaluation @ 25
 	SelNodeMoveSorter @ 56
 	DebugMoveSorter @ 55
-	PrincipalMoveScore @ 57
+	PrincipalVariationMoveScorer @ 57
 	TranspositionHeadMoveScorer @ 58
 	TranspositionTailMoveScorer @ 59
 	PromotionScorer @ 60

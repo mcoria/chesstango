@@ -58,7 +58,7 @@ AlphaBetaFlowControl @ 10
 		|
 		 -> MoveScorer
 			|
-			PrincipalMoveScore @ 26
+			PrincipalVariationMoveScorer @ 26
 			|
 			RecaptureScorer @ 27
 			|
@@ -86,7 +86,7 @@ AlphaBetaFlowControl @ 10
 		|
 		 -> MoveScorer
 			|
-			PrincipalMoveScore @ 36
+			PrincipalVariationMoveScorer @ 36
 			|
 			RecaptureScorer @ 37
 			|
@@ -103,8 +103,8 @@ SearchByCycleListeners:
 	EvaluatorCacheListener @ 41
 	SetSearchTimers @ 42
 	AlphaBetaFlowControl @ 10
-	PrincipalMoveScore @ 26
-	PrincipalMoveScore @ 36
+	PrincipalVariationMoveScorer @ 26
+	PrincipalVariationMoveScorer @ 36
 	RootMoveEvaluationCollection @ 43
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4
@@ -135,7 +135,7 @@ Acceptor:
 	AlphaBetaEvaluation @ 22
 	ExtendPV @ 21
 	SelNodeMoveSorter @ 25
-	PrincipalMoveScore @ 26
+	PrincipalVariationMoveScorer @ 26
 	RecaptureScorer @ 27
 	AlphaBeta @ 24
 	ExtendPV @ 23
@@ -145,7 +145,7 @@ Acceptor:
 	ExtendPV @ 16
 	EgtbEvaluation @ 17
 	SelNodeMoveSorter @ 35
-	PrincipalMoveScore @ 36
+	PrincipalVariationMoveScorer @ 36
 	RecaptureScorer @ 37
 	QSStandingPat @ 33
 	QSAlphaBeta @ 34
