@@ -61,7 +61,7 @@ public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortLi
     @Override
     public long score(Move move) {
         if (bestMoveEncoded != 0 && bestMoveEncoded == move.binaryEncoding()) {
-            return 2L * Integer.MAX_VALUE + bestMoveValue;
+            return Long.MAX_VALUE;
         }
         return next.score(move);
     }

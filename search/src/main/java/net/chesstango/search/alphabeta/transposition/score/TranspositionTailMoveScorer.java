@@ -2,7 +2,6 @@ package net.chesstango.search.alphabeta.transposition.score;
 
 import lombok.Getter;
 import lombok.Setter;
-import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
@@ -41,7 +40,7 @@ public class TranspositionTailMoveScorer implements MoveScorer, Acceptor {
         boolean loaded = tTable.load(hash, entryWorkspace) && hash == entryWorkspace.getHash();
 
         if (loaded) {
-            return 2L * Integer.MAX_VALUE + entryWorkspace.getValue() + next.score(move);
+            return 2L * Integer.MAX_VALUE + (-1) * entryWorkspace.getValue() + next.score(move);
         }
 
         return next.score(move);

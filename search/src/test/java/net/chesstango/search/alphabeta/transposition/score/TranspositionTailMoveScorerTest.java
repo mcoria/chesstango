@@ -45,7 +45,7 @@ public class TranspositionTailMoveScorerTest {
                 .setValue(5));
         when(next.score(move)).thenReturn(17L);
 
-        assertEquals(2L * Integer.MAX_VALUE + 5 + 17, scorer.score(move));
+        assertEquals(2L * Integer.MAX_VALUE - 5 + 17, scorer.score(move));
         verify(next).score(move);
     }
 

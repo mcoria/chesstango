@@ -59,7 +59,7 @@ public class TranspositionHeadMoveScorerTest {
 
         scorer.beforeSort(0);
 
-        assertEquals(2L * Integer.MAX_VALUE + 1, scorer.score(move));
+        assertEquals(Long.MAX_VALUE, scorer.score(move));
         assertEquals(20, scorer.score(otherMove));
         verify(next, never()).score(move);
         verify(next).score(otherMove);
