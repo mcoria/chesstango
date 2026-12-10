@@ -10,6 +10,12 @@ import net.chesstango.board.moves.Move;
  */
 public class JumpScorer implements MoveScorer {
 
+    private static final int PIECE_FACTOR = 1;
+    private static final int FROM_RANK_FACTOR = 1;
+    private static final int FROM_FILE_FACTOR = 1;
+    private static final int TO_RANK_FACTOR = 1;
+    private static final int TO_FILE_FACTOR = 1;
+
 
     @Override
     public long score(Move move) {
@@ -27,7 +33,7 @@ public class JumpScorer implements MoveScorer {
         int toRank = to.square().getRank();
         int toFile = to.square().getFile();
 
-        return movePieceValue + fromRank + fromFile + toRank + toFile;
+        return PIECE_FACTOR * movePieceValue + FROM_RANK_FACTOR * fromRank + FROM_FILE_FACTOR * fromFile + TO_RANK_FACTOR * toRank + TO_FILE_FACTOR * toFile;
     }
 
     static int getMovePieceValue(Piece piece) {
