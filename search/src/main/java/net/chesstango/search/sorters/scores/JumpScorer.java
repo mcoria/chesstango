@@ -10,10 +10,10 @@ import net.chesstango.board.moves.Move;
  */
 public class JumpScorer implements MoveScorer {
 
-    private static final int PIECE_FACTOR = 1;
-    private static final int FROM_RANK_FACTOR = 1;
-    private static final int FROM_FILE_FACTOR = 1;
-    private static final int TO_RANK_FACTOR = 1;
+    private static final int PIECE_FACTOR = 4096;
+    private static final int FROM_RANK_FACTOR = 512;
+    private static final int FROM_FILE_FACTOR = 64;
+    private static final int TO_RANK_FACTOR = 8;
     private static final int TO_FILE_FACTOR = 1;
 
 
