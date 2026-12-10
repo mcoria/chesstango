@@ -41,7 +41,7 @@ public class TranspositionTailMoveScorer implements MoveScorer, Acceptor {
         boolean loaded = tTable.load(hash, entryWorkspace) && hash == entryWorkspace.getHash();
 
         if (loaded) {
-            return 2L * Integer.MAX_VALUE + entryWorkspace.getValue();
+            return 2L * Integer.MAX_VALUE + entryWorkspace.getValue() + next.score(move);
         }
 
         return next.score(move);
