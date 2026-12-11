@@ -18,10 +18,6 @@ import java.util.List;
  */
 public class PrincipalVariationMoveScorer implements MoveScorer, Acceptor, SearchListener, SortListener {
 
-    @Getter
-    @Setter
-    private MoveScorer next;
-
     @Setter
     private List<PVMove> lastPVMoves;
 
@@ -59,10 +55,10 @@ public class PrincipalVariationMoveScorer implements MoveScorer, Acceptor, Searc
     }
 
     @Override
-    public long score(Move move) {
+    public int score(Move move) {
         if (pvMove != null && pvMove.equals(move)) {
-            return Long.MAX_VALUE;
+            return Integer.MAX_VALUE;
         }
-        return next.score(move);
+        return Integer.MIN_VALUE;
     }
 }

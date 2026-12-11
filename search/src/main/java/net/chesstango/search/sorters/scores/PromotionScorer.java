@@ -14,20 +14,20 @@ import net.chesstango.board.moves.MovePromotion;
 public class PromotionScorer implements MoveScorer {
 
     @Override
-    public long score(Move move) {
+    public int score(Move move) {
         if (move instanceof MovePromotion movePromotion) {
             return piecePromotionValue(movePromotion.getPromotion());
         } else {
-            return 0L;
+            return Integer.MIN_VALUE;
         }
     }
 
-    private static long piecePromotionValue(Piece piece) {
+    private static int piecePromotionValue(Piece piece) {
         return switch (piece) {
-            case QUEEN_WHITE, QUEEN_BLACK -> 5L;
-            case ROOK_WHITE, ROOK_BLACK -> 4L;
-            case BISHOP_WHITE, BISHOP_BLACK -> 3L;
-            case KNIGHT_WHITE, KNIGHT_BLACK -> 2L;
+            case QUEEN_WHITE, QUEEN_BLACK -> 4;
+            case ROOK_WHITE, ROOK_BLACK -> 3;
+            case BISHOP_WHITE, BISHOP_BLACK -> 2;
+            case KNIGHT_WHITE, KNIGHT_BLACK -> 1;
             default -> throw new RuntimeException("Invalid promotion piece");
         };
     }

@@ -29,7 +29,7 @@ public class DefaultScorer implements MoveScorer, Acceptor {
     }
 
     @Override
-    public long score(Move move) {
+    public int score(Move move) {
         return PROMOTION_FACTOR * promotionScorer.score(move) + MVV_LVA_FACTOR * mvvLvaScorer.score(move) + JUMP_FACTOR * jumpScorer.score(move);
     }
 }

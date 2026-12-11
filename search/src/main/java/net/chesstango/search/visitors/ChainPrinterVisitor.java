@@ -47,10 +47,13 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMove
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.scores.*;
+import net.chesstango.search.sorters.scores.JumpScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
+import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 import java.io.PrintStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -338,12 +341,14 @@ public class ChainPrinterVisitor implements Visitor {
         printChainDownLine();
         printNodeObjectText(selNodeMoveSorter);
 
-        MoveScorer moveScorer = selNodeMoveSorter.getMoveScorer();
+        List<MoveScorer> moveScorers = selNodeMoveSorter.getMoveScorers();
         printChainDownLine();
         printChainText(" -> MoveScorer");
-        nestedChain++;
-        traverse(moveScorer);
-        nestedChain--;
+        for (MoveScorer moveScorer : moveScorers) {
+            nestedChain++;
+            traverse(moveScorer);
+            nestedChain--;
+        }
     }
 
     @Override
@@ -503,22 +508,26 @@ public class ChainPrinterVisitor implements Visitor {
 
     @Override
     public void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
-        print(principalVariationMoveScorer, principalVariationMoveScorer.getNext());
+        printChainDownLine();
+        printNodeObjectText(principalVariationMoveScorer);
     }
 
     @Override
     public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
-        print(transpositionHeadMoveScorer, transpositionHeadMoveScorer.getNext());
+        printChainDownLine();
+        printNodeObjectText(transpositionHeadMoveScorer);
     }
 
     @Override
     public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
-        print(transpositionTailMoveScorer, transpositionTailMoveScorer.getNext());
+        printChainDownLine();
+        printNodeObjectText(transpositionTailMoveScorer);
     }
 
     @Override
     public void visit(RecaptureScorer recaptureScorer) {
-        print(recaptureScorer, recaptureScorer.getNext());
+        printChainDownLine();
+        printNodeObjectText(recaptureScorer);
     }
 
     @Override

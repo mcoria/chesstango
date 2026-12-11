@@ -17,10 +17,6 @@ import java.util.Objects;
  */
 public class RecaptureScorer implements MoveScorer, Acceptor, SortListener {
 
-    @Getter
-    @Setter
-    private MoveScorer next;
-
     @Setter
     private Game game;
 
@@ -44,14 +40,13 @@ public class RecaptureScorer implements MoveScorer, Acceptor, SortListener {
     }
 
     @Override
-    public long score(Move move) {
-        int add = 0;
+    public int score(Move move) {
         if (previousMoveToSquare != null) {
             Square moveToSquare = move.getTo().square();
             if (Objects.equals(previousMoveToSquare, moveToSquare)) {
-                add = 100;
+                return Integer.MAX_VALUE;
             }
         }
-        return add + next.score(move);
+        return Integer.MIN_VALUE;
     }
 }

@@ -16,10 +16,6 @@ public class TranspositionTailMoveScorer implements MoveScorer, Acceptor {
 
     private final TranspositionEntry entryWorkspace;
 
-    @Getter
-    @Setter
-    private MoveScorer next;
-
     @Setter
     @Getter
     private TTable tTable;
@@ -34,16 +30,12 @@ public class TranspositionTailMoveScorer implements MoveScorer, Acceptor {
     }
 
     @Override
-    public long score(Move move) {
+    public int score(Move move) {
         long hash = move.getZobristHash();
 
         boolean loaded = tTable.load(hash, entryWorkspace) && hash == entryWorkspace.getHash();
 
-        if (loaded) {
-            return 2L * Integer.MAX_VALUE + (-1) * entryWorkspace.getValue() + next.score(move);
-        }
-
-        return next.score(move);
+        return loaded ? (-1) * entryWorkspace.getValue()  : Integer.MIN_VALUE;
     }
 
 }

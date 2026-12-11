@@ -1,5 +1,6 @@
 package net.chesstango.search.sorters;
 
+import lombok.Getter;
 import lombok.Setter;
 import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;
@@ -15,6 +16,7 @@ import java.util.function.Predicate;
 /**
  * @author Mauricio Coria
  */
+@Getter
 public class SelNodeMoveSorter implements MoveSorter, Acceptor {
     private final List<SortListener> sortListeners = new ArrayList<>();
     private final List<MoveScorer> moveScorers = new ArrayList<>();

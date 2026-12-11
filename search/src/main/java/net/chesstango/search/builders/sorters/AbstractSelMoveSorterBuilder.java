@@ -61,33 +61,4 @@ public abstract class AbstractSelMoveSorterBuilder implements MoveSorterBuilder 
         }
         return chain.getFirst();
     }
-
-    protected MoveScorer linkMoveScorerChain(List<MoveScorer> chain) {
-        for (int i = 0; i < chain.size() - 1; i++) {
-            MoveScorer currentSorter = chain.get(i);
-            MoveScorer next = chain.get(i + 1);
-            switch (currentSorter) {
-                case PrincipalVariationMoveScorer principalVariationMoveScorer ->
-                        principalVariationMoveScorer.setNext(next);
-
-                case TranspositionHeadMoveScorer transpositionHeadMoveScorer ->
-                        transpositionHeadMoveScorer.setNext(next);
-
-                case TranspositionTailMoveScorer transpositionTailMoveScorer ->
-                        transpositionTailMoveScorer.setNext(next);
-
-                case RecaptureScorer recaptureScorer -> recaptureScorer.setNext(next);
-
-                case PromotionScorer _, MvvLvaScorer _, JumpScorer _ -> {
-
-                }
-
-                case null -> throw new RuntimeException(String.format("MoveSorter %d is null", i));
-
-                default ->
-                        throw new RuntimeException("MoveSorter not found: " + currentSorter.getClass().getSimpleName());
-            }
-        }
-        return chain.getFirst();
-    }
 }

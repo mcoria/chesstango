@@ -6,7 +6,8 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMove
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
-import net.chesstango.search.sorters.scores.*;
+import net.chesstango.search.sorters.scores.DefaultScorer;
+import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -18,13 +19,11 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private final SelNodeMoveSorter selNodeMoveSorter;
     private DebugMoveSorter debugMoveSorter;
 
-    private final JumpScorer jumpScorer;
+    private final DefaultScorer defaultScorer;
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
-    private PromotionScorer promotionScorer;
     private RecaptureScorer recaptureScorer;
-    private MvvLvaScorer mvvLvaScorer;
 
     private boolean withIterativeDeepening;
     private boolean withDebugSearchTree;
@@ -37,7 +36,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
 
     public MoveSorterQuiescenceBuilder() {
         this.selNodeMoveSorter = new SelNodeMoveSorter(move -> !move.isQuiet());
-        this.jumpScorer = new JumpScorer();
+        this.defaultScorer = new DefaultScorer();
     }
 
     @Override
@@ -102,20 +101,12 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
             transpositionTailMoveScorer = new TranspositionTailMoveScorer();
         }
 
-        if (withPromotionSorter) {
-            promotionScorer = new PromotionScorer();
-        }
-
         if (withRecaptureSorter) {
             recaptureScorer = new RecaptureScorer();
         }
 
-        if (withMvvLvaSorter) {
-            mvvLvaScorer = new MvvLvaScorer();
-        }
 
         /*
-        defaultMoveComparator = new DefaultMoveComparator();
 
         if (withGameEvaluatorCache) {
             evaluatorCacheComparator = new EvaluatorCacheComparator();
@@ -133,26 +124,18 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
 
         if (principalVariationMoveScorer != null) {
             listenerMediator.add(principalVariationMoveScorer);
-            selNodeMoveSorter.addSortListener(principalVariationMoveScorer);
         }
 
         if (transpositionHeadMoveScorer != null) {
             listenerMediator.add(transpositionHeadMoveScorer);
-            selNodeMoveSorter.addSortListener(transpositionHeadMoveScorer);
         }
 
         if (transpositionTailMoveScorer != null) {
             listenerMediator.add(transpositionTailMoveScorer);
-            //selNodeMoveSorter.addSortListener(transpositionTailMoveScorer);
-        }
-
-        if (promotionScorer != null) {
-            listenerMediator.add(promotionScorer);
         }
 
         if (recaptureScorer != null) {
             listenerMediator.add(recaptureScorer);
-            selNodeMoveSorter.addSortListener(recaptureScorer);
         }
 
         /*
@@ -161,13 +144,28 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
             listenerMediator.add(evaluatorCacheComparator);
             selNodeMoveSorter.addSortListener(evaluatorCacheComparator);
         }
-
          */
     }
 
     @Override
     protected void link() {
-        selNodeMoveSorter.setMoveScorer(createMoveScorerChain());
+        if (principalVariationMoveScorer != null) {
+            selNodeMoveSorter.add(principalVariationMoveScorer);
+        }
+
+        if (transpositionHeadMoveScorer != null) {
+            selNodeMoveSorter.add(transpositionHeadMoveScorer);
+        }
+
+        if (transpositionTailMoveScorer != null) {
+            selNodeMoveSorter.add(transpositionTailMoveScorer);
+        }
+
+        if (recaptureScorer != null) {
+            selNodeMoveSorter.add(recaptureScorer);
+        }
+
+        selNodeMoveSorter.add(defaultScorer);
     }
 
     @Override
@@ -181,44 +179,5 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
         chain.add(selNodeMoveSorter);
 
         return linkMoveSorterChain(chain);
-    }
-
-
-    private MoveScorer createMoveScorerChain() {
-        List<MoveScorer> chain = new LinkedList<>();
-
-        if (principalVariationMoveScorer != null) {
-            chain.add(principalVariationMoveScorer);
-        }
-
-        if (transpositionHeadMoveScorer != null) {
-            chain.add(transpositionHeadMoveScorer);
-        }
-
-        if (transpositionTailMoveScorer != null) {
-            chain.add(transpositionTailMoveScorer);
-        }
-
-        if (recaptureScorer != null) {
-            chain.add(recaptureScorer);
-        }
-
-        if (promotionScorer != null) {
-            chain.add(promotionScorer);
-        }
-
-        if (mvvLvaScorer != null) {
-            chain.add(mvvLvaScorer);
-        }
-
-        /*
-        if (evaluatorCacheComparator != null) {
-            chain.add(evaluatorCacheComparator);
-        }
-         */
-
-        chain.add(jumpScorer);
-
-        return linkMoveScorerChain(chain);
     }
 }

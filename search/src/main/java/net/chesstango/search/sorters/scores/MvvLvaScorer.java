@@ -16,7 +16,7 @@ import net.chesstango.search.Visitor;
 @Getter
 public class MvvLvaScorer implements MoveScorer {
     // MVV_VLA[victim][attacker]
-    private static final long[][] MVVLVA_MATRIX = {
+    private static final int[][] MVVLVA_MATRIX = {
             {
                     0, 0, 0, 0, 0, 0, 0
             }, // victim K, attacker K, Q, R, B, N, P, None
@@ -47,7 +47,7 @@ public class MvvLvaScorer implements MoveScorer {
     };
 
     @Override
-    public long score(Move move) {
+    public int score(Move move) {
         int attackerIdx = getIdx(move.getFrom().piece());
         int victimIdx = 0;
         if (move instanceof MoveCaptureEnPassant moveCaptureEnPassant) {

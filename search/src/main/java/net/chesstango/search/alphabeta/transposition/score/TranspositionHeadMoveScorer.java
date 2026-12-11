@@ -21,10 +21,6 @@ public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortLi
 
     @Getter
     @Setter
-    private MoveScorer next;
-
-    @Getter
-    @Setter
     private TTable tTable;
 
     @Setter
@@ -59,10 +55,10 @@ public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortLi
     }
 
     @Override
-    public long score(Move move) {
+    public int score(Move move) {
         if (bestMoveEncoded != 0 && bestMoveEncoded == move.binaryEncoding()) {
-            return Long.MAX_VALUE;
+            return Integer.MAX_VALUE;
         }
-        return next.score(move);
+        return Integer.MIN_VALUE;
     }
 }
