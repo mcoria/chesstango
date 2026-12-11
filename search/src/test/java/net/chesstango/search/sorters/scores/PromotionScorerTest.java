@@ -20,10 +20,10 @@ public class PromotionScorerTest {
 
         Game game = Game.from(FEN.from("k7/4P3/8/8/8/8/8/K7 w - - 0 1"));
 
-        assertEquals(5, scorer.score(game.getMove(Square.e7, Square.e8, Piece.QUEEN_WHITE)));
-        assertEquals(4, scorer.score(game.getMove(Square.e7, Square.e8, Piece.ROOK_WHITE)));
-        assertEquals(3, scorer.score(game.getMove(Square.e7, Square.e8, Piece.BISHOP_WHITE)));
-        assertEquals(2, scorer.score(game.getMove(Square.e7, Square.e8, Piece.KNIGHT_WHITE)));
+        assertEquals(4, scorer.score(game.getMove(Square.e7, Square.e8, Piece.QUEEN_WHITE)));
+        assertEquals(3, scorer.score(game.getMove(Square.e7, Square.e8, Piece.ROOK_WHITE)));
+        assertEquals(2, scorer.score(game.getMove(Square.e7, Square.e8, Piece.BISHOP_WHITE)));
+        assertEquals(1, scorer.score(game.getMove(Square.e7, Square.e8, Piece.KNIGHT_WHITE)));
     }
 
     @Test
@@ -32,10 +32,10 @@ public class PromotionScorerTest {
 
         Game game = Game.from(FEN.from("4k3/8/8/8/8/8/4p3/K7 b - - 0 1"));
 
-        assertEquals(5, scorer.score(game.getMove(Square.e2, Square.e1, Piece.QUEEN_BLACK)));
-        assertEquals(4, scorer.score(game.getMove(Square.e2, Square.e1, Piece.ROOK_BLACK)));
-        assertEquals(3, scorer.score(game.getMove(Square.e2, Square.e1, Piece.BISHOP_BLACK)));
-        assertEquals(2, scorer.score(game.getMove(Square.e2, Square.e1, Piece.KNIGHT_BLACK)));
+        assertEquals(4, scorer.score(game.getMove(Square.e2, Square.e1, Piece.QUEEN_BLACK)));
+        assertEquals(3, scorer.score(game.getMove(Square.e2, Square.e1, Piece.ROOK_BLACK)));
+        assertEquals(2, scorer.score(game.getMove(Square.e2, Square.e1, Piece.BISHOP_BLACK)));
+        assertEquals(1, scorer.score(game.getMove(Square.e2, Square.e1, Piece.KNIGHT_BLACK)));
     }
 
     @Test
@@ -46,7 +46,7 @@ public class PromotionScorerTest {
 
         Move quietMove = game.getMove(Square.e2, Square.e4);
 
-        assertEquals(0, scorer.score(quietMove));
+        assertEquals(Integer.MIN_VALUE, scorer.score(quietMove));
     }
 
     @Test
@@ -57,6 +57,6 @@ public class PromotionScorerTest {
 
         Move promotion = game.getMove(Square.e7, Square.e8, Piece.QUEEN_WHITE);
 
-        assertEquals(5, scorer.score(promotion));
+        assertEquals(4, scorer.score(promotion));
     }
 }
