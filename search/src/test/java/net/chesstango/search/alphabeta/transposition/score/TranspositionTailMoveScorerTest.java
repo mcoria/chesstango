@@ -5,7 +5,6 @@ import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
 import net.chesstango.search.alphabeta.transposition.TTableMap;
 import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
-import net.chesstango.search.sorters.scores.MoveScorer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,42 +22,33 @@ public class TranspositionTailMoveScorerTest {
 
     private TranspositionTailMoveScorer scorer;
     private TTableMap tTable;
-    private MoveScorer next;
     private Move move;
 
     @BeforeEach
     public void setup() {
         scorer = new TranspositionTailMoveScorer();
         tTable = new TTableMap();
-        next = mock(MoveScorer.class);
         move = mock(Move.class);
 
         when(move.getZobristHash()).thenReturn(MOVE_HASH);
-        scorer.setNext(next);
         scorer.setTTable(tTable);
     }
 
     @Test
-    public void score_AddsTranspositionValueAndDownstreamScoreWhenEntryIsFound() {
+    public void score_ReturnsNegatedTranspositionValueWhenEntryIsFound() {
         tTable.save(new TranspositionEntry()
                 .setHash(MOVE_HASH)
                 .setValue(5));
-        when(next.score(move)).thenReturn(17L);
-
-        assertEquals(2L * Integer.MAX_VALUE - 5 + 17, scorer.score(move));
-        verify(next).score(move);
+        assertEquals(-5, scorer.score(move));
     }
 
     @Test
-    public void score_DelegatesWhenEntryIsMissing() {
-        when(next.score(move)).thenReturn(17L);
-
-        assertEquals(17L, scorer.score(move));
-        verify(next).score(move);
+    public void score_ReturnsMinimumWhenEntryIsMissing() {
+        assertEquals(Integer.MIN_VALUE, scorer.score(move));
     }
 
     @Test
-    public void score_DelegatesWhenLoadedEntryHasDifferentHash() {
+    public void score_ReturnsMinimumWhenLoadedEntryHasDifferentHash() {
         TTable mismatchedTTable = mock(TTable.class);
         doAnswer(invocation -> {
             TranspositionEntry entry = invocation.getArgument(1);
@@ -67,10 +57,7 @@ public class TranspositionTailMoveScorerTest {
             return true;
         }).when(mismatchedTTable).load(anyLong(), any(TranspositionEntry.class));
         scorer.setTTable(mismatchedTTable);
-        when(next.score(move)).thenReturn(17L);
-
-        assertEquals(17L, scorer.score(move));
-        verify(next).score(move);
+        assertEquals(Integer.MIN_VALUE, scorer.score(move));
     }
 
     @Test

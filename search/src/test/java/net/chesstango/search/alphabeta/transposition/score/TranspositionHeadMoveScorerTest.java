@@ -9,7 +9,6 @@ import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
 import net.chesstango.search.alphabeta.transposition.TTableMap;
 import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
-import net.chesstango.search.sorters.scores.MoveScorer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +24,6 @@ public class TranspositionHeadMoveScorerTest {
 
     private TranspositionHeadMoveScorer scorer;
     private TTableMap tTable;
-    private MoveScorer next;
     private Game game;
     private Move move;
     private Move otherMove;
@@ -35,13 +33,11 @@ public class TranspositionHeadMoveScorerTest {
     public void setup() {
         scorer = new TranspositionHeadMoveScorer();
         tTable = new TTableMap();
-        next = mock(MoveScorer.class);
         game = Game.from(FEN.START_POSITION);
         move = game.getMove(Square.e2, Square.e4);
         otherMove = game.getMove(Square.d2, Square.d4);
         positionHash = game.getPosition().getZobristHash();
 
-        scorer.setNext(next);
         scorer.setTTable(tTable);
         scorer.setGame(game);
     }
@@ -54,15 +50,10 @@ public class TranspositionHeadMoveScorerTest {
                 .setDraft((byte) 1)
                 .setMove(move.binaryEncoding())
                 .setValue(1));
-        when(next.score(move)).thenReturn(10L);
-        when(next.score(otherMove)).thenReturn(20L);
-
         scorer.beforeSort(0);
 
-        assertEquals(Long.MAX_VALUE, scorer.score(move));
-        assertEquals(20, scorer.score(otherMove));
-        verify(next, never()).score(move);
-        verify(next).score(otherMove);
+        assertEquals(Integer.MAX_VALUE, scorer.score(move));
+        assertEquals(Integer.MIN_VALUE, scorer.score(otherMove));
     }
 
     @Test
@@ -75,12 +66,11 @@ public class TranspositionHeadMoveScorerTest {
                 .setValue(1));
         scorer.beforeSort(0);
         tTable.clear();
-        when(next.score(move)).thenReturn(10L);
 
         scorer.beforeSort(0);
 
         assertEquals(0, scorer.getBestMoveEncoded());
-        assertEquals(10, scorer.score(move));
+        assertEquals(Integer.MIN_VALUE, scorer.score(move));
     }
 
     @Test
@@ -93,12 +83,10 @@ public class TranspositionHeadMoveScorerTest {
             return true;
         }).when(mismatchedTTable).load(anyLong(), any(TranspositionEntry.class));
         scorer.setTTable(mismatchedTTable);
-        when(next.score(move)).thenReturn(10L);
-
         scorer.beforeSort(0);
 
         assertEquals(0, scorer.getBestMoveEncoded());
-        assertEquals(10, scorer.score(move));
+        assertEquals(Integer.MIN_VALUE, scorer.score(move));
     }
 
     @Test

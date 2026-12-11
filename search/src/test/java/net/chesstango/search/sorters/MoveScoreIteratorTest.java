@@ -23,11 +23,11 @@ public class MoveScoreIteratorTest {
         Move mediumScore = mock(Move.class);
         Move highScore = mock(Move.class);
         List<MoveScore> movesScores = new ArrayList<>(List.of(
-                new MoveScore(lowScore, 10L),
-                new MoveScore(highScore, 30L),
-                new MoveScore(mediumScore, 20L)
+                new MoveScore(lowScore, new int[]{10}),
+                new MoveScore(highScore, new int[]{30}),
+                new MoveScore(mediumScore, new int[]{20})
         ));
-        MoveScoreIterator iterator = new MoveScoreIterator(movesScores);
+        MoveScoreIterator iterator = new MoveScoreIterator(movesScores, 1);
 
         assertTrue(iterator.hasNext());
         assertSame(highScore, iterator.next());
@@ -43,10 +43,10 @@ public class MoveScoreIteratorTest {
         Move second = mock(Move.class);
         Move lowerScore = mock(Move.class);
         MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(
-                new MoveScore(first, 10L),
-                new MoveScore(lowerScore, 5L),
-                new MoveScore(second, 10L)
-        )));
+                new MoveScore(first, new int[]{10}),
+                new MoveScore(lowerScore, new int[]{5}),
+                new MoveScore(second, new int[]{10})
+        )), 1);
 
         assertSame(first, iterator.next());
         assertSame(second, iterator.next());
@@ -55,13 +55,13 @@ public class MoveScoreIteratorTest {
 
     @Test
     void emptyAndExhaustedIteratorReturnsNullFromNext() {
-        MoveScoreIterator emptyIterator = new MoveScoreIterator(new ArrayList<>());
+        MoveScoreIterator emptyIterator = new MoveScoreIterator(new ArrayList<>(), 1);
 
         assertFalse(emptyIterator.hasNext());
         assertNull(emptyIterator.next());
 
         Move move = mock(Move.class);
-        MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(new MoveScore(move, 1L))));
+        MoveScoreIterator iterator = new MoveScoreIterator(new ArrayList<>(List.of(new MoveScore(move, new int[]{1}))), 1);
 
         assertTrue(iterator.hasNext());
         assertSame(move, iterator.next());

@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class RecaptureScorerTest {
 
     @Test
-    public void testAddsBonusWhenMoveRecapturesOnPreviousCaptureSquare() {
+    public void testPrioritizesMoveToPreviousCaptureSquare() {
         RecaptureScorer scorer = createScorer();
         Game game = Game.from(FEN.from("k7/4p3/3n4/2B5/8/8/8/4K3 w - - 0 1"));
 
@@ -24,11 +24,11 @@ public class RecaptureScorerTest {
 
         Move recapture = game.getMove(Square.e7, Square.d6);
 
-        assertEquals(107, scorer.score(recapture));
+        assertEquals(Integer.MAX_VALUE, scorer.score(recapture));
     }
 
     @Test
-    public void testDoesNotAddBonusForDifferentDestination() {
+    public void testDoesNotPrioritizeDifferentDestination() {
         RecaptureScorer scorer = createScorer();
         Game game = Game.from(FEN.from("k7/4p3/3n4/2B5/8/8/8/4K3 w - - 0 1"));
 
@@ -38,11 +38,11 @@ public class RecaptureScorerTest {
 
         Move otherMove = game.getMove(Square.a8, Square.a7);
 
-        assertEquals(7, scorer.score(otherMove));
+        assertEquals(Integer.MIN_VALUE, scorer.score(otherMove));
     }
 
     @Test
-    public void testDoesNotAddBonusAfterPreviousQuietMove() {
+    public void testDoesNotPrioritizeAfterPreviousQuietMove() {
         RecaptureScorer scorer = createScorer();
         Game game = Game.from(FEN.START_POSITION);
 
@@ -52,11 +52,11 @@ public class RecaptureScorerTest {
 
         Move move = game.getMove(Square.e7, Square.e5);
 
-        assertEquals(7, scorer.score(move));
+        assertEquals(Integer.MIN_VALUE, scorer.score(move));
     }
 
     @Test
-    public void testDelegatesWhenThereIsNoPreviousMove() {
+    public void testDoesNotPrioritizeWhenThereIsNoPreviousMove() {
         RecaptureScorer scorer = createScorer();
         Game game = Game.from(FEN.START_POSITION);
 
@@ -65,12 +65,10 @@ public class RecaptureScorerTest {
 
         Move move = game.getMove(Square.e2, Square.e4);
 
-        assertEquals(7, scorer.score(move));
+        assertEquals(Integer.MIN_VALUE, scorer.score(move));
     }
 
     private RecaptureScorer createScorer() {
-        RecaptureScorer scorer = new RecaptureScorer();
-        scorer.setNext(move -> 7);
-        return scorer;
+        return new RecaptureScorer();
     }
 }
