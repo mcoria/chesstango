@@ -11,10 +11,12 @@ import java.util.List;
  */
 public class MoveScoreIterator implements Iterator<Move> {
     private final List<MoveScore> movesScores;
+    private final int scoreDimensions;
     private int currentIdx;
 
-    public MoveScoreIterator(List<MoveScore> movesScores) {
+    public MoveScoreIterator(List<MoveScore> movesScores, int scoreDimensions) {
         this.movesScores = movesScores;
+        this.scoreDimensions = scoreDimensions;
         this.currentIdx = 0;
     }
 
@@ -28,12 +30,17 @@ public class MoveScoreIterator implements Iterator<Move> {
         Move result = null;
         if (currentIdx < movesScores.size()) {
             MoveScore bestScore = movesScores.get(currentIdx);
+            int[] bestScores = bestScore.scores();
             int bestIdx = currentIdx;
             for (int i = currentIdx + 1; i < movesScores.size(); i++) {
                 MoveScore currentScore = movesScores.get(i);
-                if (currentScore.score() > bestScore.score()) {
-                    bestScore = currentScore;
-                    bestIdx = i;
+                int[] currentScores = currentScore.scores();
+                for (int j = 0; j < scoreDimensions; j++) {
+                    if (currentScores[j] > bestScores[j]) {
+                        bestScore = currentScore;
+                        bestScores = currentScores;
+                        bestIdx = i;
+                    }
                 }
             }
             result = bestScore.move();

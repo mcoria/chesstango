@@ -1,6 +1,5 @@
 package net.chesstango.search.sorters;
 
-import lombok.Getter;
 import lombok.Setter;
 import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;
@@ -18,15 +17,13 @@ import java.util.function.Predicate;
  */
 public class SelNodeMoveSorter implements MoveSorter, Acceptor {
     private final List<SortListener> sortListeners = new ArrayList<>();
-
+    private final List<MoveScorer> moveScorers = new ArrayList<>();
     private final Predicate<Move> filter;
+
+    private int scoreDimensions;
 
     @Setter
     private Game game;
-
-    @Getter
-    @Setter
-    private MoveScorer moveScorer;
 
     public SelNodeMoveSorter() {
         this(_ -> true);
@@ -34,6 +31,7 @@ public class SelNodeMoveSorter implements MoveSorter, Acceptor {
 
     public SelNodeMoveSorter(Predicate<Move> filter) {
         this.filter = filter;
+        this.scoreDimensions = 0;
     }
 
     @Override
@@ -51,27 +49,46 @@ public class SelNodeMoveSorter implements MoveSorter, Acceptor {
 
         for (Move move : moves) {
             if (filter.test(move)) {
-                long score = moveScorer.score(move);
-                movesScores.add(new MoveScore(move, score));
+                int[] scores = new int[scoreDimensions];
+                for (int i = 0; i < scoreDimensions; i++) {
+                    MoveScorer moveScore = moveScorers.get(i);
+                    scores[i] = moveScore.score(move);
+                }
+                movesScores.add(new MoveScore(move, scores));
             }
         }
 
         triggerAfterSort();
 
 
-        return () -> new MoveScoreIterator(movesScores);
+        return () -> new MoveScoreIterator(movesScores, scoreDimensions);
     }
 
-    public void triggerBeforeSort(int currentPly) {
+
+    public void add(Object object) {
+        if (object instanceof SortListener sortListener) {
+            addSortListener(sortListener);
+        }
+        if (object instanceof MoveScorer moveScorer) {
+            addMoveScorer(moveScorer);
+        }
+    }
+
+    void addMoveScorer(MoveScorer moveScorer) {
+        moveScorers.add(moveScorer);
+        scoreDimensions++;
+    }
+
+    void addSortListener(SortListener sortListener) {
+        sortListeners.add(sortListener);
+    }
+
+    void triggerBeforeSort(int currentPly) {
         sortListeners.forEach(sortListener -> sortListener.beforeSort(currentPly));
     }
 
-    public void triggerAfterSort() {
+    void triggerAfterSort() {
         sortListeners.forEach(SortListener::afterSort);
-    }
-
-    public void addSortListener(SortListener sortListener) {
-        sortListeners.add(sortListener);
     }
 
 }

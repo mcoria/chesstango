@@ -5,5 +5,5 @@ import net.chesstango.board.moves.Move;
 /**
  * @author Mauricio Coria
  */
-public record MoveScore(Move move, Long score) {
+public record MoveScore(Move move, int[] scores) {
 }
