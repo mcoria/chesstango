@@ -60,4 +60,19 @@ public class MvvLvaScorerTest {
 
         assertEquals(15, scorer.score(enPassant));
     }
+
+    @Test
+    public void testCapturePawn() {
+        MvvLvaScorer scorer = new MvvLvaScorer();
+
+        Game game = Game.from(FEN.from("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5"));
+
+        Move capturePawnByBishop = game.getMove(Square.c4, Square.f7);
+
+        Move capturePawnByKnight = game.getMove(Square.f3, Square.e5);
+
+        assertEquals(13, scorer.score(capturePawnByBishop));
+
+        assertEquals(14, scorer.score(capturePawnByKnight));
+    }
 }

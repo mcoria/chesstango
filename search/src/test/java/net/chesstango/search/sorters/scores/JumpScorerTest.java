@@ -65,9 +65,11 @@ public class JumpScorerTest {
         game.getPossibleMoves()
                 .forEach(movesActual::add);
         movesActual.sort((m1, m2) -> {
-            if (jumpScorer.score(m1) > jumpScorer.score(m2)) {
+            long m1Score = jumpScorer.score(m1);
+            long m2Score = jumpScorer.score(m2);
+            if (m1Score > m2Score) {
                 return 1;
-            } else if (jumpScorer.score(m1) < jumpScorer.score(m2)) {
+            } else if (m1Score < m2Score) {
                 return -1;
             }
             return 0;

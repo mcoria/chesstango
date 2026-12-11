@@ -39,6 +39,27 @@ public class DefaultScorerTest {
         executeTest("4k3/8/8/8/3p4/2P5/8/4K3 b - - 0 1");
         executeTest("3qk3/8/8/8/8/8/3Q4/3K4 w - - 0 1");
         executeTest("4k3/8/8/5n2/4B3/8/8/4K3 w - - 0 1");
+
+        executeTest("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1");
+        executeTest("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1");
+        executeTest("1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1");
+        executeTest("4k3/8/8/8/8/8/p7/1N2K3 b - - 0 1");
+        executeTest("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1");
+        executeTest("4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1");
+        executeTest("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1");
+        executeTest("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1");
+        executeTest("r3k2r/1P6/8/8/8/8/8/R3K2R w KQkq - 0 1");
+        executeTest("4k3/P7/8/2pP4/8/8/8/4K3 w - c6 0 1");
+        executeTest("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+        executeTest("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5");
+        executeTest("r3k2r/8/8/8/8/2K5/6p1/5R1N b kq - 0 1");
+        executeTest("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1");
+        executeTest("r2q1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP3PPP/RN1Q1RK1 w - - 0 9");
+        executeTest("1r2k3/P7/8/8/8/8/p7/1R2K3 w - - 0 1");
+        executeTest("8/8/8/KPp4r/8/8/8/4k3 w - c6 0 1");
+        executeTest("4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1");
+        executeTest("rnbqkbnr/1P6/8/8/8/8/8/4K3 w - - 0 1");
+        executeTest("r3k2r/1p6/8/8/pP6/8/p7/RN2K2R b KQkq b3 0 1");
     }
 
     void executeTest(String fen) {
@@ -58,9 +79,11 @@ public class DefaultScorerTest {
         game.getPossibleMoves()
                 .forEach(movesActual::add);
         movesActual.sort((m1, m2) -> {
-            if (defaultScorer.score(m1) > defaultScorer.score(m2)) {
+            long m1Score = defaultScorer.score(m1);
+            long m2Score = defaultScorer.score(m2);
+            if (m1Score > m2Score) {
                 return 1;
-            } else if (defaultScorer.score(m1) < defaultScorer.score(m2)) {
+            } else if (m1Score < m2Score) {
                 return -1;
             }
             return 0;
