@@ -40,6 +40,7 @@ public class MoveScoreIterator implements Iterator<Move> {
                         bestScore = currentScore;
                         bestScores = currentScores;
                         bestIdx = i;
+                        break;
                     }
                 }
             }

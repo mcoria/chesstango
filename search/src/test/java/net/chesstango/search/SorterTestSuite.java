@@ -61,7 +61,8 @@ import org.junit.platform.suite.api.Suite;
         RecaptureScorer.class,
         MvvLvaScorerTest.class,
         JumpScorerTest.class,
-        DefaultScorerTest.class
+        DefaultScorerTest.class,
+        SelNodeMoveSorterTest.class
 })
 public class SorterTestSuite {
 

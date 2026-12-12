@@ -47,6 +47,7 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMove
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.*;
+import net.chesstango.search.sorters.scores.DefaultScorer;
 import net.chesstango.search.sorters.scores.JumpScorer;
 import net.chesstango.search.sorters.scores.MoveScorer;
 import net.chesstango.search.sorters.scores.RecaptureScorer;
@@ -536,6 +537,12 @@ public class ChainPrinterVisitor implements Visitor {
         printNodeObjectText(jumpScorer);
     }
 
+
+    @Override
+    public void visit(DefaultScorer jumpScorer) {
+        printChainDownLine();
+        printNodeObjectText(jumpScorer);
+    }
 
     /**
      *
