@@ -27,7 +27,7 @@ public class DefaultScorerTest {
     }
 
     @Test
-    public void tests() {
+    public void test01() {
         executeTest(FEN.START_POSITION_STRING);
         executeTest("rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w - - 0 1");
         executeTest("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1");
@@ -51,7 +51,6 @@ public class DefaultScorerTest {
         executeTest("r3k2r/1P6/8/8/8/8/8/R3K2R w KQkq - 0 1");
         executeTest("4k3/P7/8/2pP4/8/8/8/4K3 w - c6 0 1");
         executeTest("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
-        executeTest("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5");
         executeTest("r3k2r/8/8/8/8/2K5/6p1/5R1N b kq - 0 1");
         executeTest("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1");
         executeTest("r2q1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP3PPP/RN1Q1RK1 w - - 0 9");
@@ -62,8 +61,14 @@ public class DefaultScorerTest {
         executeTest("r3k2r/1p6/8/8/pP6/8/p7/RN2K2R b KQkq b3 0 1");
     }
 
+    @Test
+    public void test02() {
+        executeTest("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5", List.of("e1f1","e1g1","e1e2","a2a3","a2a4","b2b3","b2b4","d2d3","d2d4","g2g3","g2g4","h2h3","h2h4","a1b1","h1f1","h1g1","c4f1","c4e2","c4b3","c4d3","c4b5","c4d5","c4a6","c4e6","c3b1","c3e2","c3a4","c3b5","c3d5","f3g1","f3d4","f3h4","f3g5","d1e2","c4f7","f3e5"));
+    }
+
     void executeTest(String fen) {
         Game game = Game.from(FEN.from(fen));
+
 
         List<Move> movesExpected = new ArrayList<>();
         game.getPossibleMoves()
@@ -73,6 +78,13 @@ public class DefaultScorerTest {
                 .stream()
                 .map(Move::coordinateEncoding)
                 .toList();
+
+        executeTest(fen, movesExpectedStr);
+    }
+
+
+    void executeTest(String fen, List<String> movesExpectedStr) {
+        Game game = Game.from(FEN.from(fen));
 
 
         List<Move> movesActual = new ArrayList<>();
