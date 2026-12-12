@@ -30,8 +30,6 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private boolean transpositionHeadMoveSorter;
     private boolean transpositionTailMoveSorter;
     private boolean withRecaptureSorter;
-    private boolean withMvvLvaSorter;
-    private boolean withPromotionSorter;
     private boolean withGameEvaluatorCache;
 
     public MoveSorterQuiescenceBuilder() {
@@ -68,17 +66,6 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
 
     public MoveSorterQuiescenceBuilder withRecaptureSorter() {
         this.withRecaptureSorter = true;
-        return this;
-    }
-
-
-    public MoveSorterQuiescenceBuilder withMvvLvaSorter() {
-        this.withMvvLvaSorter = true;
-        return this;
-    }
-
-    public MoveSorterQuiescenceBuilder withPromotionSorter() {
-        this.withPromotionSorter = true;
         return this;
     }
 

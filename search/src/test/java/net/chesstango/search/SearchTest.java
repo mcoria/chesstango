@@ -64,8 +64,9 @@ public class SearchTest {
         Game game = Game.from(FEN.from("1B1Q1R2/8/qNrn3p/2p1rp2/Rn3k1K/8/5P2/bbN4B w - - 0 1"));
 
         Search search = defaultSearch()
-                .withGameEvaluator(new EvaluatorByMaterial())
+                .withGameEvaluator(Evaluator.createInstance())
                 //.withDebugSearchTree(false, true, true)
+                .withDebugSearchTree()
                 .build();
 
         search.accept(new SetMaxDepthVisitor(3));
@@ -281,7 +282,6 @@ public class SearchTest {
                 // Sorter features
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 // Additional features
                 .withCheckEvasion()
@@ -304,7 +304,6 @@ public class SearchTest {
                 .transpositionTailMoveSorter()
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withIterativeDeepening()
 
@@ -317,7 +316,6 @@ public class SearchTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withAspirationWindows()
 
@@ -333,7 +331,6 @@ public class SearchTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withAspirationWindows()
 
@@ -355,7 +352,6 @@ public class SearchTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withStopProcessingCatch();
     }

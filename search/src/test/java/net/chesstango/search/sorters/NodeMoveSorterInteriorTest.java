@@ -58,7 +58,6 @@ public class NodeMoveSorterInteriorTest {
                 .transpositionTailMoveSorter()
                 .withKillerMove()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
                 .withSmartListenerMediator(listenerMediator);
 
         TranspositionTableBuilder transpositionTableBuilder = new TranspositionTableBuilder()

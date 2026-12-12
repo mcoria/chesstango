@@ -109,7 +109,6 @@ public class ChainPrinterVisitorTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withAspirationWindows()
 

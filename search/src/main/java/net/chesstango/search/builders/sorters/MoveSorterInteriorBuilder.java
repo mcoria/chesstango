@@ -34,8 +34,6 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     private boolean transpositionHeadMoveSorter;
     private boolean transpositionTailMoveSorter;
     private boolean withRecaptureSorter;
-    private boolean withMvvLvaSorter;
-    private boolean withPromotionSorter;
     private boolean withGameEvaluatorCache;
 
     public MoveSorterInteriorBuilder() {
@@ -77,16 +75,6 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
     public MoveSorterInteriorBuilder withRecaptureSorter() {
         this.withRecaptureSorter = true;
-        return this;
-    }
-
-    public MoveSorterInteriorBuilder withMvvLvaSorter() {
-        this.withMvvLvaSorter = true;
-        return this;
-    }
-
-    public MoveSorterInteriorBuilder withPromotionSorter() {
-        this.withPromotionSorter = true;
         return this;
     }
 

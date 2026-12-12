@@ -267,18 +267,6 @@ public class AlphaBetaBuilder {
         return this;
     }
 
-    public AlphaBetaBuilder withMvvLvaSorter() {
-        interiorChainBuilder.withMvvLvaSorter();
-        quiescenceChainBuilder.withMvvLvaSorter();
-        return this;
-    }
-
-    public AlphaBetaBuilder withPromotionSorter() {
-        interiorChainBuilder.withPromotionSorter();
-        quiescenceChainBuilder.withPromotionSorter();
-        return this;
-    }
-
     public AlphaBetaBuilder withDebugNodeTrap(DebugNodeTrap debugNodeTrap) {
         if (!withDebugSearchTree) {
             throw new RuntimeException("You must enable DebugSearchTree first");
@@ -520,8 +508,6 @@ public class AlphaBetaBuilder {
                 .transpositionTailMoveSorter()
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
-                .withPromotionSorter()
 
                 // Additional features
                 .withCheckEvasion()
