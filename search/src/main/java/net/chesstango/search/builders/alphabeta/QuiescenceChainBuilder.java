@@ -110,6 +110,11 @@ public class QuiescenceChainBuilder extends AbstractChainBuilder {
         return this;
     }
 
+    public QuiescenceChainBuilder withPromotionSorter() {
+        moveSorterBuilder.withPromotion();
+        return this;
+    }
+
     public QuiescenceChainBuilder withDeltaPruning() {
         this.withDeltaPruning = true;
         return this;

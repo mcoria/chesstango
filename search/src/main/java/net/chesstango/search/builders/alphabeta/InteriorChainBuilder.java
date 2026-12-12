@@ -125,6 +125,11 @@ public class InteriorChainBuilder extends AbstractChainBuilder {
         return this;
     }
 
+    public InteriorChainBuilder withPromotionSorter() {
+        moveSorterBuilder.withPromotion();
+        return this;
+    }
+
     @Override
     protected void buildObjects() {
         extendPV = new ExtendPV();

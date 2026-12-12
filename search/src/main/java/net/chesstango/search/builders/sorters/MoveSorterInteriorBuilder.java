@@ -5,9 +5,8 @@ import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveCompara
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
-import net.chesstango.search.sorters.comparators.MoveComparator;
-import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.DebugMoveSorter;
+import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.comparators.*;
 
@@ -37,6 +36,7 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
     private boolean withKillerMove;
     private boolean withRecapture;
     private boolean withMvvLva;
+    private boolean withPromotion;
     private boolean withGameEvaluatorCache;
 
     public MoveSorterInteriorBuilder() {
@@ -82,6 +82,11 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
         return this;
     }
 
+    public MoveSorterInteriorBuilder withPromotion() {
+        this.withPromotion = true;
+        return this;
+    }
+
 
     @Override
     protected void buildObjects() {
@@ -91,7 +96,6 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
 
         if (withTranspositionTable) {
             transpositionHeadMoveComparator = new TranspositionHeadMoveComparator();
-
             transpositionTailMoveComparator = new TranspositionTailMoveComparator();
         }
 
@@ -115,7 +119,9 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
             mvvLvaComparator = new MvvLvaComparator();
         }
 
-        promotionComparator = new PromotionComparator();
+        if (withPromotion) {
+            promotionComparator = new PromotionComparator();
+        }
     }
 
     @Override
@@ -201,7 +207,9 @@ public class MoveSorterInteriorBuilder extends AbstractMoveSorterBuilder {
     private MoveComparator buildNoQuietNext(MoveComparator chainTail) {
         List<MoveComparator> chain = new LinkedList<>();
 
-        chain.add(promotionComparator);
+        if (withPromotion) {
+            chain.add(promotionComparator);
+        }
 
         if (recaptureMoveComparator != null) {
             chain.add(recaptureMoveComparator);

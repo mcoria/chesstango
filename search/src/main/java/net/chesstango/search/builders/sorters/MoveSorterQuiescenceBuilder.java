@@ -37,6 +37,7 @@ public class MoveSorterQuiescenceBuilder extends AbstractMoveSorterBuilder {
     private boolean withDebugSearchTree;
     private boolean withRecaptureSorter;
     private boolean withMvvLva;
+    private boolean withPromotion;
     private boolean withGameEvaluatorCache;
 
     public MoveSorterQuiescenceBuilder() {
@@ -76,6 +77,11 @@ public class MoveSorterQuiescenceBuilder extends AbstractMoveSorterBuilder {
         return this;
     }
 
+    public MoveSorterQuiescenceBuilder withPromotion() {
+        this.withPromotion = true;
+        return this;
+    }
+
 
     @Override
     protected void buildObjects() {
@@ -106,8 +112,9 @@ public class MoveSorterQuiescenceBuilder extends AbstractMoveSorterBuilder {
             mvvLvaComparator = new MvvLvaComparator();
         }
 
-        promotionComparator = new PromotionComparator();
-
+        if (withPromotion) {
+            promotionComparator = new PromotionComparator();
+        }
     }
 
     @Override
@@ -174,7 +181,9 @@ public class MoveSorterQuiescenceBuilder extends AbstractMoveSorterBuilder {
             chain.add(transpositionTailMoveComparator);
         }
 
-        chain.add(promotionComparator);
+        if (withPromotion) {
+            chain.add(promotionComparator);
+        }
 
         if (recaptureMoveComparator != null) {
             chain.add(recaptureMoveComparator);

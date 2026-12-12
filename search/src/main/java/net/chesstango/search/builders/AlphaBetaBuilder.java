@@ -264,6 +264,12 @@ public class AlphaBetaBuilder {
         return this;
     }
 
+    public AlphaBetaBuilder withPromotionSorter() {
+        interiorChainBuilder.withPromotionSorter();
+        quiescenceChainBuilder.withPromotionSorter();
+        return this;
+    }
+
     public AlphaBetaBuilder withDebugNodeTrap(DebugNodeTrap debugNodeTrap) {
         if (!withDebugSearchTree) {
             throw new RuntimeException("You must enable DebugSearchTree first");
@@ -505,6 +511,7 @@ public class AlphaBetaBuilder {
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
                 .withMvvLvaSorter()
+                .withPromotionSorter()
 
                 // Additional features
                 .withCheckEvasion()
