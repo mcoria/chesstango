@@ -495,24 +495,24 @@ public class AlphaBetaBuilder {
                 //.withGameEvaluatorCacheSorter()
 
                 // Transposition table feature
-                //.withTranspositionTable()
-                //.withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
-                //.withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
+                .withTranspositionTable()
+                .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
+                .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
 
                 // Quiescence feature
                 .withQuiescence()
                 .withDeltaPruning()
 
                 // Sorter features
-                //.transpositionHeadMoveSorter()
-                //.transpositionTailMoveSorter()
+                .transpositionHeadMoveSorter()
+                .transpositionTailMoveSorter()
                 //.withKillerMoveSorter()
                 .withRecaptureSorter()
 
                 // Additional features
                 //.withCheckEvasion()
                 //.withAspirationWindows()
-                //.withIterativeDeepening()
+                .withIterativeDeepening()
                 .withStopProcessingCatch();
     }
 }
