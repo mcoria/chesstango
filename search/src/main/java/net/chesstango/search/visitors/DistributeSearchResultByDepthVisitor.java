@@ -3,7 +3,7 @@ package net.chesstango.search.visitors;
 import net.chesstango.search.SearchResultByDepth;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
-import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
 
 /**

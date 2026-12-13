@@ -2,7 +2,7 @@ package net.chesstango.search;
 
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArrayTest;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebugTest;
-import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorerTest;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorerTest;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationComparatorTest;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorHeadDebugTest;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorTailDebugTest;

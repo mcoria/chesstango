@@ -1,4 +1,4 @@
-package net.chesstango.search.alphabeta.pv.score;
+package net.chesstango.search.alphabeta.pv.scores;
 
 import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;

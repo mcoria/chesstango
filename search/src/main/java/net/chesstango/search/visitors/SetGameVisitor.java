@@ -18,7 +18,7 @@ import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparat
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
-import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationCollection;
 import net.chesstango.search.alphabeta.root.filters.RootMoveEvaluationTracker;

@@ -1,13 +1,9 @@
 package net.chesstango.search.builders.sorters;
 
 import net.chesstango.search.ListenerMediator;
-import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
-import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
-import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
-import net.chesstango.search.sorters.scores.*;
 
 import java.util.List;
 

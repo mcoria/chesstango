@@ -1,14 +1,13 @@
 package net.chesstango.search.builders.sorters;
 
-import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.scores.DefaultScorer;
-import net.chesstango.search.sorters.scores.MvvLvaScorer;
-import net.chesstango.search.sorters.scores.PromotionScorer;
 import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 import java.util.LinkedList;
@@ -27,6 +26,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
+    private KillerMoveScorer killerMoveScorer;
 
     private boolean withIterativeDeepening;
     private boolean withDebugSearchTree;
@@ -100,6 +100,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
         if (withRecaptureSorter) {
             recaptureScorer = new RecaptureScorer();
         }
+
+        if (withKillerMove) {
+            killerMoveScorer = new KillerMoveScorer();
+        }
     }
 
     @Override
@@ -124,6 +128,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
         if (recaptureScorer != null) {
             listenerMediator.add(recaptureScorer);
+        }
+
+        if(killerMoveScorer!=null){
+            listenerMediator.add(killerMoveScorer);
         }
     }
 
