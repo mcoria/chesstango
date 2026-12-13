@@ -41,7 +41,11 @@ public class MoveScoreIterator implements Iterator<Move> {
                         bestScores = currentScores;
                         bestIdx = i;
                         break;
+                    } else if (currentScores[j] < bestScores[j]) {
+                        break;
                     }
+
+                    //currentScores[j] == bestScores[j]
                 }
             }
             result = bestScore.move();
