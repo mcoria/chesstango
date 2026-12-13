@@ -504,12 +504,12 @@ public class AlphaBetaBuilder {
                 //.withTranspositionMoveSorter()
 
                 // Quiescence feature
-                .withQuiescence()
-                .withDeltaPruning()
+                //.withQuiescence()
+                //.withDeltaPruning()
 
                 // Sorter features
                 //.withKillerMoveSorter()
-                .withRecaptureSorter()
+                //.withRecaptureSorter()
                 .withMvvLvaSorter()
                 .withPromotionSorter()
 
