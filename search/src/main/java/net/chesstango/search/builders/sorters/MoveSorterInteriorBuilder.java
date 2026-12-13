@@ -130,7 +130,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
             listenerMediator.add(recaptureScorer);
         }
 
-        if(killerMoveScorer!=null){
+        if (killerMoveScorer != null) {
             listenerMediator.add(killerMoveScorer);
         }
     }
@@ -151,6 +151,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
         if (recaptureScorer != null) {
             selNodeMoveSorter.add(recaptureScorer);
+        }
+
+        if (killerMoveScorer != null) {
+            selNodeMoveSorter.add(killerMoveScorer);
         }
 
         selNodeMoveSorter.add(defaultScorer);

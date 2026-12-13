@@ -15,10 +15,6 @@ import net.chesstango.search.sorters.scores.MoveScorer;
  */
 public class KillerMoveScorer implements MoveScorer, Acceptor, SortListener {
 
-    @Getter
-    @Setter
-    private MoveComparator next;
-
     @Setter
     private KillerMoves killerMoves;
 
