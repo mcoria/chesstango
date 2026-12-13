@@ -500,14 +500,14 @@ public class AlphaBetaBuilder {
                 //.withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
 
                 // Quiescence feature
-                //.withQuiescence()
-                //.withDeltaPruning()
+                .withQuiescence()
+                .withDeltaPruning()
 
                 // Sorter features
                 //.transpositionHeadMoveSorter()
                 //.transpositionTailMoveSorter()
                 //.withKillerMoveSorter()
-                //.withRecaptureSorter()
+                .withRecaptureSorter()
 
                 // Additional features
                 //.withCheckEvasion()
