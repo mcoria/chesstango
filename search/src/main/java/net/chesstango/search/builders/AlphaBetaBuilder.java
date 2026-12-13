@@ -493,30 +493,30 @@ public class AlphaBetaBuilder {
     public static AlphaBetaBuilder createDefaultBuilderInstance() {
         return new AlphaBetaBuilder()
                 // Game evaluator cache feature
-                .withGameEvaluatorCache()
-                .withGameEvaluatorCacheHashSize(DEFAULT_TT_HASH_SIZE_KB / 4)
-                .withGameEvaluatorCacheSorter()
+                //.withGameEvaluatorCache()
+                //.withGameEvaluatorCacheHashSize(DEFAULT_TT_HASH_SIZE_KB / 4)
+                //.withGameEvaluatorCacheSorter()
 
                 // Transposition table feature
-                .withTranspositionTable()
-                .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
-                .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
-                .withTranspositionMoveSorter()
+                //.withTranspositionTable()
+                //.withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
+                //.withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
+                //.withTranspositionMoveSorter()
 
                 // Quiescence feature
                 .withQuiescence()
                 .withDeltaPruning()
 
                 // Sorter features
-                .withKillerMoveSorter()
+                //.withKillerMoveSorter()
                 .withRecaptureSorter()
                 .withMvvLvaSorter()
                 .withPromotionSorter()
 
                 // Additional features
-                .withCheckEvasion()
-                .withAspirationWindows()
-                .withIterativeDeepening()
+                //.withCheckEvasion()
+                //.withAspirationWindows()
+                //.withIterativeDeepening()
                 .withStopProcessingCatch();
     }
 }
