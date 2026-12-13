@@ -508,7 +508,7 @@ public class AlphaBetaBuilder {
                 .withDeltaPruning()
 
                 // Sorter features
-                //.withKillerMoveSorter()
+                .withKillerMoveSorter()
                 .withRecaptureSorter()
                 .withMvvLvaSorter()
                 .withPromotionSorter()
