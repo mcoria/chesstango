@@ -506,8 +506,8 @@ public class AlphaBetaBuilder {
                 // Sorter features
                 .transpositionHeadMoveSorter()
                 .transpositionTailMoveSorter()
-                .withKillerMoveSorter()
                 .withRecaptureSorter()
+                .withKillerMoveSorter()
 
                 // Additional features
                 //.withCheckEvasion()
