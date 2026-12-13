@@ -20,10 +20,10 @@ public class MoveSorterQuiescenceBuilder extends AbstractSelMoveSorterBuilder {
     private DebugMoveSorter debugMoveSorter;
 
     private final DefaultScorer defaultScorer;
+    private RecaptureScorer recaptureScorer;
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
-    private RecaptureScorer recaptureScorer;
 
     private boolean withIterativeDeepening;
     private boolean withDebugSearchTree;
