@@ -512,7 +512,7 @@ public class AlphaBetaBuilder {
                 // Additional features
                 //.withCheckEvasion()
                 //.withAspirationWindows()
-                .withIterativeDeepening()
+                //.withIterativeDeepening()
                 .withStopProcessingCatch();
     }
 }
