@@ -498,10 +498,10 @@ public class AlphaBetaBuilder {
                 //.withGameEvaluatorCacheSorter()
 
                 // Transposition table feature
-                //.withTranspositionTable()
-                //.withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
-                //.withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
-                //.withTranspositionMoveSorter()
+                .withTranspositionTable()
+                .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
+                .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
+                .withTranspositionMoveSorter()
 
                 // Quiescence feature
                 .withQuiescence()
