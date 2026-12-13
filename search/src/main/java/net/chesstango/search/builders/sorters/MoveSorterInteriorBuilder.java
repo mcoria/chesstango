@@ -31,8 +31,8 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     private boolean withIterativeDeepening;
     private boolean withDebugSearchTree;
     private boolean withKillerMove;
-    private boolean transpositionHeadMoveSorter;
-    private boolean transpositionTailMoveSorter;
+    private boolean withTranspositionHeadMoveSorter;
+    private boolean withTranspositionTailMoveSorter;
     private boolean withRecaptureSorter;
     private boolean withGameEvaluatorCache;
 
@@ -58,13 +58,13 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
         return this;
     }
 
-    public MoveSorterInteriorBuilder transpositionHeadMoveSorter() {
-        this.transpositionHeadMoveSorter = true;
+    public MoveSorterInteriorBuilder withTranspositionHeadMoveSorter() {
+        this.withTranspositionHeadMoveSorter = true;
         return this;
     }
 
-    public MoveSorterInteriorBuilder transpositionTailMoveSorter() {
-        this.transpositionTailMoveSorter = true;
+    public MoveSorterInteriorBuilder withTranspositionTailMoveSorter() {
+        this.withTranspositionTailMoveSorter = true;
         return this;
     }
 
@@ -89,11 +89,11 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
             principalVariationMoveScorer = new PrincipalVariationMoveScorer();
         }
 
-        if (transpositionHeadMoveSorter) {
+        if (withTranspositionHeadMoveSorter) {
             transpositionHeadMoveScorer = new TranspositionHeadMoveScorer();
         }
 
-        if (transpositionTailMoveSorter) {
+        if (withTranspositionTailMoveSorter) {
             transpositionTailMoveScorer = new TranspositionTailMoveScorer();
         }
 

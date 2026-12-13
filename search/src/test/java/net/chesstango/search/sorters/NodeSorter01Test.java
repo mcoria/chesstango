@@ -31,8 +31,8 @@ public class NodeSorter01Test extends AbstractNodeSorterTest {
         saveEntry(tTable, 0xF91593D0EB65C164L, UPPER_BOUND, 1, 3147906084927624L);
 
         moveSorterBuilder
-                .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionHeadMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withGameEvaluatorCache();
 
         MoveSorter moveSorter = moveSorterBuilder.build();

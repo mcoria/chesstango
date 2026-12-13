@@ -34,8 +34,8 @@ public class NodeSorter02Test extends AbstractNodeSorterTest {
         loadTranspositionTables();
 
         moveSorterBuilder
-                .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionHeadMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withGameEvaluatorCache();
 
         MoveSorter moveSorter = moveSorterBuilder.build();
@@ -63,8 +63,8 @@ public class NodeSorter02Test extends AbstractNodeSorterTest {
         loadTranspositionTables();
 
         moveSorterBuilder
-                .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionHeadMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withKillerMove()
                 .withGameEvaluatorCache();
 

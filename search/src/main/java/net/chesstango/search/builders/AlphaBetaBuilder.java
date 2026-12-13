@@ -213,17 +213,17 @@ public class AlphaBetaBuilder {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable TranspositionTable first");
         }
-        interiorChainBuilder.transpositionHeadMoveSorter();
-        quiescenceChainBuilder.transpositionHeadMoveSorter();
+        interiorChainBuilder.withTranspositionHeadMoveSorter();
+        quiescenceChainBuilder.withTranspositionHeadMoveSorter();
         return this;
     }
 
-    public AlphaBetaBuilder transpositionTailMoveSorter() {
+    public AlphaBetaBuilder withTranspositionTailMoveSorter() {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable TranspositionTable first");
         }
-        interiorChainBuilder.transpositionTailMoveSorter();
-        quiescenceChainBuilder.transpositionTailMoveSorter();
+        interiorChainBuilder.withTranspositionTailMoveSorter();
+        quiescenceChainBuilder.withTranspositionTailMoveSorter();
         return this;
     }
 
@@ -505,7 +505,7 @@ public class AlphaBetaBuilder {
 
                 // Sorter features
                 .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withRecaptureSorter()
                 .withKillerMoveSorter()
 

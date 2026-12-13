@@ -1,13 +1,11 @@
 package net.chesstango.search.alphabeta.killermoves.scores;
 
-import lombok.Getter;
 import lombok.Setter;
 import net.chesstango.board.moves.Move;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.killermoves.KillerMoves;
 import net.chesstango.search.sorters.SortListener;
-import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.scores.MoveScorer;
 
 /**

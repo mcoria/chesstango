@@ -301,7 +301,7 @@ public class SearchTest {
                 .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
 
                 .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
 

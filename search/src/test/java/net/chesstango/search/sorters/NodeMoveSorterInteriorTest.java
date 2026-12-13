@@ -54,8 +54,8 @@ public class NodeMoveSorterInteriorTest {
         MoveSorterBuilder moveSorterBuilder = new MoveSorterInteriorBuilder()
                 .withIterativeDeepening()
                 .withGameEvaluatorCache()
-                .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionHeadMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withKillerMove()
                 .withRecaptureSorter()
                 .withSmartListenerMediator(listenerMediator);

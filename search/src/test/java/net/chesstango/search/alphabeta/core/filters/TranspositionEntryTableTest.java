@@ -123,7 +123,7 @@ public class TranspositionEntryTableTest {
                 .withTranspositionTable()
                 .withTranspositionHashSize(1024)
                 .transpositionHeadMoveSorter()
-                .transpositionTailMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .build();
     }
 }
