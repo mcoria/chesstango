@@ -14,7 +14,6 @@ module net.chesstango.search {
     exports net.chesstango.search.alphabeta.egtb.liteners;
     exports net.chesstango.search.alphabeta.egtb.visitors;
     exports net.chesstango.search.alphabeta.egtb;
-    exports net.chesstango.search.alphabeta.evalcache.comparators;
     exports net.chesstango.search.alphabeta.evalcache.listeners;
     exports net.chesstango.search.alphabeta.evalcache.visitors;
     exports net.chesstango.search.alphabeta.evalcache;

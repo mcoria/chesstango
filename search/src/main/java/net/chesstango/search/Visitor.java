@@ -12,7 +12,6 @@ import net.chesstango.search.alphabeta.debug.traps.LeafNodeTrap;
 import net.chesstango.search.alphabeta.egtb.filters.EgtbEvaluation;
 import net.chesstango.search.alphabeta.egtb.liteners.SetGameToEndGameTableBase;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
-import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
 import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheDump;
 import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheListener;
 import net.chesstango.search.alphabeta.evalcache.scores.EvaluatorCacheScorer;
@@ -316,10 +315,6 @@ public interface Visitor {
      * Comparator elements
      */
     default void visit(DefaultComparator defaultComparator) {
-    }
-
-
-    default void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
     }
 
     default void visit(TTableStatisticsNodeCollector tTableStatisticsCollector) {

@@ -161,10 +161,6 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
             selNodeMoveSorter.add(transpositionTailMoveScorer);
         }
 
-        if (evaluatorCacheScorer != null) {
-            selNodeMoveSorter.add(evaluatorCacheScorer);
-        }
-
         selNodeMoveSorter.add(noQuietScorer);
 
         if (recaptureScorer != null) {
@@ -173,6 +169,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
         if (killerMoveScorer != null) {
             selNodeMoveSorter.add(killerMoveScorer);
+        }
+
+        if (evaluatorCacheScorer != null) {
+            selNodeMoveSorter.add(evaluatorCacheScorer);
         }
 
         selNodeMoveSorter.add(defaultScorer);

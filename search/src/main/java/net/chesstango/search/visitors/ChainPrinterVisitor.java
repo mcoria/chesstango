@@ -11,7 +11,6 @@ import net.chesstango.search.alphabeta.egtb.filters.EgtbEvaluation;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCache;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArray;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
-import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
 import net.chesstango.search.alphabeta.evalcache.scores.EvaluatorCacheScorer;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
@@ -415,14 +414,6 @@ public class ChainPrinterVisitor implements Visitor {
      *
      * MoveComparators
      */
-
-    @Override
-    public void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
-        printChainDownLine();
-        printChainText(String.format("%s [EvaluatorCache: %s]", objectText(evaluatorCacheComparator), printEvaluatorCache(evaluatorCacheComparator.getEvaluatorCache())));
-
-        traverse(evaluatorCacheComparator.getNext());
-    }
 
     @Override
     public void visit(DefaultComparator defaultComparator) {
