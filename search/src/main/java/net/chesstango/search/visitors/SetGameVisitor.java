@@ -11,6 +11,7 @@ import net.chesstango.search.alphabeta.egtb.filters.EgtbEvaluation;
 import net.chesstango.search.alphabeta.egtb.liteners.SetGameToEndGameTableBase;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
 import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
+import net.chesstango.search.alphabeta.evalcache.scores.EvaluatorCacheScorer;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.listeners.SetGameToEvaluator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
@@ -256,6 +257,11 @@ public class SetGameVisitor implements Visitor {
     @Override
     public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
         transpositionHeadMoveScorer.setGame(game);
+    }
+
+    @Override
+    public void visit(EvaluatorCacheScorer evaluatorCacheScorer) {
+        evaluatorCacheScorer.setGame(game);
     }
 
 }

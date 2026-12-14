@@ -492,9 +492,8 @@ public class AlphaBetaBuilder {
     public static AlphaBetaBuilder createDefaultBuilderInstance() {
         return new AlphaBetaBuilder()
                 // Game evaluator cache feature
-                //.withGameEvaluatorCache()
-                //.withGameEvaluatorCacheHashSize(DEFAULT_TT_HASH_SIZE_KB / 4)
-                //.withGameEvaluatorCacheSorter()
+                .withGameEvaluatorCache()
+                .withGameEvaluatorCacheHashSize(DEFAULT_TT_HASH_SIZE_KB / 4)
 
                 // Transposition table feature
                 .withTranspositionTable()
@@ -508,6 +507,7 @@ public class AlphaBetaBuilder {
                 // Sorter features
                 .withTranspositionHeadMoveSorter()
                 .withTranspositionTailMoveSorter()
+                .withGameEvaluatorCacheSorter()
                 .withRecaptureSorter()
                 .withKillerMoveSorter()
 

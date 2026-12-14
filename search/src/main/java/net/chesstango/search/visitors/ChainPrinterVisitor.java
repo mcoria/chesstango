@@ -12,6 +12,7 @@ import net.chesstango.search.alphabeta.evalcache.EvaluatorCache;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArray;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
 import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
+import net.chesstango.search.alphabeta.evalcache.scores.EvaluatorCacheScorer;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
@@ -480,6 +481,12 @@ public class ChainPrinterVisitor implements Visitor {
     public void visit(DefaultScorer jumpScorer) {
         printChainDownLine();
         printNodeObjectText(jumpScorer);
+    }
+
+    @Override
+    public void visit(EvaluatorCacheScorer evaluatorCacheScorer) {
+        printChainDownLine();
+        printChainText(String.format("%s [EvaluatorCache: %s]", objectText(evaluatorCacheScorer), printEvaluatorCache(evaluatorCacheScorer.getEvaluatorCache())));
     }
 
     /**

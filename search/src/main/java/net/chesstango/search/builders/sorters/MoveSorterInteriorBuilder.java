@@ -1,5 +1,6 @@
 package net.chesstango.search.builders.sorters;
 
+import net.chesstango.search.alphabeta.evalcache.scores.EvaluatorCacheScorer;
 import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
 import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
@@ -26,6 +27,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
+    private EvaluatorCacheScorer evaluatorCacheScorer;
     private RecaptureScorer recaptureScorer;
     private KillerMoveScorer killerMoveScorer;
 
@@ -99,6 +101,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
             transpositionTailMoveScorer = new TranspositionTailMoveScorer();
         }
 
+        if (withGameEvaluatorCache) {
+            evaluatorCacheScorer = new EvaluatorCacheScorer();
+        }
+
         if (withRecaptureSorter) {
             recaptureScorer = new RecaptureScorer();
         }
@@ -128,6 +134,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
             listenerMediator.add(transpositionTailMoveScorer);
         }
 
+        if (evaluatorCacheScorer != null) {
+            listenerMediator.add(evaluatorCacheScorer);
+        }
+
         if (recaptureScorer != null) {
             listenerMediator.add(recaptureScorer);
         }
@@ -149,6 +159,10 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
         if (transpositionTailMoveScorer != null) {
             selNodeMoveSorter.add(transpositionTailMoveScorer);
+        }
+
+        if (evaluatorCacheScorer != null) {
+            selNodeMoveSorter.add(evaluatorCacheScorer);
         }
 
         selNodeMoveSorter.add(noQuietScorer);

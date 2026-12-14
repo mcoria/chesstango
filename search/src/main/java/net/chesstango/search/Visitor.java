@@ -15,6 +15,7 @@ import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
 import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
 import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheDump;
 import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheListener;
+import net.chesstango.search.alphabeta.evalcache.scores.EvaluatorCacheScorer;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
@@ -223,6 +224,7 @@ public interface Visitor {
 
     default void visit(InteriorNodeSorterPre interiorNodeSorterPre) {
     }
+
     default void visit(InteriorNodeSorterPost interiorNodeSorterPost) {
     }
 
@@ -342,11 +344,9 @@ public interface Visitor {
     }
 
 
-
-
     /**
      *
-     * Comparator elements
+     * MoveScorer elements
      */
     default void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
     }
@@ -370,5 +370,8 @@ public interface Visitor {
     }
 
     default void visit(NoQuietScorer noQuietScorer) {
+    }
+
+    default void visit(EvaluatorCacheScorer evaluatorCacheScorer) {
     }
 }
