@@ -78,12 +78,20 @@ public class MoveSorterCheckEvasionBuilder extends AbstractSelMoveSorterBuilder 
     protected void setupListeners() {
         listenerMediator.add(selNodeMoveSorter);
 
+        if (debugMoveSorter != null) {
+            listenerMediator.add(debugMoveSorter);
+        }
+
         if (principalVariationMoveScorer != null) {
             listenerMediator.add(principalVariationMoveScorer);
         }
 
-        if (debugMoveSorter != null) {
-            listenerMediator.add(debugMoveSorter);
+        if (withTranspositionHeadMoveSorter) {
+            transpositionHeadMoveScorer = new TranspositionHeadMoveScorer();
+        }
+
+        if (withTranspositionTailMoveSorter) {
+            transpositionTailMoveScorer = new TranspositionTailMoveScorer();
         }
     }
 
