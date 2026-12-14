@@ -113,6 +113,7 @@ public class AlphaBetaBuilder {
         rootChainBuilder.withIterativeDeepening();
         interiorChainBuilder.withIterativeDeepening();
         quiescenceChainBuilder.withIterativeDeepening();
+        checkEvasionChainBuilder.withIterativeDeepening();
         return this;
     }
 
@@ -511,7 +512,7 @@ public class AlphaBetaBuilder {
                 .withKillerMoveSorter()
 
                 // Additional features
-                //.withCheckEvasion()
+                .withCheckEvasion()
                 .withAspirationWindows()
                 .withIterativeDeepening()
                 .withStopProcessingCatch();

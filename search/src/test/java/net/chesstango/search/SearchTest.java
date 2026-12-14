@@ -66,7 +66,7 @@ public class SearchTest {
         Search search = defaultSearch()
                 .withGameEvaluator(Evaluator.createInstance())
                 //.withDebugSearchTree(false, true, true)
-                .withDebugSearchTree()
+                //.withDebugSearchTree()
                 .build();
 
         search.accept(new SetMaxDepthVisitor(3));
