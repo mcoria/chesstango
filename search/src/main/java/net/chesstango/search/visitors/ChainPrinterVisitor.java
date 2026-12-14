@@ -18,12 +18,13 @@ import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.filters.LoopEvaluation;
 import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveComparator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
+import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
 import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
-import net.chesstango.search.alphabeta.pv.score.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
@@ -47,10 +48,7 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMove
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.*;
 import net.chesstango.search.sorters.comparators.*;
-import net.chesstango.search.sorters.scores.DefaultScorer;
-import net.chesstango.search.sorters.scores.JumpScorer;
-import net.chesstango.search.sorters.scores.MoveScorer;
-import net.chesstango.search.sorters.scores.RecaptureScorer;
+import net.chesstango.search.sorters.scores.*;
 
 import java.io.PrintStream;
 import java.util.HashMap;
@@ -526,9 +524,21 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
+    public void visit(NoQuietScorer noQuietScorer) {
+        printChainDownLine();
+        printNodeObjectText(noQuietScorer);
+    }
+
+    @Override
     public void visit(RecaptureScorer recaptureScorer) {
         printChainDownLine();
         printNodeObjectText(recaptureScorer);
+    }
+
+    @Override
+    public void visit(KillerMoveScorer killerMoveScorer) {
+        printChainDownLine();
+        printNodeObjectText(killerMoveScorer);
     }
 
     @Override
