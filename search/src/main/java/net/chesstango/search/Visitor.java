@@ -60,7 +60,6 @@ import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
-import net.chesstango.search.sorters.comparators.DefaultComparator;
 import net.chesstango.search.sorters.scores.DefaultScorer;
 import net.chesstango.search.sorters.scores.JumpScorer;
 import net.chesstango.search.sorters.scores.NoQuietScorer;
@@ -314,9 +313,6 @@ public interface Visitor {
      *
      * Comparator elements
      */
-    default void visit(DefaultComparator defaultComparator) {
-    }
-
     default void visit(TTableStatisticsNodeCollector tTableStatisticsCollector) {
     }
 

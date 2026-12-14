@@ -12,7 +12,6 @@ import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMove
 import net.chesstango.search.sorters.DebugMoveSorterTest;
 import net.chesstango.search.sorters.NodeMoveSorterInteriorTest;
 import net.chesstango.search.sorters.SelNodeMoveSorterTest;
-import net.chesstango.search.sorters.comparators.DefaultComparatorTest;
 import net.chesstango.search.sorters.scores.*;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
@@ -34,7 +33,6 @@ import org.junit.platform.suite.api.Suite;
         /**
          * Comparators
          */
-        DefaultComparatorTest.class,
         RootMoveEvaluationComparatorTest.class,
 
         /**

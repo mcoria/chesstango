@@ -1,7 +1,8 @@
 package net.chesstango.search.alphabeta.root;
 
+import net.chesstango.board.moves.Move;
 import net.chesstango.search.RootMoveEvaluation;
-import net.chesstango.search.sorters.comparators.DefaultComparator;
+import net.chesstango.search.sorters.scores.DefaultScorer;
 
 import java.util.Comparator;
 
@@ -23,7 +24,7 @@ public class RootMoveEvaluationComparator implements Comparator<RootMoveEvaluati
      * and finally move quality using the default move comparator.
      */
     public RootMoveEvaluationComparator() {
-        DefaultComparator defaultComparator = new DefaultComparator();
+        Comparator<Move> defaultComparator = DefaultScorer.createComparator();
         this.rootMoveEvaluationComparator = Comparator
                 .comparing(RootMoveEvaluation::evaluation)
                 .thenComparing(RootMoveEvaluation::bound)

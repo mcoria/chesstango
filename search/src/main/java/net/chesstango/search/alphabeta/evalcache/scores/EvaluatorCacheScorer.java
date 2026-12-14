@@ -5,13 +5,11 @@ import lombok.Setter;
 import net.chesstango.board.Color;
 import net.chesstango.board.Game;
 import net.chesstango.board.moves.Move;
-import net.chesstango.board.moves.containers.MoveToHashMap;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCache;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheEntry;
 import net.chesstango.search.sorters.SortListener;
-import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.scores.MoveScorer;
 
 /**

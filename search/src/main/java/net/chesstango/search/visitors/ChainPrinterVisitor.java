@@ -49,8 +49,6 @@ import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
-import net.chesstango.search.sorters.comparators.DefaultComparator;
-import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.scores.*;
 
 import java.io.PrintStream;
@@ -411,17 +409,6 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     /**
-     *
-     * MoveComparators
-     */
-
-    @Override
-    public void visit(DefaultComparator defaultComparator) {
-        printChainDownLine();
-        printNodeObjectText(defaultComparator);
-    }
-
-    /**
      * MoveScorers
      */
 
@@ -580,14 +567,6 @@ public class ChainPrinterVisitor implements Visitor {
             acceptor.accept(this);
         } else {
             throw new IllegalArgumentException("Unknown MoveSorter: " + moveSorter.getClass().getSimpleName());
-        }
-    }
-
-    private void traverse(MoveComparator moveComparator) {
-        if (moveComparator instanceof Acceptor acceptor) {
-            acceptor.accept(this);
-        } else {
-            throw new IllegalArgumentException("Unknown MoveComparator: " + moveComparator.getClass().getSimpleName());
         }
     }
 

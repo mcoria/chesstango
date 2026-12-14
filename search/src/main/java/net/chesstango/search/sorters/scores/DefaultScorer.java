@@ -4,6 +4,8 @@ import net.chesstango.board.moves.Move;
 import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
 
+import java.util.Comparator;
+
 /**
  * @author Mauricio Coria
  */
@@ -31,5 +33,23 @@ public class DefaultScorer implements MoveScorer, Acceptor {
     @Override
     public int score(Move move) {
         return PROMOTION_FACTOR * promotionScorer.score(move) + MVV_LVA_FACTOR * mvvLvaScorer.score(move) + JUMP_FACTOR * jumpScorer.score(move);
+    }
+
+    public static Comparator<Move> createComparator() {
+        return new Comparator<Move>() {
+            final DefaultScorer defaultScorer = new DefaultScorer();
+
+            @Override
+            public int compare(Move m1, Move m2) {
+                int m1Score = defaultScorer.score(m1);
+                int m2Score = defaultScorer.score(m2);
+                if (m1Score > m2Score) {
+                    return 1;
+                } else if (m1Score < m2Score) {
+                    return -1;
+                }
+                return 0;
+            }
+        };
     }
 }
