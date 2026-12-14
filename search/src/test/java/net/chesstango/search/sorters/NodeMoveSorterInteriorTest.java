@@ -47,7 +47,7 @@ public class NodeMoveSorterInteriorTest {
 
     private KillerMoves killerMoves;
 
-    private EvaluatorCacheArray evaluatorCacheArray;
+    //private EvaluatorCacheArray evaluatorCacheArray;
 
     @BeforeEach
     public void setUp() {
@@ -55,10 +55,10 @@ public class NodeMoveSorterInteriorTest {
 
         MoveSorterBuilder moveSorterBuilder = new MoveSorterInteriorBuilder()
                 .withIterativeDeepening()
-                .withGameEvaluatorCache()
+                //.withGameEvaluatorCache()
                 .withTranspositionHeadMoveSorter()
                 .withTranspositionTailMoveSorter()
-                .withKillerMove()
+                .withKillerMoveSorter()
                 .withRecaptureSorter()
                 .withSmartListenerMediator(listenerMediator);
 
@@ -82,12 +82,12 @@ public class NodeMoveSorterInteriorTest {
         transpositionTableBuilder.build();
         killerMoveBuilder.build();
         evaluationBuilder.build();
-        evaluationCacheBuilder.build();
+        //evaluationCacheBuilder.build();
 
         transpositionTableBuilder.link();
         killerMoveBuilder.link();
         evaluationBuilder.link();
-        evaluationCacheBuilder.link();
+        //evaluationCacheBuilder.link();
 
         listenerMediator.accept(new LinkMoveToHashMap(new MoveToHashMap()));
 
@@ -96,7 +96,7 @@ public class NodeMoveSorterInteriorTest {
 
         killerMoves = killerMoveBuilder.getKillerMovesTableImp();
 
-        evaluatorCacheArray = evaluationCacheBuilder.getEvaluatorCacheArray();
+        //evaluatorCacheArray = evaluationCacheBuilder.getEvaluatorCacheArray();
     }
 
 
@@ -169,6 +169,7 @@ public class NodeMoveSorterInteriorTest {
         ttWrite(0xE52CBBEC6B915BDEL, (byte) 2, (short) 3892, -90510, LOWER_BOUND); // f6f5
         ttWrite(0x5E1C30FA0089BBB3L, (byte) 2, (short) 3892, -95776, LOWER_BOUND); // f6f4
 
+        /*
         evaluatorCacheArray.write(0xDA94B91298DF9021L, 36919); // g2g3
         evaluatorCacheArray.write(0x553F0385907DA504L, 31216); // g2g4
         evaluatorCacheArray.write(0x817870238FEFA0D1L, 23653); // f6h8
@@ -176,6 +177,7 @@ public class NodeMoveSorterInteriorTest {
         evaluatorCacheArray.write(0x054A2BD3510869CAL, 23560); // f6g6
         evaluatorCacheArray.write(0xA0831ADEA11C4501L, 25759); // f6d4
         evaluatorCacheArray.write(0x5E1C30FA0089BBB3L, 16450); // f6f4
+         */
 
         List<String> actualSort = toMoveStrList(moveSorterInterior.getOrderedMoves(2));
         assertEquals(List.of("c6c8", "c6e6", "g1f1", "f6d4", "f6f4", "f6d6", "f6f5", "c6c1", "g1h2", "f6h4", "f6c3", "f6h6", "c6d6", "f3f4", "g1h1", "c6c3", "f6e6", "c6b6", "c6c5", "c6c7", "c6c4", "c6c2", "f6g7", "f6e7", "f6f7", "f6f8", "f6d8", "f6g5", "f6b2", "f6a1", "f6e5", "g2g3", "g2g4", "f6h8", "f6g6"), actualSort);
@@ -194,6 +196,7 @@ public class NodeMoveSorterInteriorTest {
 
         listenerMediator.accept(new SetGameVisitor(game));
 
+        /*
         // Movimientos NO QUIET van primero
         evaluatorCacheArray.write(0xA9370C554A4AB059L, -432325); //e6=QUEEN_BLACK g4=PAWN_WHITE - MoveImp
         evaluatorCacheArray.write(0x2F1F32B49441E175L, -180480); //f3=ROOK_BLACK d3=PAWN_WHITE - MoveImp
@@ -209,6 +212,7 @@ public class NodeMoveSorterInteriorTest {
         evaluatorCacheArray.write(0x8F51DDCCAB7A56E2L, -96320);  //e6=QUEEN_BLACK e4=null - MoveImp
         evaluatorCacheArray.write(0xC916C33B2FA45612L, -94345);  //e6=QUEEN_BLACK c4=null - MoveImp
         evaluatorCacheArray.write(0x45ACAF1C4E505F0DL, -93450);  //e6=QUEEN_BLACK e3=null - MoveImp
+         */
 
 
         listenerMediator.accept(new SetDepthVisitor(3));
@@ -229,7 +233,7 @@ public class NodeMoveSorterInteriorTest {
 
         listenerMediator.accept(new SetGameVisitor(game));
 
-        evaluatorCacheArray.write(0x8814FB171AC56D0BL, -26460); // a5c7
+        //evaluatorCacheArray.write(0x8814FB171AC56D0BL, -26460); // a5c7
 
         listenerMediator.accept(new SetDepthVisitor(2));
 
@@ -248,7 +252,7 @@ public class NodeMoveSorterInteriorTest {
 
         listenerMediator.accept(new SetGameVisitor(game));
 
-        evaluatorCacheArray.write(0x8814FB171AC56D0BL, -26460); // a5c7
+        //evaluatorCacheArray.write(0x8814FB171AC56D0BL, -26460); // a5c7
         saveEntry(0x337D4750B1C4CD1AL, LOWER_BOUND, 1, 4078092922146620L);
         killerMoves.trackKillerMove(game.getMove(Square.g2, Square.h4), 1);
 

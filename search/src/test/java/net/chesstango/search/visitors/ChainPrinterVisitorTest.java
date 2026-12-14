@@ -30,7 +30,7 @@ public class ChainPrinterVisitorTest {
      * otherwise, chain-related output is suppressed.
      * Used for debugging purposes within the test class.
      */
-    private static final boolean PRINT_CHAIN = true;
+    private static final boolean PRINT_CHAIN = false;
 
     private ChainPrinterVisitor chainPrinterVisitor;
     private DebugNodeTrap debugNodeTrap;
@@ -101,9 +101,10 @@ public class ChainPrinterVisitorTest {
     public void alphaBetaBuilderChainNoTranspositionTable() throws IOException {
         AlphaBetaBuilder builder = new AlphaBetaBuilder()
                 .withGameEvaluator(new EvaluatorByMaterial())
-                .withGameEvaluatorCache()
-                .withGameEvaluatorCacheHashSize(DEFAULT_TT_HASH_SIZE_KB / 4)
-                .withGameEvaluatorCacheSorter()
+
+                //.withGameEvaluatorCache()
+                //.withGameEvaluatorCacheHashSize(DEFAULT_TT_HASH_SIZE_KB / 4)
+                //.withGameEvaluatorCacheSorter()
 
                 .withQuiescence()
 

@@ -119,7 +119,7 @@ public class InteriorChainBuilder extends AbstractChainBuilder {
 
     public InteriorChainBuilder withKillerMoveSorter() {
         withKillerMoveSorter = true;
-        moveSorterBuilder.withKillerMove();
+        moveSorterBuilder.withKillerMoveSorter();
         return this;
     }
 
