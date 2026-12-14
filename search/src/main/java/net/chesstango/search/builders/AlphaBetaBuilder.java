@@ -515,7 +515,7 @@ public class AlphaBetaBuilder {
 
                 // Additional features
                 //.withCheckEvasion()
-                //.withAspirationWindows()
+                .withAspirationWindows()
                 .withIterativeDeepening()
                 .withStopProcessingCatch();
     }
