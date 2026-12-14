@@ -21,13 +21,12 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     private final SelNodeMoveSorter selNodeMoveSorter;
     private DebugMoveSorter debugMoveSorter;
 
-
     private final DefaultScorer defaultScorer;
     private final NoQuietScorer noQuietScorer;
-    private RecaptureScorer recaptureScorer;
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
     private TranspositionTailMoveScorer transpositionTailMoveScorer;
+    private RecaptureScorer recaptureScorer;
     private KillerMoveScorer killerMoveScorer;
 
     private boolean withIterativeDeepening;

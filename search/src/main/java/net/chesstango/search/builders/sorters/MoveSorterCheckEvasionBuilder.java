@@ -1,11 +1,12 @@
 package net.chesstango.search.builders.sorters;
 
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
-import net.chesstango.search.sorters.comparators.MoveComparator;
-import net.chesstango.search.sorters.MoveSorter;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.sorters.DebugMoveSorter;
-import net.chesstango.search.sorters.NodeMoveSorter;
-import net.chesstango.search.sorters.comparators.DefaultComparator;
+import net.chesstango.search.sorters.MoveSorter;
+import net.chesstango.search.sorters.SelNodeMoveSorter;
+import net.chesstango.search.sorters.scores.DefaultScorer;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -13,19 +14,23 @@ import java.util.List;
 /**
  * @author Mauricio Coria
  */
-public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
-    private final DefaultComparator defaultComparator;
-    private final NodeMoveSorter nodeMoveSorter;
+public class MoveSorterCheckEvasionBuilder extends AbstractSelMoveSorterBuilder {
+    private final SelNodeMoveSorter selNodeMoveSorter;
     private DebugMoveSorter debugMoveSorter;
 
-    private PrincipalVariationComparator principalVariationComparator;
+    private final DefaultScorer defaultScorer;
+    private PrincipalVariationMoveScorer principalVariationMoveScorer;
+    private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
+    private TranspositionTailMoveScorer transpositionTailMoveScorer;
 
     private boolean withIterativeDeepening;
     private boolean withDebugSearchTree;
+    private boolean withTranspositionHeadMoveSorter;
+    private boolean withTranspositionTailMoveSorter;
 
     public MoveSorterCheckEvasionBuilder() {
-        this.nodeMoveSorter = new NodeMoveSorter();
-        this.defaultComparator = new DefaultComparator();
+        this.selNodeMoveSorter = new SelNodeMoveSorter();
+        this.defaultScorer = new DefaultScorer();
     }
 
     @Override
@@ -40,24 +45,41 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
         return this;
     }
 
+    public MoveSorterCheckEvasionBuilder withTranspositionHeadMoveSorter() {
+        this.withTranspositionHeadMoveSorter = true;
+        return this;
+    }
+
+    public MoveSorterCheckEvasionBuilder withTranspositionTailMoveSorter() {
+        this.withTranspositionTailMoveSorter = true;
+        return this;
+    }
+
     @Override
     protected void buildObjects() {
-        if (withIterativeDeepening) {
-            principalVariationComparator = new PrincipalVariationComparator();
-        }
-
         if (withDebugSearchTree) {
             debugMoveSorter = new DebugMoveSorter();
+        }
+
+        if (withIterativeDeepening) {
+            principalVariationMoveScorer = new PrincipalVariationMoveScorer();
+        }
+
+        if (withTranspositionHeadMoveSorter) {
+            transpositionHeadMoveScorer = new TranspositionHeadMoveScorer();
+        }
+
+        if (withTranspositionTailMoveSorter) {
+            transpositionTailMoveScorer = new TranspositionTailMoveScorer();
         }
     }
 
     @Override
     protected void setupListeners() {
-        listenerMediator.add(nodeMoveSorter);
+        listenerMediator.add(selNodeMoveSorter);
 
-        if (principalVariationComparator != null) {
-            listenerMediator.add(principalVariationComparator);
-            nodeMoveSorter.addSortListener(principalVariationComparator);
+        if (principalVariationMoveScorer != null) {
+            listenerMediator.add(principalVariationMoveScorer);
         }
 
         if (debugMoveSorter != null) {
@@ -67,7 +89,19 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
 
     @Override
     protected void link() {
-        nodeMoveSorter.setMoveComparator(createComparatorChain());
+        if (principalVariationMoveScorer != null) {
+            selNodeMoveSorter.add(principalVariationMoveScorer);
+        }
+
+        if (transpositionHeadMoveScorer != null) {
+            selNodeMoveSorter.add(transpositionHeadMoveScorer);
+        }
+
+        if (transpositionTailMoveScorer != null) {
+            selNodeMoveSorter.add(transpositionTailMoveScorer);
+        }
+
+        selNodeMoveSorter.add(defaultScorer);
     }
 
     @Override
@@ -78,21 +112,8 @@ public class MoveSorterCheckEvasionBuilder extends AbstractMoveSorterBuilder {
             chain.add(debugMoveSorter);
         }
 
-        chain.add(nodeMoveSorter);
+        chain.add(selNodeMoveSorter);
 
         return linkMoveSorterChain(chain);
-    }
-
-
-    private MoveComparator createComparatorChain() {
-        List<MoveComparator> chain = new LinkedList<>();
-
-        if (principalVariationComparator != null) {
-            chain.add(principalVariationComparator);
-        }
-
-        chain.add(defaultComparator);
-
-        return linkMoveComparatorChain(chain);
     }
 }

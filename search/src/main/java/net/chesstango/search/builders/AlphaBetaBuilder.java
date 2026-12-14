@@ -183,7 +183,6 @@ public class AlphaBetaBuilder {
     public AlphaBetaBuilder withTranspositionTable() {
         rootChainBuilder.withTranspositionTable();
         interiorChainBuilder.withTranspositionTable();
-
         quiescenceChainBuilder.withTranspositionTable();
         checkEvasionChainBuilder.withTranspositionTable();
 
@@ -215,6 +214,7 @@ public class AlphaBetaBuilder {
         }
         interiorChainBuilder.withTranspositionHeadMoveSorter();
         quiescenceChainBuilder.withTranspositionHeadMoveSorter();
+        checkEvasionChainBuilder.withTranspositionHeadMoveSorter();
         return this;
     }
 
@@ -224,6 +224,7 @@ public class AlphaBetaBuilder {
         }
         interiorChainBuilder.withTranspositionTailMoveSorter();
         quiescenceChainBuilder.withTranspositionTailMoveSorter();
+        checkEvasionChainBuilder.withTranspositionTailMoveSorter();
         return this;
     }
 
@@ -511,7 +512,7 @@ public class AlphaBetaBuilder {
 
                 // Additional features
                 //.withCheckEvasion()
-                //.withAspirationWindows()
+                .withAspirationWindows()
                 .withIterativeDeepening()
                 .withStopProcessingCatch();
     }
