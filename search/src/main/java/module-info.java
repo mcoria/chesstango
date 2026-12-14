@@ -22,12 +22,10 @@ module net.chesstango.search {
     exports net.chesstango.search.alphabeta.evaluator.listeners;
     exports net.chesstango.search.alphabeta.evaluator.visitors;
     exports net.chesstango.search.alphabeta.evaluator;
-    exports net.chesstango.search.alphabeta.killermoves.comparators;
     exports net.chesstango.search.alphabeta.killermoves.filters;
     exports net.chesstango.search.alphabeta.killermoves.listeners;
     exports net.chesstango.search.alphabeta.killermoves.visitors;
     exports net.chesstango.search.alphabeta.killermoves;
-    exports net.chesstango.search.alphabeta.pv.comparators;
     exports net.chesstango.search.alphabeta.pv.filters;
     exports net.chesstango.search.alphabeta.pv.model;
     exports net.chesstango.search.alphabeta.pv.visitors;
@@ -43,7 +41,6 @@ module net.chesstango.search {
     exports net.chesstango.search.alphabeta.statistics.sorter.filters;
     exports net.chesstango.search.alphabeta.statistics.sorter;
     exports net.chesstango.search.alphabeta.statistics.transposition;
-    exports net.chesstango.search.alphabeta.transposition.comparators;
     exports net.chesstango.search.alphabeta.transposition.filters;
     exports net.chesstango.search.alphabeta.transposition.listeners;
     exports net.chesstango.search.alphabeta.transposition.visitors;

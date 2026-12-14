@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * @author Mauricio Coria
  */
-public class MoveSorterRootBuilder extends AbstractMoveSorterBuilder {
+public class MoveSorterRootBuilder extends AbstractSelMoveSorterBuilder {
     private final RootMoveSorter rootMoveSorter;
 
     private DebugMoveSorter debugMoveSorter;

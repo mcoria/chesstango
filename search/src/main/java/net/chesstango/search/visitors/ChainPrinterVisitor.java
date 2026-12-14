@@ -16,10 +16,8 @@ import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.filters.LoopEvaluation;
-import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveComparator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
 import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
@@ -40,14 +38,16 @@ import net.chesstango.search.alphabeta.statistics.transposition.TTableStatistics
 import net.chesstango.search.alphabeta.statistics.transposition.TTableStatisticsNodeCollector;
 import net.chesstango.search.alphabeta.statistics.transposition.TTableStatisticsPVCollector;
 import net.chesstango.search.alphabeta.transposition.*;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
-import net.chesstango.search.sorters.*;
-import net.chesstango.search.sorters.comparators.*;
+import net.chesstango.search.sorters.DebugMoveSorter;
+import net.chesstango.search.sorters.MoveSorter;
+import net.chesstango.search.sorters.RootMoveSorter;
+import net.chesstango.search.sorters.SelNodeMoveSorter;
+import net.chesstango.search.sorters.comparators.DefaultComparator;
+import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.scores.*;
 
 import java.io.PrintStream;
@@ -321,20 +321,6 @@ public class ChainPrinterVisitor implements Visitor {
         printNodeObjectText(rootMoveSorter);
     }
 
-
-    @Override
-    public void visit(NodeMoveSorter nodeMoveSorter) {
-        printChainDownLine();
-        printNodeObjectText(nodeMoveSorter);
-
-        MoveComparator moveComparator = nodeMoveSorter.getMoveComparator();
-        printChainDownLine();
-        printChainText(" -> Comparator");
-        nestedChain++;
-        traverse(moveComparator);
-        nestedChain--;
-    }
-
     @Override
     public void visit(SelNodeMoveSorter selNodeMoveSorter) {
         printChainDownLine();
@@ -427,72 +413,11 @@ public class ChainPrinterVisitor implements Visitor {
      */
 
     @Override
-    public void visit(PrincipalVariationComparator principalVariationComparator) {
-        print(principalVariationComparator, principalVariationComparator.getNext());
-    }
-
-    @Override
-    public void visit(TranspositionHeadMoveComparator transpositionHeadMoveComparator) {
-        printChainDownLine();
-        printChainText(String.format("%s [TTable: %s]", objectText(transpositionHeadMoveComparator), printTTable(transpositionHeadMoveComparator.getTTable())));
-
-        traverse(transpositionHeadMoveComparator.getNext());
-    }
-
-    @Override
-    public void visit(TranspositionTailMoveComparator transpositionTailMoveComparator) {
-        printChainDownLine();
-        printChainText(String.format("%s [TTable: %s]", objectText(transpositionTailMoveComparator), printTTable(transpositionTailMoveComparator.getTTable())));
-
-        traverse(transpositionTailMoveComparator.getNext());
-    }
-
-    @Override
-    public void visit(KillerMoveComparator killerMoveComparator) {
-        print(killerMoveComparator, killerMoveComparator.getNext());
-    }
-
-    @Override
     public void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
         printChainDownLine();
         printChainText(String.format("%s [EvaluatorCache: %s]", objectText(evaluatorCacheComparator), printEvaluatorCache(evaluatorCacheComparator.getEvaluatorCache())));
 
         traverse(evaluatorCacheComparator.getNext());
-    }
-
-    @Override
-    public void visit(PromotionComparator promotionComparator) {
-        print(promotionComparator, promotionComparator.getNext());
-    }
-
-    @Override
-    public void visit(RecaptureComparator recaptureComparator) {
-        print(recaptureComparator, recaptureComparator.getNext());
-    }
-
-    @Override
-    public void visit(MvvLvaComparator mvvLvaComparator) {
-        print(mvvLvaComparator, mvvLvaComparator.getNext());
-    }
-
-    @Override
-    public void visit(QuietComparator quietComparator) {
-        printChainDownLine();
-        printNodeObjectText(quietComparator);
-
-        MoveComparator noQuietNext = quietComparator.getNoQuietNext();
-        printChainDownLine();
-        printChainText(" -> NoQuietComparatorNode");
-        nestedChain++;
-        traverse(noQuietNext);
-        nestedChain--;
-
-        MoveComparator quietNext = quietComparator.getQuietNext();
-        out.println();
-        printChainText(" -> QuietComparatorNode");
-        nestedChain++;
-        traverse(quietNext);
-        nestedChain--;
     }
 
     @Override

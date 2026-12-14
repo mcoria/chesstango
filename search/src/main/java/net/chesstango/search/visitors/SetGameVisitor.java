@@ -14,7 +14,6 @@ import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheCompa
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.listeners.SetGameToEvaluator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
@@ -32,12 +31,9 @@ import net.chesstango.search.alphabeta.statistics.node.filters.RootNodeStatistic
 import net.chesstango.search.alphabeta.transposition.TTableComparatorHeadDebug;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorTailDebug;
 import net.chesstango.search.alphabeta.transposition.TTableNodeDebug;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
-import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
-import net.chesstango.search.sorters.comparators.RecaptureComparator;
 import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 /**
@@ -227,12 +223,6 @@ public class SetGameVisitor implements Visitor {
      *
      * Sorter elements
      */
-
-    @Override
-    public void visit(NodeMoveSorter nodeMoveSorter) {
-        nodeMoveSorter.setGame(game);
-    }
-
     @Override
     public void visit(SelNodeMoveSorter selNodeMoveSorter) {
         selNodeMoveSorter.setGame(game);
@@ -243,24 +233,10 @@ public class SetGameVisitor implements Visitor {
      *
      * Comparator elements
      */
-    @Override
-    public void visit(PrincipalVariationComparator principalVariationComparator) {
-        principalVariationComparator.setGame(game);
-    }
-
-    @Override
-    public void visit(TranspositionHeadMoveComparator transpositionHeadMoveComparator) {
-        transpositionHeadMoveComparator.setGame(game);
-    }
 
     @Override
     public void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
         evaluatorCacheComparator.setGame(game);
-    }
-
-    @Override
-    public void visit(RecaptureComparator recaptureComparator) {
-        recaptureComparator.setGame(game);
     }
 
     /**
