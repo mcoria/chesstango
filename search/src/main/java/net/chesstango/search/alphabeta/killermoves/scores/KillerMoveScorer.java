@@ -1,5 +1,6 @@
 package net.chesstango.search.alphabeta.killermoves.scores;
 
+import lombok.Getter;
 import lombok.Setter;
 import net.chesstango.board.moves.Move;
 import net.chesstango.search.Acceptor;
@@ -14,6 +15,7 @@ import net.chesstango.search.sorters.scores.MoveScorer;
 public class KillerMoveScorer implements MoveScorer, Acceptor, SortListener {
 
     @Setter
+    @Getter
     private KillerMoves killerMoves;
 
     private int currentPly;

@@ -32,7 +32,7 @@ public class MateIn2Test {
         this.search = AlphaBetaBuilder
                 .createDefaultBuilderInstance()
                 .withGameEvaluator(new EvaluatorByMaterial())
-                .withDebugSearchTree()
+                //.withDebugSearchTree()
                 .build();
 
         this.search.accept(new SetMaxDepthVisitor(3));

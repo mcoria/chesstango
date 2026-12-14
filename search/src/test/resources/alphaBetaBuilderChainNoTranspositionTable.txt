@@ -60,58 +60,58 @@ AlphaBetaFlowControl @ 10
 			|
 			PrincipalVariationMoveScorer @ 26
 			|
-			RecaptureScorer @ 27
+			NoQuietScorer @ 27
 			|
-			MvvLvaScorer @ 28
+			RecaptureScorer @ 28
 			|
-			NullMoveScorer @ 29
+			KillerMoveScorer @ 29 [KillerMoves: KillerMovesTable @ 30]
+			|
+			DefaultScorer @ 31
 	|
-	PropagatePV @ 30
+	PropagatePV @ 32
 	|
-	KillerMoveTracker @ 31
+	KillerMoveTracker @ 33
 	|
 	AlphaBetaFlowControl @ 10 -> LOOP
 
  -> QuiescenceNode
 	|
-	ExtendPV @ 32
+	ExtendPV @ 34
 	|
-	QSStandingPat @ 33 [Evaluator: EvaluatorCacheAdapter @ 13 [EvaluatorCache: EvaluatorCacheArray @ 14] -> EvaluatorByMaterial @ 15]
+	QSStandingPat @ 35 [Evaluator: EvaluatorCacheAdapter @ 13 [EvaluatorCache: EvaluatorCacheArray @ 14] -> EvaluatorByMaterial @ 15]
 	|
-	QSAlphaBeta @ 34
+	QSAlphaBeta @ 36
 	|
 	 -> Sorter
 		|
-		SelNodeMoveSorter @ 35
+		SelNodeMoveSorter @ 37
 		|
 		 -> MoveScorer
 			|
-			PrincipalVariationMoveScorer @ 36
+			PrincipalVariationMoveScorer @ 38
 			|
-			RecaptureScorer @ 37
+			RecaptureScorer @ 39
 			|
-			MvvLvaScorer @ 38
-			|
-			NullMoveScorer @ 39
+			DefaultScorer @ 40
 	|
-	PropagatePV @ 40
+	PropagatePV @ 41
 	|
 	AlphaBetaFlowControl @ 10 -> LOOP
 
 
 SearchByCycleListeners:
-	EvaluatorCacheListener @ 41
-	SetSearchTimers @ 42
+	EvaluatorCacheListener @ 42
+	SetSearchTimers @ 43
 	AlphaBetaFlowControl @ 10
 	PrincipalVariationMoveScorer @ 26
-	PrincipalVariationMoveScorer @ 36
-	RootMoveEvaluationCollection @ 43
+	PrincipalVariationMoveScorer @ 38
+	RootMoveEvaluationCollection @ 44
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4
 
 SearchByDepthListener:
-	SetSearchTimers @ 42
-	RootMoveEvaluationBest @ 44
+	SetSearchTimers @ 43
+	RootMoveEvaluationBest @ 45
 
 SearchByWindowsListeners:
 
@@ -119,16 +119,16 @@ StopSearchingListener:
 	AlphaBetaFlowControl @ 10
 
 ResetListener:
-	EvaluatorCacheListener @ 41
+	EvaluatorCacheListener @ 42
 
 Acceptor:
-	SetGameToEvaluator @ 45
+	SetGameToEvaluator @ 46
 	EvaluatorCacheAdapter @ 13
-	EvaluatorCacheListener @ 41
-	EvaluatorCacheDump @ 46
-	SetGameToEndGameTableBase @ 47
+	EvaluatorCacheListener @ 42
+	EvaluatorCacheDump @ 47
+	SetGameToEndGameTableBase @ 48
 	SearchByDepthImp @ 2
-	SetSearchTimers @ 42
+	SetSearchTimers @ 43
 	AlphaBetaFlowControl @ 10
 	AlphaBetaEvaluation @ 12
 	ExtendPV @ 11
@@ -136,28 +136,29 @@ Acceptor:
 	ExtendPV @ 21
 	SelNodeMoveSorter @ 25
 	PrincipalVariationMoveScorer @ 26
-	RecaptureScorer @ 27
+	RecaptureScorer @ 28
+	KillerMoveScorer @ 29
 	AlphaBeta @ 24
 	ExtendPV @ 23
-	PropagatePV @ 30
-	KillerMoveTracker @ 31
+	PropagatePV @ 32
+	KillerMoveTracker @ 33
 	ExtendPV @ 19
 	ExtendPV @ 16
 	EgtbEvaluation @ 17
-	SelNodeMoveSorter @ 35
-	PrincipalVariationMoveScorer @ 36
-	RecaptureScorer @ 37
-	QSStandingPat @ 33
-	QSAlphaBeta @ 34
-	ExtendPV @ 32
-	PropagatePV @ 40
+	SelNodeMoveSorter @ 37
+	PrincipalVariationMoveScorer @ 38
+	RecaptureScorer @ 39
+	QSStandingPat @ 35
+	QSAlphaBeta @ 36
+	ExtendPV @ 34
+	PropagatePV @ 41
 	RootMoveSorter @ 7
 	RootMoveEvaluationTracker @ 8
-	RootMoveEvaluationBest @ 44
-	RootMoveEvaluationCollection @ 43
+	RootMoveEvaluationBest @ 45
+	RootMoveEvaluationCollection @ 44
 	ExtendPV @ 5
 	PropagatePV @ 9
-	PVCalculator @ 48
+	PVCalculator @ 49
 	AlphaBeta @ 6
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

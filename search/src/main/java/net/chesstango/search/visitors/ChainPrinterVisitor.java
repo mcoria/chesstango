@@ -16,6 +16,9 @@ import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.filters.LoopEvaluation;
+import net.chesstango.search.alphabeta.killermoves.KillerMoves;
+import net.chesstango.search.alphabeta.killermoves.KillerMovesDebug;
+import net.chesstango.search.alphabeta.killermoves.KillerMovesTable;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
 import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
@@ -439,13 +442,13 @@ public class ChainPrinterVisitor implements Visitor {
     @Override
     public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
         printChainDownLine();
-        printNodeObjectText(transpositionHeadMoveScorer);
+        printChainText(String.format("%s [TTable: %s]", objectText(transpositionHeadMoveScorer), printTTable(transpositionHeadMoveScorer.getTTable())));
     }
 
     @Override
     public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
         printChainDownLine();
-        printNodeObjectText(transpositionTailMoveScorer);
+        printChainText(String.format("%s [TTable: %s]", objectText(transpositionTailMoveScorer), printTTable(transpositionTailMoveScorer.getTTable())));
     }
 
     @Override
@@ -463,7 +466,7 @@ public class ChainPrinterVisitor implements Visitor {
     @Override
     public void visit(KillerMoveScorer killerMoveScorer) {
         printChainDownLine();
-        printNodeObjectText(killerMoveScorer);
+        printChainText(String.format("%s [KillerMoves: %s]", objectText(killerMoveScorer), printKillerMovesTable(killerMoveScorer.getKillerMoves())));
     }
 
     @Override
@@ -688,6 +691,15 @@ public class ChainPrinterVisitor implements Visitor {
         }
 
         throw new IllegalArgumentException("Unknown TTable: " + ttable.getClass().getSimpleName());
+    }
+
+    private String printKillerMovesTable(KillerMoves killerMoves) {
+        if (killerMoves instanceof KillerMovesTable killerMovesTable) {
+            return objectText(killerMovesTable);
+        } else if (killerMoves instanceof KillerMovesDebug killerMovesDebug) {
+            return String.format("%s -> %s", objectText(killerMovesDebug), printKillerMovesTable(killerMovesDebug.getImp()));
+        }
+        throw new IllegalArgumentException("Unknown KillerMoves: " + killerMoves.getClass().getSimpleName());
     }
 
     private String printPVCalculator(PVCalculator ttPvReader) {
