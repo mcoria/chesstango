@@ -31,7 +31,7 @@ public class KillerMoveScorer implements MoveScorer, Acceptor, SortListener {
 
     @Override
     public int score(Move move) {
-        if(killerMoves.isKiller(move, currentPly)){
+        if (killerMoves.isKiller(move, currentPly)) {
             return Integer.MAX_VALUE;
         }
         return Integer.MIN_VALUE;

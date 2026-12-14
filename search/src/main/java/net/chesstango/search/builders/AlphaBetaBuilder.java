@@ -209,7 +209,7 @@ public class AlphaBetaBuilder {
     }
 
 
-    public AlphaBetaBuilder transpositionHeadMoveSorter() {
+    public AlphaBetaBuilder withTranspositionHeadMoveSorter() {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable TranspositionTable first");
         }
@@ -504,7 +504,7 @@ public class AlphaBetaBuilder {
                 .withDeltaPruning()
 
                 // Sorter features
-                .transpositionHeadMoveSorter()
+                .withTranspositionHeadMoveSorter()
                 .withTranspositionTailMoveSorter()
                 .withRecaptureSorter()
                 .withKillerMoveSorter()

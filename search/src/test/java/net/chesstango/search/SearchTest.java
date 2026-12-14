@@ -300,7 +300,7 @@ public class SearchTest {
                 .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
                 .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
 
-                .transpositionHeadMoveSorter()
+                .withTranspositionHeadMoveSorter()
                 .withTranspositionTailMoveSorter()
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
