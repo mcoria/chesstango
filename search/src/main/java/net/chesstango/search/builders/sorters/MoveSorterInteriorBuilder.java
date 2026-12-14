@@ -8,6 +8,7 @@ import net.chesstango.search.sorters.DebugMoveSorter;
 import net.chesstango.search.sorters.MoveSorter;
 import net.chesstango.search.sorters.SelNodeMoveSorter;
 import net.chesstango.search.sorters.scores.DefaultScorer;
+import net.chesstango.search.sorters.scores.NoQuietScorer;
 import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 import java.util.LinkedList;
@@ -22,6 +23,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
 
 
     private final DefaultScorer defaultScorer;
+    private final NoQuietScorer noQuietScorer;
     private RecaptureScorer recaptureScorer;
     private PrincipalVariationMoveScorer principalVariationMoveScorer;
     private TranspositionHeadMoveScorer transpositionHeadMoveScorer;
@@ -39,6 +41,7 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
     public MoveSorterInteriorBuilder() {
         this.selNodeMoveSorter = new SelNodeMoveSorter();
         this.defaultScorer = new DefaultScorer();
+        this.noQuietScorer = new NoQuietScorer();
     }
 
     @Override
@@ -148,6 +151,8 @@ public class MoveSorterInteriorBuilder extends AbstractSelMoveSorterBuilder {
         if (transpositionTailMoveScorer != null) {
             selNodeMoveSorter.add(transpositionTailMoveScorer);
         }
+
+        selNodeMoveSorter.add(noQuietScorer);
 
         if (recaptureScorer != null) {
             selNodeMoveSorter.add(recaptureScorer);

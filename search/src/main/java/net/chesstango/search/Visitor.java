@@ -396,4 +396,7 @@ public interface Visitor {
 
     default void visit(JumpScorer jumpScorer) {
     }
+
+    default void visit(NoQuietScorer noQuietScorer) {
+    }
 }
