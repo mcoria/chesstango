@@ -73,6 +73,22 @@ public class CheckEvasionChainBuilder extends AbstractChainBuilder {
         return this;
     }
 
+    public CheckEvasionChainBuilder withTranspositionHeadMoveSorter() {
+        if (!withTranspositionTable) {
+            throw new RuntimeException("You must enable TranspositionTable first");
+        }
+        moveSorterCheckEvasionBuilder.withTranspositionHeadMoveSorter();
+        return this;
+    }
+
+    public CheckEvasionChainBuilder withTranspositionTailMoveSorter() {
+        if (!withTranspositionTable) {
+            throw new RuntimeException("You must enable TranspositionTable first");
+        }
+        moveSorterCheckEvasionBuilder.withTranspositionTailMoveSorter();
+        return this;
+    }
+
     public CheckEvasionChainBuilder withDebugSearchTree() {
         moveSorterCheckEvasionBuilder.withDebugSearchTree();
         this.withDebugSearchTree = true;

@@ -246,7 +246,6 @@ public class ReportSearchesIntegrationTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withStopProcessingCatch();
     }

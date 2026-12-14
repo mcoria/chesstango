@@ -6,25 +6,28 @@ import net.chesstango.search.alphabeta.AlphaBetaFilter;
 import net.chesstango.search.alphabeta.SearchByDepthImp;
 import net.chesstango.search.alphabeta.core.filters.AlphaBeta;
 import net.chesstango.search.alphabeta.core.filters.AlphaBetaFlowControl;
-import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
-import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.debug.filters.DebugFilter;
 import net.chesstango.search.alphabeta.egtb.filters.EgtbEvaluation;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCache;
-import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArray;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
-import net.chesstango.search.alphabeta.evaluator.*;
 import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
+import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
+import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.filters.LoopEvaluation;
-import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveComparator;
+import net.chesstango.search.alphabeta.killermoves.KillerMoves;
+import net.chesstango.search.alphabeta.killermoves.KillerMovesDebug;
+import net.chesstango.search.alphabeta.killermoves.KillerMovesTable;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
+import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
+import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
 import net.chesstango.search.alphabeta.root.filters.RootMoveEvaluationTracker;
 import net.chesstango.search.alphabeta.root.filters.StopProcessingCatch;
@@ -38,15 +41,21 @@ import net.chesstango.search.alphabeta.statistics.transposition.TTableStatistics
 import net.chesstango.search.alphabeta.statistics.transposition.TTableStatisticsNodeCollector;
 import net.chesstango.search.alphabeta.statistics.transposition.TTableStatisticsPVCollector;
 import net.chesstango.search.alphabeta.transposition.*;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
-import net.chesstango.search.sorters.*;
-import net.chesstango.search.sorters.comparators.*;
+import net.chesstango.search.sorters.DebugMoveSorter;
+import net.chesstango.search.sorters.MoveSorter;
+import net.chesstango.search.sorters.RootMoveSorter;
+import net.chesstango.search.sorters.SelNodeMoveSorter;
+import net.chesstango.search.sorters.comparators.DefaultComparator;
+import net.chesstango.search.sorters.comparators.MoveComparator;
+import net.chesstango.search.sorters.scores.*;
 
 import java.io.PrintStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -112,7 +121,7 @@ public class ChainPrinterVisitor implements Visitor {
 
     @Override
     public void visit(SearchByDepthImp searchByDepthImp) {
-        print(searchByDepthImp, searchByDepthImp.getNext());
+        print((Acceptor) searchByDepthImp, searchByDepthImp.getNext());
     }
 
     @Override
@@ -315,18 +324,19 @@ public class ChainPrinterVisitor implements Visitor {
         printNodeObjectText(rootMoveSorter);
     }
 
-
     @Override
-    public void visit(NodeMoveSorter nodeMoveSorter) {
+    public void visit(SelNodeMoveSorter selNodeMoveSorter) {
         printChainDownLine();
-        printNodeObjectText(nodeMoveSorter);
+        printNodeObjectText(selNodeMoveSorter);
 
-        MoveComparator moveComparator = nodeMoveSorter.getMoveComparator();
+        List<MoveScorer> moveScorers = selNodeMoveSorter.getMoveScorers();
         printChainDownLine();
-        printChainText(" -> Comparator");
-        nestedChain++;
-        traverse(moveComparator);
-        nestedChain--;
+        printChainText(" -> MoveScorer");
+        for (MoveScorer moveScorer : moveScorers) {
+            nestedChain++;
+            traverse(moveScorer);
+            nestedChain--;
+        }
     }
 
     @Override
@@ -406,32 +416,6 @@ public class ChainPrinterVisitor implements Visitor {
      */
 
     @Override
-    public void visit(PrincipalVariationComparator principalVariationComparator) {
-        print(principalVariationComparator, principalVariationComparator.getNext());
-    }
-
-    @Override
-    public void visit(TranspositionHeadMoveComparator transpositionHeadMoveComparator) {
-        printChainDownLine();
-        printChainText(String.format("%s [TTable: %s]", objectText(transpositionHeadMoveComparator), printTTable(transpositionHeadMoveComparator.getTTable())));
-
-        traverse(transpositionHeadMoveComparator.getNext());
-    }
-
-    @Override
-    public void visit(TranspositionTailMoveComparator transpositionTailMoveComparator) {
-        printChainDownLine();
-        printChainText(String.format("%s [TTable: %s]", objectText(transpositionTailMoveComparator), printTTable(transpositionTailMoveComparator.getTTable())));
-
-        traverse(transpositionTailMoveComparator.getNext());
-    }
-
-    @Override
-    public void visit(KillerMoveComparator killerMoveComparator) {
-        print(killerMoveComparator, killerMoveComparator.getNext());
-    }
-
-    @Override
     public void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
         printChainDownLine();
         printChainText(String.format("%s [EvaluatorCache: %s]", objectText(evaluatorCacheComparator), printEvaluatorCache(evaluatorCacheComparator.getEvaluatorCache())));
@@ -440,44 +424,62 @@ public class ChainPrinterVisitor implements Visitor {
     }
 
     @Override
-    public void visit(PromotionComparator promotionComparator) {
-        print(promotionComparator, promotionComparator.getNext());
-    }
-
-    @Override
-    public void visit(RecaptureMoveComparator recaptureMoveComparator) {
-        print(recaptureMoveComparator, recaptureMoveComparator.getNext());
-    }
-
-    @Override
-    public void visit(MvvLvaComparator mvvLvaComparator) {
-        print(mvvLvaComparator, mvvLvaComparator.getNext());
-    }
-
-    @Override
-    public void visit(QuietComparator quietComparator) {
+    public void visit(DefaultComparator defaultComparator) {
         printChainDownLine();
-        printNodeObjectText(quietComparator);
+        printNodeObjectText(defaultComparator);
+    }
 
-        MoveComparator noQuietNext = quietComparator.getNoQuietNext();
+    /**
+     * MoveScorers
+     */
+
+    @Override
+    public void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
         printChainDownLine();
-        printChainText(" -> NoQuietComparatorNode");
-        nestedChain++;
-        traverse(noQuietNext);
-        nestedChain--;
-
-        MoveComparator quietNext = quietComparator.getQuietNext();
-        out.println();
-        printChainText(" -> QuietComparatorNode");
-        nestedChain++;
-        traverse(quietNext);
-        nestedChain--;
+        printNodeObjectText(principalVariationMoveScorer);
     }
 
     @Override
-    public void visit(DefaultMoveComparator defaultMoveComparator) {
+    public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
         printChainDownLine();
-        printNodeObjectText(defaultMoveComparator);
+        printChainText(String.format("%s [TTable: %s]", objectText(transpositionHeadMoveScorer), printTTable(transpositionHeadMoveScorer.getTTable())));
+    }
+
+    @Override
+    public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
+        printChainDownLine();
+        printChainText(String.format("%s [TTable: %s]", objectText(transpositionTailMoveScorer), printTTable(transpositionTailMoveScorer.getTTable())));
+    }
+
+    @Override
+    public void visit(NoQuietScorer noQuietScorer) {
+        printChainDownLine();
+        printNodeObjectText(noQuietScorer);
+    }
+
+    @Override
+    public void visit(RecaptureScorer recaptureScorer) {
+        printChainDownLine();
+        printNodeObjectText(recaptureScorer);
+    }
+
+    @Override
+    public void visit(KillerMoveScorer killerMoveScorer) {
+        printChainDownLine();
+        printChainText(String.format("%s [KillerMoves: %s]", objectText(killerMoveScorer), printKillerMovesTable(killerMoveScorer.getKillerMoves())));
+    }
+
+    @Override
+    public void visit(JumpScorer jumpScorer) {
+        printChainDownLine();
+        printNodeObjectText(jumpScorer);
+    }
+
+
+    @Override
+    public void visit(DefaultScorer jumpScorer) {
+        printChainDownLine();
+        printNodeObjectText(jumpScorer);
     }
 
     /**
@@ -579,7 +581,7 @@ public class ChainPrinterVisitor implements Visitor {
         if (moveSorter instanceof Acceptor acceptor) {
             acceptor.accept(this);
         } else {
-            throw new IllegalArgumentException("Unknown move sorter: " + moveSorter.getClass().getSimpleName());
+            throw new IllegalArgumentException("Unknown MoveSorter: " + moveSorter.getClass().getSimpleName());
         }
     }
 
@@ -587,7 +589,15 @@ public class ChainPrinterVisitor implements Visitor {
         if (moveComparator instanceof Acceptor acceptor) {
             acceptor.accept(this);
         } else {
-            throw new IllegalArgumentException("Unknown move comparator: " + moveComparator.getClass().getSimpleName());
+            throw new IllegalArgumentException("Unknown MoveComparator: " + moveComparator.getClass().getSimpleName());
+        }
+    }
+
+    private void traverse(MoveScorer moveScorer) {
+        if (moveScorer instanceof Acceptor acceptor) {
+            acceptor.accept(this);
+        } else {
+            throw new IllegalArgumentException("Unknown MoveScorer: " + moveScorer.getClass().getSimpleName());
         }
     }
 
@@ -605,38 +615,13 @@ public class ChainPrinterVisitor implements Visitor {
     ///
     ///
 
-    private void print(Object object, MoveSorter next) {
+    private void print(Object current, Object next) {
         printChainDownLine();
-        printNodeObjectText(object);
+        printNodeObjectText(current);
 
         if (next instanceof Acceptor acceptor) {
             acceptor.accept(this);
         }
-    }
-
-    private void print(Object object, MoveComparator next) {
-        printChainDownLine();
-        printNodeObjectText(object);
-
-        if (next instanceof Acceptor acceptor) {
-            acceptor.accept(this);
-        }
-    }
-
-    private void print(Object object, AlphaBetaFilter next) {
-        printChainDownLine();
-        printNodeObjectText(object);
-
-        if (next instanceof Acceptor acceptor) {
-            acceptor.accept(this);
-        }
-    }
-
-    private void print(Object object, Acceptor acceptor) {
-        printChainDownLine();
-        printNodeObjectText(object);
-
-        acceptor.accept(this);
     }
 
     private void printChainDownLine() {
@@ -664,7 +649,7 @@ public class ChainPrinterVisitor implements Visitor {
             return objectText(evaluatorCacheArray);
         } else if (evaluatorCache instanceof EvaluatorCacheDebug evaluatorCacheDebug) {
             return String.format("%s -> %s", objectText(evaluatorCacheDebug), printEvaluatorCache(evaluatorCacheDebug.getEvaluatorCache()));
-        }  else if (evaluatorCache instanceof EvaluatorCacheStatisticsComparatorCollector evaluatorCacheStatisticsComparatorCollector) {
+        } else if (evaluatorCache instanceof EvaluatorCacheStatisticsComparatorCollector evaluatorCacheStatisticsComparatorCollector) {
             return String.format("%s -> %s", objectText(evaluatorCacheStatisticsComparatorCollector), printEvaluatorCache(evaluatorCacheStatisticsComparatorCollector.getEvaluatorCache()));
         } else if (evaluatorCache instanceof EvaluatorCacheStatisticsNodeCollector evaluatorCacheStatisticsNodeCollector) {
             return String.format("%s -> %s", objectText(evaluatorCacheStatisticsNodeCollector), printEvaluatorCache(evaluatorCacheStatisticsNodeCollector.getEvaluatorCache()));
@@ -680,7 +665,7 @@ public class ChainPrinterVisitor implements Visitor {
         } else if (evaluator instanceof EvaluatorDebug evaluatorDebug) {
             return String.format("%s -> %s", objectText(evaluatorDebug), printGameEvaluator(evaluatorDebug.getEvaluator()));
         } else if (evaluator instanceof EvaluatorCacheAdapter evaluatorCacheAdapter) {
-            return String.format("%s [EvaluatorCache: %s] -> %s", objectText(evaluatorCacheAdapter), printEvaluatorCache(evaluatorCacheAdapter.getEvaluatorCache()) , printGameEvaluator(evaluatorCacheAdapter.getEvaluator()));
+            return String.format("%s [EvaluatorCache: %s] -> %s", objectText(evaluatorCacheAdapter), printEvaluatorCache(evaluatorCacheAdapter.getEvaluatorCache()), printGameEvaluator(evaluatorCacheAdapter.getEvaluator()));
         }
 
         return objectText(evaluator);
@@ -706,6 +691,15 @@ public class ChainPrinterVisitor implements Visitor {
         }
 
         throw new IllegalArgumentException("Unknown TTable: " + ttable.getClass().getSimpleName());
+    }
+
+    private String printKillerMovesTable(KillerMoves killerMoves) {
+        if (killerMoves instanceof KillerMovesTable killerMovesTable) {
+            return objectText(killerMovesTable);
+        } else if (killerMoves instanceof KillerMovesDebug killerMovesDebug) {
+            return String.format("%s -> %s", objectText(killerMovesDebug), printKillerMovesTable(killerMovesDebug.getImp()));
+        }
+        throw new IllegalArgumentException("Unknown KillerMoves: " + killerMoves.getClass().getSimpleName());
     }
 
     private String printPVCalculator(PVCalculator ttPvReader) {

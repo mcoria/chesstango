@@ -14,10 +14,10 @@ import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheCompa
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.listeners.SetGameToEvaluator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
 import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationCollection;
 import net.chesstango.search.alphabeta.root.filters.RootMoveEvaluationTracker;
@@ -31,10 +31,10 @@ import net.chesstango.search.alphabeta.statistics.node.filters.RootNodeStatistic
 import net.chesstango.search.alphabeta.transposition.TTableComparatorHeadDebug;
 import net.chesstango.search.alphabeta.transposition.TTableComparatorTailDebug;
 import net.chesstango.search.alphabeta.transposition.TTableNodeDebug;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
-import net.chesstango.search.sorters.NodeMoveSorter;
-import net.chesstango.search.sorters.comparators.RecaptureMoveComparator;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
+import net.chesstango.search.sorters.SelNodeMoveSorter;
+import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 /**
  * Visitor implementation that propagates a Game instance to all components in the search algorithm chain.
@@ -223,10 +223,9 @@ public class SetGameVisitor implements Visitor {
      *
      * Sorter elements
      */
-
     @Override
-    public void visit(NodeMoveSorter nodeMoveSorter) {
-        nodeMoveSorter.setGame(game);
+    public void visit(SelNodeMoveSorter selNodeMoveSorter) {
+        selNodeMoveSorter.setGame(game);
     }
 
 
@@ -234,24 +233,29 @@ public class SetGameVisitor implements Visitor {
      *
      * Comparator elements
      */
-    @Override
-    public void visit(PrincipalVariationComparator principalVariationComparator) {
-        principalVariationComparator.setGame(game);
-    }
-
-    @Override
-    public void visit(TranspositionHeadMoveComparator transpositionHeadMoveComparator) {
-        transpositionHeadMoveComparator.setGame(game);
-    }
 
     @Override
     public void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
         evaluatorCacheComparator.setGame(game);
     }
 
+    /**
+     *
+     * MoveScore elements
+     */
     @Override
-    public void visit(RecaptureMoveComparator recaptureMoveComparator) {
-        recaptureMoveComparator.setGame(game);
+    public void visit(RecaptureScorer recaptureScorer) {
+        recaptureScorer.setGame(game);
+    }
+
+    @Override
+    public void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
+        principalVariationMoveScorer.setGame(game);
+    }
+
+    @Override
+    public void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
+        transpositionHeadMoveScorer.setGame(game);
     }
 
 }

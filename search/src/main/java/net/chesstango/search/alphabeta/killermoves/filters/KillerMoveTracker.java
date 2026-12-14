@@ -35,7 +35,9 @@ public class KillerMoveTracker implements AlphaBetaFilter, Acceptor {
 
         if (beta < currentValue) {
             Move previousMove = game.getHistory().peekLastRecord().playedMove();
-            killerMoves.trackKillerMove(previousMove, currentPly);
+            if (previousMove.isQuiet()) {
+                killerMoves.trackKillerMove(previousMove, currentPly);
+            }
         }
 
         return currentValue;

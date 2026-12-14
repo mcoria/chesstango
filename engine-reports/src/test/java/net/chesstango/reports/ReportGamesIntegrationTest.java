@@ -174,7 +174,6 @@ public class ReportGamesIntegrationTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 //.withAspirationWindows()
 

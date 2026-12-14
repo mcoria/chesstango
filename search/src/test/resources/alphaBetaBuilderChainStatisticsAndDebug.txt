@@ -38,318 +38,295 @@ AlphaBetaFlowControl @ 17
 	|
 	TerminalNodeStatistics @ 20
 	|
-	AlphaBetaEvaluation @ 21 [Evaluator: EvaluatorDebug @ 22 -> EvaluatorCacheAdapter @ 23 [EvaluatorCache: EvaluatorCacheStatisticsNodeCollector @ 24 -> EvaluatorCacheArray @ 25] -> EvaluatorStatisticsCollector @ 26 -> EvaluatorByMaterial @ 27]
+	AlphaBetaEvaluation @ 21 [Evaluator: EvaluatorDebug @ 22 -> EvaluatorStatisticsCollector @ 23 -> EvaluatorByMaterial @ 24]
 
  -> EgtbNode
 	|
-	DebugFilter @ 28
+	DebugFilter @ 25
 	|
-	ExtendPV @ 29
+	ExtendPV @ 26
 	|
-	EgtbNodeStatistics @ 30
+	EgtbNodeStatistics @ 27
 	|
-	EgtbEvaluation @ 31 [EndGameTableBase: EndGameTableBaseNull @ 32]
+	EgtbEvaluation @ 28 [EndGameTableBase: EndGameTableBaseNull @ 29]
 
  -> LoopNode
 	|
-	DebugFilter @ 33
+	DebugFilter @ 30
 	|
-	ExtendPV @ 34
+	ExtendPV @ 31
 	|
-	LoopNodeStatistics @ 35
+	LoopNodeStatistics @ 32
 	|
-	LoopEvaluation @ 36
+	LoopEvaluation @ 33
 
  -> LeafNode
 	|
-	DebugFilter @ 37
+	DebugFilter @ 34
 	|
-	ExtendPV @ 38
+	ExtendPV @ 35
 	|
-	LeafNodeStatistics @ 39
+	LeafNodeStatistics @ 36
 	|
-	AlphaBetaEvaluation @ 40 [Evaluator: EvaluatorDebug @ 22 -> EvaluatorCacheAdapter @ 23 [EvaluatorCache: EvaluatorCacheStatisticsNodeCollector @ 24 -> EvaluatorCacheArray @ 25] -> EvaluatorStatisticsCollector @ 26 -> EvaluatorByMaterial @ 27]
+	AlphaBetaEvaluation @ 37 [Evaluator: EvaluatorDebug @ 22 -> EvaluatorStatisticsCollector @ 23 -> EvaluatorByMaterial @ 24]
 
  -> InteriorNode
 	|
-	DebugFilter @ 41
+	DebugFilter @ 38
 	|
-	ExtendPV @ 42
+	ExtendPV @ 39
 	|
-	InteriorNodeVisited @ 43
+	InteriorNodeVisited @ 40
 	|
-	TranspositionTableInterior @ 44 [TTable: TTableNodeDebug @ 9 -> TTableStatisticsNodeCollector @ 10 -> TTableArray @ 11]
-	|	 PVWalkerFromTT @ 45 [TTable: TTablePVDebug @ 46 -> TTableStatisticsPVCollector @ 47 -> TTableArray @ 11]
+	TranspositionTableInterior @ 41 [TTable: TTableNodeDebug @ 9 -> TTableStatisticsNodeCollector @ 10 -> TTableArray @ 11]
+	|	 PVWalkerFromTT @ 42 [TTable: TTablePVDebug @ 43 -> TTableStatisticsPVCollector @ 44 -> TTableArray @ 11]
 	|
-	InteriorNodeExpected @ 48
+	InteriorNodeExpected @ 45
 	|
-	InteriorNodeSorterPre @ 49
+	InteriorNodeSorterPre @ 46
 	|
-	AlphaBeta @ 50
+	AlphaBeta @ 47
 	|
 	 -> Sorter
 		|
-		DebugMoveSorter @ 51
+		DebugMoveSorter @ 48
 		|
-		NodeMoveSorter @ 52
+		SelNodeMoveSorter @ 49
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			PrincipalVariationComparator @ 53
+			PrincipalVariationMoveScorer @ 50
 			|
-			TranspositionHeadMoveComparator @ 54 [TTable: TTableComparatorHeadDebug @ 55 -> TTableStatisticsComparatorCollector @ 56 -> TTableArray @ 11]
+			TranspositionHeadMoveScorer @ 51 [TTable: TTableComparatorHeadDebug @ 52 -> TTableStatisticsComparatorCollector @ 53 -> TTableArray @ 11]
 			|
-			TranspositionTailMoveComparator @ 57 [TTable: TTableComparatorTailDebug @ 58 -> TTableStatisticsComparatorCollector @ 56 -> TTableArray @ 11]
+			TranspositionTailMoveScorer @ 54 [TTable: TTableComparatorTailDebug @ 55 -> TTableStatisticsComparatorCollector @ 53 -> TTableArray @ 11]
 			|
-			QuietComparator @ 59
+			NoQuietScorer @ 56
 			|
-			 -> NoQuietComparatorNode
-				|
-				PromotionComparator @ 60
-				|
-				RecaptureMoveComparator @ 61
-				|
-				MvvLvaComparator @ 62
-				|
-				EvaluatorCacheComparator @ 63 [EvaluatorCache: EvaluatorCacheDebug @ 64 -> EvaluatorCacheStatisticsComparatorCollector @ 65 -> EvaluatorCacheArray @ 25]
-				|
-				DefaultMoveComparator @ 66
-
-			 -> QuietComparatorNode
-				|
-				KillerMoveComparator @ 67
-				|
-				EvaluatorCacheComparator @ 63 [EvaluatorCache: EvaluatorCacheDebug @ 64 -> EvaluatorCacheStatisticsComparatorCollector @ 65 -> EvaluatorCacheArray @ 25]
-				|
-				DefaultMoveComparator @ 66
+			RecaptureScorer @ 57
+			|
+			KillerMoveScorer @ 58 [KillerMoves: KillerMovesDebug @ 59 -> KillerMovesTable @ 60]
+			|
+			DefaultScorer @ 61
 	|
-	InteriorNodeSorterPost @ 68
+	InteriorNodeSorterPost @ 62
 	|
-	PropagatePV @ 69
+	PropagatePV @ 63
 	|
-	KillerMoveTracker @ 70
+	KillerMoveTracker @ 64
 	|
 	AlphaBetaFlowControl @ 17 -> LOOP
 
  -> QuiescenceNode
 	|
-	DebugFilter @ 71
+	DebugFilter @ 65
 	|
-	ExtendPV @ 72
+	ExtendPV @ 66
 	|
-	QuiescenceNodeVisited @ 73
+	QuiescenceNodeVisited @ 67
 	|
-	TranspositionTableQ @ 74 [TTable: TTableNodeDebug @ 9 -> TTableStatisticsNodeCollector @ 10 -> TTableArray @ 11]
-	|	 PVWalkerFromTT @ 45 [TTable: TTablePVDebug @ 46 -> TTableStatisticsPVCollector @ 47 -> TTableArray @ 11]
+	TranspositionTableQ @ 68 [TTable: TTableNodeDebug @ 9 -> TTableStatisticsNodeCollector @ 10 -> TTableArray @ 11]
+	|	 PVWalkerFromTT @ 42 [TTable: TTablePVDebug @ 43 -> TTableStatisticsPVCollector @ 44 -> TTableArray @ 11]
 	|
-	QSStandingPat @ 75 [Evaluator: EvaluatorDebug @ 22 -> EvaluatorCacheAdapter @ 23 [EvaluatorCache: EvaluatorCacheStatisticsNodeCollector @ 24 -> EvaluatorCacheArray @ 25] -> EvaluatorStatisticsCollector @ 26 -> EvaluatorByMaterial @ 27]
+	QSStandingPat @ 69 [Evaluator: EvaluatorDebug @ 22 -> EvaluatorStatisticsCollector @ 23 -> EvaluatorByMaterial @ 24]
 	|
-	QuiescenceNodeExpected @ 76
+	QuiescenceNodeExpected @ 70
 	|
-	QSAlphaBeta @ 77
+	QSAlphaBeta @ 71
 	|
 	 -> Sorter
 		|
-		DebugMoveSorter @ 78
+		DebugMoveSorter @ 72
 		|
-		NodeMoveSorter @ 79
+		SelNodeMoveSorter @ 73
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			PrincipalVariationComparator @ 80
+			PrincipalVariationMoveScorer @ 74
 			|
-			TranspositionHeadMoveComparator @ 81 [TTable: TTableComparatorHeadDebug @ 55 -> TTableStatisticsComparatorCollector @ 56 -> TTableArray @ 11]
+			TranspositionHeadMoveScorer @ 75 [TTable: TTableComparatorHeadDebug @ 52 -> TTableStatisticsComparatorCollector @ 53 -> TTableArray @ 11]
 			|
-			TranspositionTailMoveComparator @ 82 [TTable: TTableComparatorTailDebug @ 58 -> TTableStatisticsComparatorCollector @ 56 -> TTableArray @ 11]
+			TranspositionTailMoveScorer @ 76 [TTable: TTableComparatorTailDebug @ 55 -> TTableStatisticsComparatorCollector @ 53 -> TTableArray @ 11]
 			|
-			PromotionComparator @ 83
+			RecaptureScorer @ 77
 			|
-			RecaptureMoveComparator @ 84
-			|
-			MvvLvaComparator @ 85
-			|
-			EvaluatorCacheComparator @ 86 [EvaluatorCache: EvaluatorCacheDebug @ 64 -> EvaluatorCacheStatisticsComparatorCollector @ 65 -> EvaluatorCacheArray @ 25]
-			|
-			DefaultMoveComparator @ 87
+			DefaultScorer @ 78
 	|
-	PropagatePV @ 88
+	PropagatePV @ 79
 	|
 	AlphaBetaFlowControl @ 17 -> LOOP
 
  -> CheckEvasionNode
 	|
-	DebugFilter @ 89
+	DebugFilter @ 80
 	|
-	ExtendPV @ 90
+	ExtendPV @ 81
 	|
-	CheckEvasionNodeVisited @ 91
+	CheckEvasionNodeVisited @ 82
 	|
-	TranspositionTableQ @ 92 [TTable: TTableNodeDebug @ 9 -> TTableStatisticsNodeCollector @ 10 -> TTableArray @ 11]
-	|	 PVWalkerFromTT @ 45 [TTable: TTablePVDebug @ 46 -> TTableStatisticsPVCollector @ 47 -> TTableArray @ 11]
+	TranspositionTableQ @ 83 [TTable: TTableNodeDebug @ 9 -> TTableStatisticsNodeCollector @ 10 -> TTableArray @ 11]
+	|	 PVWalkerFromTT @ 42 [TTable: TTablePVDebug @ 43 -> TTableStatisticsPVCollector @ 44 -> TTableArray @ 11]
 	|
-	CheckEvasionNodeExpected @ 93
+	CheckEvasionNodeExpected @ 84
 	|
-	AlphaBeta @ 94
+	AlphaBeta @ 85
 	|
 	 -> Sorter
 		|
-		DebugMoveSorter @ 95
+		DebugMoveSorter @ 86
 		|
-		NodeMoveSorter @ 96
+		SelNodeMoveSorter @ 87
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			DefaultMoveComparator @ 97
+			PrincipalVariationMoveScorer @ 88
+			|
+			TranspositionHeadMoveScorer @ 89 [TTable: TTableComparatorHeadDebug @ 52 -> TTableStatisticsComparatorCollector @ 53 -> TTableArray @ 11]
+			|
+			TranspositionTailMoveScorer @ 90 [TTable: TTableComparatorTailDebug @ 55 -> TTableStatisticsComparatorCollector @ 53 -> TTableArray @ 11]
+			|
+			DefaultScorer @ 91
 	|
-	PropagatePV @ 98
+	PropagatePV @ 92
 	|
 	AlphaBetaFlowControl @ 17 -> LOOP
 
 
 SearchByCycleListeners:
-	EvaluatorCounters @ 99
-	TTListener @ 100
-	TTableCounters @ 101
-	TTableStatisticsFillPercentageCollector @ 102
-	EvaluatorCacheListener @ 103
-	EvaluatorCacheCounters @ 104
-	SetSearchTimers @ 105
+	EvaluatorCounters @ 93
+	TTListener @ 94
+	TTableCounters @ 95
+	TTableStatisticsFillPercentageCollector @ 96
+	SetSearchTimers @ 97
 	AlphaBetaFlowControl @ 17
-	NodeCounters @ 106
-	GameCountersCollector @ 107
-	DepthCollector @ 108
-	PrincipalVariationComparator @ 53
-	SorterCounters @ 109
-	PrincipalVariationComparator @ 80
-	RootMoveEvaluationCollection @ 110
+	NodeCounters @ 98
+	GameCountersCollector @ 99
+	DepthCollector @ 100
+	PrincipalVariationMoveScorer @ 50
+	SorterCounters @ 101
+	PrincipalVariationMoveScorer @ 74
+	PrincipalVariationMoveScorer @ 88
+	RootMoveEvaluationCollection @ 102
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4
 
 SearchByDepthListener:
-	SetSearchTimers @ 105
-	DepthCollector @ 108
-	DebugNodeTracker @ 111
-	RootMoveEvaluationBest @ 112
+	SetSearchTimers @ 97
+	DepthCollector @ 100
+	DebugNodeTracker @ 103
+	RootMoveEvaluationBest @ 104
 
 SearchByWindowsListeners:
 	DebugFilter @ 18
-	DebugFilter @ 37
-	DebugFilter @ 41
-	DebugFilter @ 33
-	DebugFilter @ 28
-	DebugFilter @ 71
-	DebugFilter @ 89
+	DebugFilter @ 34
+	DebugFilter @ 38
+	DebugFilter @ 30
+	DebugFilter @ 25
+	DebugFilter @ 65
+	DebugFilter @ 80
 	DebugFilter @ 5
 
 StopSearchingListener:
 	AlphaBetaFlowControl @ 17
 
 ResetListener:
-	TTListener @ 100
-	EvaluatorCacheListener @ 103
+	TTListener @ 94
 
 Acceptor:
-	SetGameToEvaluator @ 113
-	EvaluatorCounters @ 99
-	EvaluatorStatisticsCollector @ 26
+	SetGameToEvaluator @ 105
+	EvaluatorCounters @ 93
+	EvaluatorStatisticsCollector @ 23
 	EvaluatorDebug @ 22
-	EvaluatorCacheAdapter @ 23
 	TTableArray @ 11
-	TTListener @ 100
-	TTDump @ 114
-	PVWalkerFromTT @ 45
+	TTListener @ 94
+	TTDump @ 106
+	PVWalkerFromTT @ 42
 	TTableNodeDebug @ 9
-	TTableComparatorHeadDebug @ 55
-	TTableComparatorTailDebug @ 58
-	TTablePVDebug @ 46
-	TTableCounters @ 101
+	TTableComparatorHeadDebug @ 52
+	TTableComparatorTailDebug @ 55
+	TTablePVDebug @ 43
+	TTableCounters @ 95
 	TTableStatisticsNodeCollector @ 10
-	TTableStatisticsComparatorCollector @ 56
-	TTableStatisticsPVCollector @ 47
-	TTableStatisticsFillPercentageCollector @ 102
-	KillerMovesDebug @ 115
-	EvaluatorCacheListener @ 103
-	EvaluatorCacheDump @ 116
-	EvaluatorCacheDebug @ 64
-	EvaluatorCacheCounters @ 104
-	EvaluatorCacheStatisticsComparatorCollector @ 65
-	EvaluatorCacheStatisticsNodeCollector @ 24
-	SetGameToEndGameTableBase @ 117
+	TTableStatisticsComparatorCollector @ 53
+	TTableStatisticsPVCollector @ 44
+	TTableStatisticsFillPercentageCollector @ 96
+	KillerMovesDebug @ 59
+	SetGameToEndGameTableBase @ 107
 	SearchByDepthImp @ 2
-	SetSearchTimers @ 105
+	SetSearchTimers @ 97
 	AlphaBetaFlowControl @ 17
-	NodeCounters @ 106
-	GameCountersCollector @ 107
-	DepthCollector @ 108
-	DebugNodeTracker @ 111
-	PrintHtmlDebugHandler @ 118
+	NodeCounters @ 98
+	GameCountersCollector @ 99
+	DepthCollector @ 100
+	DebugNodeTracker @ 103
+	PrintHtmlDebugHandler @ 108
 	AlphaBetaEvaluation @ 21
 	TerminalNodeStatistics @ 20
 	DebugFilter @ 18
 	ExtendPV @ 19
-	AlphaBetaEvaluation @ 40
-	LeafNodeStatistics @ 39
-	DebugFilter @ 37
-	ExtendPV @ 38
-	NodeMoveSorter @ 52
-	QuietComparator @ 59
-	TranspositionHeadMoveComparator @ 54
-	TranspositionTailMoveComparator @ 57
-	PrincipalVariationComparator @ 53
-	RecaptureMoveComparator @ 61
-	EvaluatorCacheComparator @ 63
-	DebugMoveSorter @ 51
-	KillerMoveComparator @ 67
-	AlphaBeta @ 50
-	InteriorNodeVisited @ 43
-	InteriorNodeExpected @ 48
-	InteriorNodeSorterPre @ 49
-	InteriorNodeSorterPost @ 68
-	SorterCounters @ 109
-	TranspositionTableInterior @ 44
-	DebugFilter @ 41
-	ExtendPV @ 42
-	PropagatePV @ 69
-	KillerMoveTracker @ 70
-	ExtendPV @ 34
-	LoopNodeStatistics @ 35
-	DebugFilter @ 33
-	DebugFilter @ 28
-	ExtendPV @ 29
-	EgtbNodeStatistics @ 30
-	EgtbEvaluation @ 31
-	NodeMoveSorter @ 79
-	TranspositionHeadMoveComparator @ 81
-	TranspositionTailMoveComparator @ 82
-	PrincipalVariationComparator @ 80
-	RecaptureMoveComparator @ 84
-	EvaluatorCacheComparator @ 86
-	DebugMoveSorter @ 78
-	QSStandingPat @ 75
-	QSAlphaBeta @ 77
-	QuiescenceNodeVisited @ 73
-	QuiescenceNodeExpected @ 76
-	TranspositionTableQ @ 74
-	DebugFilter @ 71
-	ExtendPV @ 72
-	PropagatePV @ 88
-	NodeMoveSorter @ 96
-	DebugMoveSorter @ 95
-	AlphaBeta @ 94
-	CheckEvasionNodeVisited @ 91
-	CheckEvasionNodeExpected @ 93
-	DebugFilter @ 89
-	ExtendPV @ 90
-	TranspositionTableQ @ 92
-	PropagatePV @ 98
+	AlphaBetaEvaluation @ 37
+	LeafNodeStatistics @ 36
+	DebugFilter @ 34
+	ExtendPV @ 35
+	SelNodeMoveSorter @ 49
+	DebugMoveSorter @ 48
+	PrincipalVariationMoveScorer @ 50
+	TranspositionHeadMoveScorer @ 51
+	TranspositionTailMoveScorer @ 54
+	RecaptureScorer @ 57
+	KillerMoveScorer @ 58
+	AlphaBeta @ 47
+	InteriorNodeVisited @ 40
+	InteriorNodeExpected @ 45
+	InteriorNodeSorterPre @ 46
+	InteriorNodeSorterPost @ 62
+	SorterCounters @ 101
+	TranspositionTableInterior @ 41
+	DebugFilter @ 38
+	ExtendPV @ 39
+	PropagatePV @ 63
+	KillerMoveTracker @ 64
+	ExtendPV @ 31
+	LoopNodeStatistics @ 32
+	DebugFilter @ 30
+	DebugFilter @ 25
+	ExtendPV @ 26
+	EgtbNodeStatistics @ 27
+	EgtbEvaluation @ 28
+	SelNodeMoveSorter @ 73
+	DebugMoveSorter @ 72
+	PrincipalVariationMoveScorer @ 74
+	TranspositionHeadMoveScorer @ 75
+	TranspositionTailMoveScorer @ 76
+	RecaptureScorer @ 77
+	QSStandingPat @ 69
+	QSAlphaBeta @ 71
+	QuiescenceNodeVisited @ 67
+	QuiescenceNodeExpected @ 70
+	TranspositionTableQ @ 68
+	DebugFilter @ 65
+	ExtendPV @ 66
+	PropagatePV @ 79
+	SelNodeMoveSorter @ 87
+	DebugMoveSorter @ 86
+	PrincipalVariationMoveScorer @ 88
+	TranspositionHeadMoveScorer @ 89
+	TranspositionTailMoveScorer @ 90
+	AlphaBeta @ 85
+	CheckEvasionNodeVisited @ 82
+	CheckEvasionNodeExpected @ 84
+	DebugFilter @ 80
+	ExtendPV @ 81
+	TranspositionTableQ @ 83
+	PropagatePV @ 92
 	DebugMoveSorter @ 13
 	RootMoveSorter @ 14
 	RootMoveEvaluationTracker @ 15
-	RootMoveEvaluationBest @ 112
-	RootMoveEvaluationCollection @ 110
+	RootMoveEvaluationBest @ 104
+	RootMoveEvaluationCollection @ 102
 	ExtendPV @ 6
 	PropagatePV @ 16
-	PVCalculator @ 119
+	PVCalculator @ 109
 	AlphaBeta @ 12
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

@@ -1,10 +1,8 @@
 package net.chesstango.search;
 
+import net.chesstango.search.alphabeta.SearchByDepthImp;
 import net.chesstango.search.alphabeta.core.filters.AlphaBeta;
 import net.chesstango.search.alphabeta.core.filters.AlphaBetaFlowControl;
-import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheDump;
-import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
-import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.core.listeners.SetSearchTimers;
 import net.chesstango.search.alphabeta.debug.DebugNodeTracker;
 import net.chesstango.search.alphabeta.debug.filters.DebugFilter;
@@ -13,34 +11,36 @@ import net.chesstango.search.alphabeta.debug.listeners.PrintTxtDebugListener;
 import net.chesstango.search.alphabeta.debug.traps.LeafNodeTrap;
 import net.chesstango.search.alphabeta.egtb.filters.EgtbEvaluation;
 import net.chesstango.search.alphabeta.egtb.liteners.SetGameToEndGameTableBase;
-import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
 import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheDebug;
-import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evalcache.comparators.EvaluatorCacheComparator;
+import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheDump;
+import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheListener;
+import net.chesstango.search.alphabeta.evaluator.EvaluatorCacheAdapter;
+import net.chesstango.search.alphabeta.evaluator.EvaluatorDebug;
 import net.chesstango.search.alphabeta.evaluator.filters.AlphaBetaEvaluation;
 import net.chesstango.search.alphabeta.evaluator.filters.LoopEvaluation;
 import net.chesstango.search.alphabeta.evaluator.listeners.SetGameToEvaluator;
 import net.chesstango.search.alphabeta.evaluator.visitors.LinkEvaluatorVisitor;
 import net.chesstango.search.alphabeta.killermoves.KillerMovesDebug;
-import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveComparator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
-import net.chesstango.search.alphabeta.pv.comparators.PrincipalVariationComparator;
+import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
 import net.chesstango.search.alphabeta.pv.filters.ExtendPV;
 import net.chesstango.search.alphabeta.pv.filters.PropagatePV;
 import net.chesstango.search.alphabeta.pv.model.PVCalculator;
 import net.chesstango.search.alphabeta.pv.model.PVWalkerFromTT;
+import net.chesstango.search.alphabeta.pv.scores.PrincipalVariationMoveScorer;
+import net.chesstango.search.alphabeta.quiescence.QSAlphaBeta;
+import net.chesstango.search.alphabeta.quiescence.QSStandingPat;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationBest;
 import net.chesstango.search.alphabeta.root.RootMoveEvaluationCollection;
-import net.chesstango.search.alphabeta.SearchByDepthImp;
 import net.chesstango.search.alphabeta.root.filters.AspirationWindows;
 import net.chesstango.search.alphabeta.root.filters.RootMoveEvaluationTracker;
 import net.chesstango.search.alphabeta.root.filters.StopProcessingCatch;
 import net.chesstango.search.alphabeta.statistics.evalcache.EvaluatorCacheCounters;
-import net.chesstango.search.alphabeta.statistics.evaluator.EvaluatorCounters;
 import net.chesstango.search.alphabeta.statistics.evalcache.EvaluatorCacheStatisticsComparatorCollector;
 import net.chesstango.search.alphabeta.statistics.evalcache.EvaluatorCacheStatisticsNodeCollector;
+import net.chesstango.search.alphabeta.statistics.evaluator.EvaluatorCounters;
 import net.chesstango.search.alphabeta.statistics.evaluator.EvaluatorStatisticsCollector;
-import net.chesstango.search.alphabeta.evalcache.listeners.EvaluatorCacheListener;
 import net.chesstango.search.alphabeta.statistics.game.DepthCollector;
 import net.chesstango.search.alphabeta.statistics.game.GameCountersCollector;
 import net.chesstango.search.alphabeta.statistics.node.NodeCounters;
@@ -50,17 +50,21 @@ import net.chesstango.search.alphabeta.statistics.sorter.filters.InteriorNodeSor
 import net.chesstango.search.alphabeta.statistics.sorter.filters.InteriorNodeSorterPre;
 import net.chesstango.search.alphabeta.statistics.transposition.*;
 import net.chesstango.search.alphabeta.transposition.*;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionHeadMoveComparator;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
 import net.chesstango.search.alphabeta.transposition.filters.*;
 import net.chesstango.search.alphabeta.transposition.listeners.TTDump;
 import net.chesstango.search.alphabeta.transposition.listeners.TTListener;
 import net.chesstango.search.alphabeta.transposition.listeners.TTLoad;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionHeadMoveScorer;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 import net.chesstango.search.alphabeta.zobrist.filters.ZobristTracker;
 import net.chesstango.search.sorters.DebugMoveSorter;
-import net.chesstango.search.sorters.NodeMoveSorter;
 import net.chesstango.search.sorters.RootMoveSorter;
-import net.chesstango.search.sorters.comparators.*;
+import net.chesstango.search.sorters.SelNodeMoveSorter;
+import net.chesstango.search.sorters.comparators.DefaultComparator;
+import net.chesstango.search.sorters.scores.DefaultScorer;
+import net.chesstango.search.sorters.scores.JumpScorer;
+import net.chesstango.search.sorters.scores.NoQuietScorer;
+import net.chesstango.search.sorters.scores.RecaptureScorer;
 
 /**
  * @author Mauricio Coria
@@ -290,9 +294,8 @@ public interface Visitor {
     default void visit(RootMoveSorter rootMoveSorter) {
     }
 
-    default void visit(NodeMoveSorter nodeMoveSorter) {
+    default void visit(SelNodeMoveSorter selNodeMoveSorter) {
     }
-
 
     default void visit(DebugMoveSorter debugMoveSorter) {
     }
@@ -310,34 +313,11 @@ public interface Visitor {
      *
      * Comparator elements
      */
-    default void visit(DefaultMoveComparator defaultMoveComparator) {
+    default void visit(DefaultComparator defaultComparator) {
     }
 
-    default void visit(PrincipalVariationComparator principalVariationComparator) {
-    }
-
-    default void visit(TranspositionHeadMoveComparator transpositionHeadMoveComparator) {
-    }
-
-    default void visit(TranspositionTailMoveComparator transpositionTailMoveComparator) {
-    }
-
-    default void visit(QuietComparator quietComparator) {
-    }
-
-    default void visit(KillerMoveComparator killerMoveComparator) {
-    }
 
     default void visit(EvaluatorCacheComparator evaluatorCacheComparator) {
-    }
-
-    default void visit(PromotionComparator promotionComparator) {
-    }
-
-    default void visit(RecaptureMoveComparator recaptureMoveComparator) {
-    }
-
-    default void visit(MvvLvaComparator mvvLvaComparator) {
     }
 
     default void visit(TTableStatisticsNodeCollector tTableStatisticsCollector) {
@@ -359,5 +339,36 @@ public interface Visitor {
     }
 
     default void visit(DepthCollector maxRegularDepth) {
+    }
+
+
+
+
+    /**
+     *
+     * Comparator elements
+     */
+    default void visit(PrincipalVariationMoveScorer principalVariationMoveScorer) {
+    }
+
+    default void visit(TranspositionHeadMoveScorer transpositionHeadMoveScorer) {
+    }
+
+    default void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
+    }
+
+    default void visit(DefaultScorer defaultScorer) {
+    }
+
+    default void visit(RecaptureScorer recaptureScorer) {
+    }
+
+    default void visit(KillerMoveScorer killerMoveScorer) {
+    }
+
+    default void visit(JumpScorer jumpScorer) {
+    }
+
+    default void visit(NoQuietScorer noQuietScorer) {
     }
 }

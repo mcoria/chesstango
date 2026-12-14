@@ -1,8 +1,9 @@
-package net.chesstango.search.sorters.comparators;
+package net.chesstango.search.sorters.scores;
 
 import lombok.Getter;
 import lombok.Setter;
 import net.chesstango.board.Piece;
+import net.chesstango.board.PiecePositioned;
 import net.chesstango.board.moves.Move;
 import net.chesstango.board.moves.MoveCaptureEnPassant;
 import net.chesstango.search.Acceptor;
@@ -13,10 +14,7 @@ import net.chesstango.search.Visitor;
  */
 @Setter
 @Getter
-public class MvvLvaComparator implements MoveComparator, Acceptor {
-
-    private MoveComparator next;
-
+public class MvvLvaScorer implements MoveScorer {
     // MVV_VLA[victim][attacker]
     private static final int[][] MVVLVA_MATRIX = {
             {
@@ -49,27 +47,14 @@ public class MvvLvaComparator implements MoveComparator, Acceptor {
     };
 
     @Override
-    public void accept(Visitor visitor) {
-        visitor.visit(this);
-    }
-
-    @Override
-    public int compare(Move o1, Move o2) {
-        int value1 = getValue(o1);
-        int value2 = getValue(o2);
-
-        int result = Integer.compare(value1, value2);
-
-        return result != 0 ? result : next.compare(o1, o2);
-    }
-
-    private int getValue(Move move) {
+    public int score(Move move) {
         int attackerIdx = getIdx(move.getFrom().piece());
         int victimIdx = 0;
         if (move instanceof MoveCaptureEnPassant moveCaptureEnPassant) {
             victimIdx = getIdx(moveCaptureEnPassant.getCapture().piece());
         } else {
-            victimIdx = getIdx(move.getTo().piece());
+            PiecePositioned to = move.getTo();
+            victimIdx = getIdx(to.piece());
         }
 
         return MVVLVA_MATRIX[victimIdx][attackerIdx];
@@ -83,6 +68,7 @@ public class MvvLvaComparator implements MoveComparator, Acceptor {
             case BISHOP_WHITE, BISHOP_BLACK -> 3;
             case KNIGHT_WHITE, KNIGHT_BLACK -> 4;
             case PAWN_WHITE, PAWN_BLACK -> 5;
+            case null -> 6;
         };
     }
 }

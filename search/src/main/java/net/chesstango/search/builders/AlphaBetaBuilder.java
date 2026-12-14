@@ -113,6 +113,7 @@ public class AlphaBetaBuilder {
         rootChainBuilder.withIterativeDeepening();
         interiorChainBuilder.withIterativeDeepening();
         quiescenceChainBuilder.withIterativeDeepening();
+        checkEvasionChainBuilder.withIterativeDeepening();
         return this;
     }
 
@@ -183,7 +184,6 @@ public class AlphaBetaBuilder {
     public AlphaBetaBuilder withTranspositionTable() {
         rootChainBuilder.withTranspositionTable();
         interiorChainBuilder.withTranspositionTable();
-
         quiescenceChainBuilder.withTranspositionTable();
         checkEvasionChainBuilder.withTranspositionTable();
 
@@ -209,12 +209,23 @@ public class AlphaBetaBuilder {
     }
 
 
-    public AlphaBetaBuilder withTranspositionMoveSorter() {
+    public AlphaBetaBuilder withTranspositionHeadMoveSorter() {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable TranspositionTable first");
         }
-        interiorChainBuilder.withTranspositionMoveSorter();
-        quiescenceChainBuilder.withTranspositionMoveSorter();
+        interiorChainBuilder.withTranspositionHeadMoveSorter();
+        quiescenceChainBuilder.withTranspositionHeadMoveSorter();
+        checkEvasionChainBuilder.withTranspositionHeadMoveSorter();
+        return this;
+    }
+
+    public AlphaBetaBuilder withTranspositionTailMoveSorter() {
+        if (!withTranspositionTable) {
+            throw new RuntimeException("You must enable TranspositionTable first");
+        }
+        interiorChainBuilder.withTranspositionTailMoveSorter();
+        quiescenceChainBuilder.withTranspositionTailMoveSorter();
+        checkEvasionChainBuilder.withTranspositionTailMoveSorter();
         return this;
     }
 
@@ -255,18 +266,6 @@ public class AlphaBetaBuilder {
     public AlphaBetaBuilder withRecaptureSorter() {
         interiorChainBuilder.withRecaptureSorter();
         quiescenceChainBuilder.withRecaptureSorter();
-        return this;
-    }
-
-    public AlphaBetaBuilder withMvvLvaSorter() {
-        interiorChainBuilder.withMvvLvaSorter();
-        quiescenceChainBuilder.withMvvLvaSorter();
-        return this;
-    }
-
-    public AlphaBetaBuilder withPromotionSorter() {
-        interiorChainBuilder.withPromotionSorter();
-        quiescenceChainBuilder.withPromotionSorter();
         return this;
     }
 
@@ -501,17 +500,16 @@ public class AlphaBetaBuilder {
                 .withTranspositionTable()
                 .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
                 .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
-                .withTranspositionMoveSorter()
 
                 // Quiescence feature
                 .withQuiescence()
                 .withDeltaPruning()
 
                 // Sorter features
-                .withKillerMoveSorter()
+                .withTranspositionHeadMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
-                .withPromotionSorter()
+                .withKillerMoveSorter()
 
                 // Additional features
                 .withCheckEvasion()

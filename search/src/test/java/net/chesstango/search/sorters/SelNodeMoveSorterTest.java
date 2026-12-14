@@ -5,11 +5,10 @@ import net.chesstango.board.Piece;
 import net.chesstango.board.Square;
 import net.chesstango.board.moves.Move;
 import net.chesstango.board.moves.MovePromotion;
-import net.chesstango.board.moves.containers.MoveToHashMap;
 import net.chesstango.gardel.fen.FEN;
-import net.chesstango.search.sorters.NodeMoveSorter;
-import net.chesstango.search.sorters.comparators.DefaultMoveComparator;
-import org.junit.jupiter.api.BeforeEach;
+import net.chesstango.search.Visitor;
+import net.chesstango.search.sorters.scores.DefaultScorer;
+import net.chesstango.search.sorters.scores.MoveScorer;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -17,17 +16,83 @@ import java.util.Iterator;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 /**
  * @author Mauricio Coria
  */
-public class NodeMoveSorterTest {
+public class SelNodeMoveSorterTest {
 
-    private NodeMoveSorter nodeMoveSorter;
+    @Test
+    void testGetOrderedMovesWithoutScorersPreservesMoveOrder() {
+        Game game = Game.from(FEN.START_POSITION);
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.setGame(game);
 
-    @BeforeEach
-    public void setUp() {
-        nodeMoveSorter = new NodeMoveSorter();
+        List<Move> expectedMoves = new ArrayList<>();
+        for (Move move : game.getPossibleMoves()) {
+            expectedMoves.add(move);
+        }
+
+        List<Move> orderedMoves = new ArrayList<>();
+        sorter.getOrderedMoves(0).forEach(orderedMoves::add);
+
+        assertEquals(0, sorter.getScoreDimensions());
+        assertEquals(expectedMoves, orderedMoves);
+    }
+
+    @Test
+    void testFiltersScoresAndTriggersSortListeners() {
+        Game game = Game.from(FEN.START_POSITION);
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter(move -> move.getFrom().square() == Square.e2);
+        sorter.setGame(game);
+
+        List<String> events = new ArrayList<>();
+        sorter.add(new SortListener() {
+            @Override
+            public void beforeSort(int currentPly) {
+                events.add("before:" + currentPly);
+            }
+
+            @Override
+            public void afterSort() {
+                events.add("after");
+            }
+        });
+        Move e2e4 = game.getMove(Square.e2, Square.e4);
+        sorter.add((MoveScorer) move -> {
+            events.add("score:" + move.coordinateEncoding());
+            return move.getTo().square() == Square.e4 ? 1 : 0;
+        });
+
+        List<Move> orderedMoves = new ArrayList<>();
+        sorter.getOrderedMoves(3).forEach(orderedMoves::add);
+
+        assertEquals(List.of(e2e4, game.getMove(Square.e2, Square.e3)), orderedMoves);
+        assertEquals(1, sorter.getScoreDimensions());
+        assertEquals(List.of("before:3", "score:e2e3", "score:e2e4", "after"), events);
+    }
+
+    @Test
+    void testFilterCanRejectAllMoves() {
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter(_ -> false);
+        sorter.setGame(Game.from(FEN.START_POSITION));
+
+        var orderedMoves = sorter.getOrderedMoves(0).iterator();
+
+        assertFalse(orderedMoves.hasNext());
+    }
+
+    @Test
+    void testAccept() {
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        Visitor visitor = mock(Visitor.class);
+
+        sorter.accept(visitor);
+
+        verify(visitor).visit(sorter);
     }
 
     /**
@@ -36,16 +101,16 @@ public class NodeMoveSorterTest {
      */
     @Test
     public void testCapture01() {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
 
         Move move = null;
 
         Game game = Game.from(FEN.from("rnb1kbnr/pppp1ppp/4p3/5q2/4P2N/8/PPPP1PPP/RNBQKB1R w KQkq - 4 4"));
 
-        initMoveSorter(nodeMoveSorter, game);
+        sorter.setGame(game);
 
-        Iterable<Move> movesSorted = nodeMoveSorter.getOrderedMoves(0);
+        Iterable<Move> movesSorted = sorter.getOrderedMoves(0);
 
         Iterator<Move> movesSortedIt = movesSorted.iterator();
 
@@ -62,16 +127,16 @@ public class NodeMoveSorterTest {
 
     @Test
     public void testCapture01Mirror() {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
 
         Move move = null;
 
         Game game = Game.from(FEN.from("rnbqkb1r/pppp1ppp/8/4p2n/5Q2/4P3/PPPP1PPP/RNB1KBNR b KQkq - 4 1"));
 
-        initMoveSorter(nodeMoveSorter, game);
+        sorter.setGame(game);
 
-        Iterable<Move> movesSorted = nodeMoveSorter.getOrderedMoves(0);
+        Iterable<Move> movesSorted = sorter.getOrderedMoves(0);
 
         Iterator<Move> movesSortedIt = movesSorted.iterator();
 
@@ -94,16 +159,16 @@ public class NodeMoveSorterTest {
 
     @Test
     public void testCapture02() {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
 
         Move move = null;
 
         Game game = Game.from(FEN.from("1nb1k1nr/pppp1ppp/4p1b1/3r1q2/4P2N/8/PPPP1PPP/RNBQKB1R w KQk - 4 1"));
 
-        initMoveSorter(nodeMoveSorter, game);
+        sorter.setGame(game);
 
-        Iterable<Move> movesSorted = nodeMoveSorter.getOrderedMoves(0);
+        Iterable<Move> movesSorted = sorter.getOrderedMoves(0);
 
         Iterator<Move> movesSortedIt = movesSorted.iterator();
 
@@ -130,16 +195,15 @@ public class NodeMoveSorterTest {
 
     @Test
     public void testCapture02Mirror() {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
-
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
         Move move = null;
 
         Game game = Game.from(FEN.from("rnbqkb1r/pppp1ppp/8/4p2n/3R1Q2/4P1B1/PPPP1PPP/1NB1K1NR b Kkq - 4 1"));
 
-        initMoveSorter(nodeMoveSorter, game);
+        sorter.setGame(game);
 
-        Iterable<Move> movesSorted = nodeMoveSorter.getOrderedMoves(0);
+        Iterable<Move> movesSorted = sorter.getOrderedMoves(0);
 
         Iterator<Move> movesSortedIt = movesSorted.iterator();
 
@@ -166,15 +230,15 @@ public class NodeMoveSorterTest {
 
     @Test
     public void testInitial() {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
 
         Game game = Game.from(FEN.START_POSITION);
 
-        initMoveSorter(nodeMoveSorter, game);
+        sorter.setGame(game);
 
         Move move;
-        Iterable<Move> movesSorted = nodeMoveSorter.getOrderedMoves(0);
+        Iterable<Move> movesSorted = sorter.getOrderedMoves(0);
         Iterator<Move> movesSortedIt = movesSorted.iterator();
 
         move = movesSortedIt.next();
@@ -185,8 +249,8 @@ public class NodeMoveSorterTest {
 
     @Test
     public void testGamesMirror() {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
 
         testMirror(Game.from(FEN.START_POSITION));
         testMirror(Game.from(FEN.from("r4rk1/1pp2ppp/p2b1n2/3pp3/8/PPNbPN2/3P1PPP/R1B1K2R b KQ - 0 14")));
@@ -199,20 +263,19 @@ public class NodeMoveSorterTest {
 
 
     private void testMirror(Game game) {
-        nodeMoveSorter.setMoveComparator(new DefaultMoveComparator());
-        nodeMoveSorter.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter sorter = new SelNodeMoveSorter();
+        sorter.add(new DefaultScorer());
 
         Game gameMirror = game.mirror();
 
-        NodeMoveSorter moveSorterMirror = new NodeMoveSorter();
-        moveSorterMirror.setMoveComparator(new DefaultMoveComparator());
-        moveSorterMirror.setMoveToZobrist(new MoveToHashMap());
+        SelNodeMoveSorter moveSorterMirror = new SelNodeMoveSorter();
+        moveSorterMirror.add(new DefaultScorer());
 
-        initMoveSorter(nodeMoveSorter, game);
-        initMoveSorter(moveSorterMirror, gameMirror);
+        sorter.setGame(game);
+        moveSorterMirror.setGame(gameMirror);
 
         List<Move> movesSorted = new ArrayList<>();
-        nodeMoveSorter.getOrderedMoves(0).forEach(movesSorted::add);
+        sorter.getOrderedMoves(0).forEach(movesSorted::add);
 
         List<Move> movesSortedMirror = new ArrayList<>();
         moveSorterMirror.getOrderedMoves(0).forEach(movesSortedMirror::add);
@@ -236,9 +299,4 @@ public class NodeMoveSorterTest {
             //System.out.println("OK " + i);
         }
     }
-
-    private void initMoveSorter(NodeMoveSorter nodeMoveSorter, Game game) {
-        nodeMoveSorter.setGame(game);
-    }
-
 }

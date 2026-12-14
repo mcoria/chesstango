@@ -2,7 +2,7 @@ package net.chesstango.search.alphabeta.transposition.visitors;
 
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
-import net.chesstango.search.alphabeta.transposition.comparators.TranspositionTailMoveComparator;
+import net.chesstango.search.alphabeta.transposition.score.TranspositionTailMoveScorer;
 
 /**
  *
@@ -16,8 +16,8 @@ public class LinkTTableTailComparatorVisitor implements Visitor {
     }
 
     @Override
-    public void visit(TranspositionTailMoveComparator transpositionHeadMoveComparator) {
-        transpositionHeadMoveComparator.setTTable(tTable);
+    public void visit(TranspositionTailMoveScorer transpositionTailMoveScorer) {
+        transpositionTailMoveScorer.setTTable(tTable);
     }
 
 }

@@ -64,8 +64,9 @@ public class SearchTest {
         Game game = Game.from(FEN.from("1B1Q1R2/8/qNrn3p/2p1rp2/Rn3k1K/8/5P2/bbN4B w - - 0 1"));
 
         Search search = defaultSearch()
-                .withGameEvaluator(new EvaluatorByMaterial())
+                .withGameEvaluator(Evaluator.createInstance())
                 //.withDebugSearchTree(false, true, true)
+                //.withDebugSearchTree()
                 .build();
 
         search.accept(new SetMaxDepthVisitor(3));
@@ -81,8 +82,14 @@ public class SearchTest {
         assertEquals(Square.d8, bm.getFrom().square());
         assertEquals(Square.f6, bm.getTo().square());
 
-        List<String> pv = searchResult.getPrincipalVariation().pvMoves().stream().map(PVMove::move).map(Move::coordinateEncoding).toList();
-        assertArrayEquals(new String[]{"d8f6", "d6c4", "c1e2"}, pv.toArray());
+        List<String> pv = searchResult
+                .getPrincipalVariation()
+                .pvMoves()
+                .stream()
+                .map(PVMove::move)
+                .map(Move::coordinateEncoding)
+                .toList();
+        assertArrayEquals(new String[]{"d8f6", "a6e2", "f6h6"}, pv.toArray());
 
         assertTrue(searchResult.getPrincipalVariation().pvComplete());
     }
@@ -281,7 +288,6 @@ public class SearchTest {
                 // Sorter features
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 // Additional features
                 .withCheckEvasion()
@@ -300,10 +306,10 @@ public class SearchTest {
                 .withTranspositionHashSize(DEFAULT_TT_HASH_SIZE_KB)
                 .withTranspositionStaleAge(DEFAULT_TT_STALE_AGE)
 
-                .withTranspositionMoveSorter()
+                .withTranspositionHeadMoveSorter()
+                .withTranspositionTailMoveSorter()
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withIterativeDeepening()
 
@@ -316,7 +322,6 @@ public class SearchTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withAspirationWindows()
 
@@ -332,7 +337,6 @@ public class SearchTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withAspirationWindows()
 
@@ -354,7 +358,6 @@ public class SearchTest {
 
                 .withKillerMoveSorter()
                 .withRecaptureSorter()
-                .withMvvLvaSorter()
 
                 .withStopProcessingCatch();
     }

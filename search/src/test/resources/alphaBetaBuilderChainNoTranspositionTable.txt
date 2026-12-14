@@ -54,84 +54,64 @@ AlphaBetaFlowControl @ 10
 	|
 	 -> Sorter
 		|
-		NodeMoveSorter @ 25
+		SelNodeMoveSorter @ 25
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			PrincipalVariationComparator @ 26
+			PrincipalVariationMoveScorer @ 26
 			|
-			QuietComparator @ 27
+			NoQuietScorer @ 27
 			|
-			 -> NoQuietComparatorNode
-				|
-				PromotionComparator @ 28
-				|
-				RecaptureMoveComparator @ 29
-				|
-				MvvLvaComparator @ 30
-				|
-				EvaluatorCacheComparator @ 31 [EvaluatorCache: EvaluatorCacheArray @ 14]
-				|
-				DefaultMoveComparator @ 32
-
-			 -> QuietComparatorNode
-				|
-				KillerMoveComparator @ 33
-				|
-				EvaluatorCacheComparator @ 31 [EvaluatorCache: EvaluatorCacheArray @ 14]
-				|
-				DefaultMoveComparator @ 32
+			RecaptureScorer @ 28
+			|
+			KillerMoveScorer @ 29 [KillerMoves: KillerMovesTable @ 30]
+			|
+			DefaultScorer @ 31
 	|
-	PropagatePV @ 34
+	PropagatePV @ 32
 	|
-	KillerMoveTracker @ 35
+	KillerMoveTracker @ 33
 	|
 	AlphaBetaFlowControl @ 10 -> LOOP
 
  -> QuiescenceNode
 	|
-	ExtendPV @ 36
+	ExtendPV @ 34
 	|
-	QSStandingPat @ 37 [Evaluator: EvaluatorCacheAdapter @ 13 [EvaluatorCache: EvaluatorCacheArray @ 14] -> EvaluatorByMaterial @ 15]
+	QSStandingPat @ 35 [Evaluator: EvaluatorCacheAdapter @ 13 [EvaluatorCache: EvaluatorCacheArray @ 14] -> EvaluatorByMaterial @ 15]
 	|
-	QSAlphaBeta @ 38
+	QSAlphaBeta @ 36
 	|
 	 -> Sorter
 		|
-		NodeMoveSorter @ 39
+		SelNodeMoveSorter @ 37
 		|
-		 -> Comparator
+		 -> MoveScorer
 			|
-			PrincipalVariationComparator @ 40
+			PrincipalVariationMoveScorer @ 38
 			|
-			PromotionComparator @ 41
+			RecaptureScorer @ 39
 			|
-			RecaptureMoveComparator @ 42
-			|
-			MvvLvaComparator @ 43
-			|
-			EvaluatorCacheComparator @ 44 [EvaluatorCache: EvaluatorCacheArray @ 14]
-			|
-			DefaultMoveComparator @ 45
+			DefaultScorer @ 40
 	|
-	PropagatePV @ 46
+	PropagatePV @ 41
 	|
 	AlphaBetaFlowControl @ 10 -> LOOP
 
 
 SearchByCycleListeners:
-	EvaluatorCacheListener @ 47
-	SetSearchTimers @ 48
+	EvaluatorCacheListener @ 42
+	SetSearchTimers @ 43
 	AlphaBetaFlowControl @ 10
-	PrincipalVariationComparator @ 26
-	PrincipalVariationComparator @ 40
-	RootMoveEvaluationCollection @ 49
+	PrincipalVariationMoveScorer @ 26
+	PrincipalVariationMoveScorer @ 38
+	RootMoveEvaluationCollection @ 44
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4
 
 SearchByDepthListener:
-	SetSearchTimers @ 48
-	RootMoveEvaluationBest @ 50
+	SetSearchTimers @ 43
+	RootMoveEvaluationBest @ 45
 
 SearchByWindowsListeners:
 
@@ -139,49 +119,46 @@ StopSearchingListener:
 	AlphaBetaFlowControl @ 10
 
 ResetListener:
-	EvaluatorCacheListener @ 47
+	EvaluatorCacheListener @ 42
 
 Acceptor:
-	SetGameToEvaluator @ 51
+	SetGameToEvaluator @ 46
 	EvaluatorCacheAdapter @ 13
-	EvaluatorCacheListener @ 47
-	EvaluatorCacheDump @ 52
-	SetGameToEndGameTableBase @ 53
+	EvaluatorCacheListener @ 42
+	EvaluatorCacheDump @ 47
+	SetGameToEndGameTableBase @ 48
 	SearchByDepthImp @ 2
-	SetSearchTimers @ 48
+	SetSearchTimers @ 43
 	AlphaBetaFlowControl @ 10
 	AlphaBetaEvaluation @ 12
 	ExtendPV @ 11
 	AlphaBetaEvaluation @ 22
 	ExtendPV @ 21
-	NodeMoveSorter @ 25
-	QuietComparator @ 27
-	PrincipalVariationComparator @ 26
-	RecaptureMoveComparator @ 29
-	EvaluatorCacheComparator @ 31
-	KillerMoveComparator @ 33
+	SelNodeMoveSorter @ 25
+	PrincipalVariationMoveScorer @ 26
+	RecaptureScorer @ 28
+	KillerMoveScorer @ 29
 	AlphaBeta @ 24
 	ExtendPV @ 23
-	PropagatePV @ 34
-	KillerMoveTracker @ 35
+	PropagatePV @ 32
+	KillerMoveTracker @ 33
 	ExtendPV @ 19
 	ExtendPV @ 16
 	EgtbEvaluation @ 17
-	NodeMoveSorter @ 39
-	PrincipalVariationComparator @ 40
-	RecaptureMoveComparator @ 42
-	EvaluatorCacheComparator @ 44
-	QSStandingPat @ 37
-	QSAlphaBeta @ 38
-	ExtendPV @ 36
-	PropagatePV @ 46
+	SelNodeMoveSorter @ 37
+	PrincipalVariationMoveScorer @ 38
+	RecaptureScorer @ 39
+	QSStandingPat @ 35
+	QSAlphaBeta @ 36
+	ExtendPV @ 34
+	PropagatePV @ 41
 	RootMoveSorter @ 7
 	RootMoveEvaluationTracker @ 8
-	RootMoveEvaluationBest @ 50
-	RootMoveEvaluationCollection @ 49
+	RootMoveEvaluationBest @ 45
+	RootMoveEvaluationCollection @ 44
 	ExtendPV @ 5
 	PropagatePV @ 9
-	PVCalculator @ 54
+	PVCalculator @ 49
 	AlphaBeta @ 6
 	StopProcessingCatch @ 3
 	AspirationWindows @ 4

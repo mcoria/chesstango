@@ -5,10 +5,14 @@ import net.chesstango.board.Game;
 import net.chesstango.board.Piece;
 import net.chesstango.board.Square;
 import net.chesstango.board.moves.Move;
+import net.chesstango.evaluation.evaluators.EvaluatorByMaterial;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.evaluation.Evaluator;
 import net.chesstango.search.Search;
 import net.chesstango.search.SearchResult;
+import net.chesstango.search.builders.AlphaBetaBuilder;
+import net.chesstango.search.visitors.SetMaxDepthVisitor;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,9 +20,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * @author Mauricio Coria
  */
-public abstract class MateIn3Test {
+public class MateIn3Test {
 
     protected Search search;
+
+    @BeforeEach
+    public void setup() {
+        this.search =  AlphaBetaBuilder
+                .createDefaultBuilderInstance()
+                .withGameEvaluator(new EvaluatorByMaterial())
+                .build();
+
+        this.search.accept(new SetMaxDepthVisitor(5));
+    }
 
     @Test //Roberto Grau vs. Edgar Colle
     public void test1() {

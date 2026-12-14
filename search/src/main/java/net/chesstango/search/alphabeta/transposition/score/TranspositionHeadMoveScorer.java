@@ -1,4 +1,4 @@
-package net.chesstango.search.alphabeta.transposition.comparators;
+package net.chesstango.search.alphabeta.transposition.score;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -9,19 +9,15 @@ import net.chesstango.search.Acceptor;
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.transposition.TTable;
 import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
-import net.chesstango.search.sorters.comparators.MoveComparator;
 import net.chesstango.search.sorters.SortListener;
+import net.chesstango.search.sorters.scores.MoveScorer;
 
 /**
  * @author Mauricio Coria
  */
-public class TranspositionHeadMoveComparator implements MoveComparator, Acceptor, SortListener {
+public class TranspositionHeadMoveScorer implements MoveScorer, Acceptor, SortListener {
 
     private final TranspositionEntry entryWorkspace;
-
-    @Getter
-    @Setter
-    private MoveComparator next;
 
     @Getter
     @Setter
@@ -34,7 +30,11 @@ public class TranspositionHeadMoveComparator implements MoveComparator, Acceptor
     @Getter(AccessLevel.PACKAGE)
     private short bestMoveEncoded;
 
-    public TranspositionHeadMoveComparator() {
+    @Setter(AccessLevel.PACKAGE)
+    @Getter(AccessLevel.PACKAGE)
+    private int bestMoveValue;
+
+    public TranspositionHeadMoveScorer() {
         entryWorkspace = new TranspositionEntry();
     }
 
@@ -46,25 +46,19 @@ public class TranspositionHeadMoveComparator implements MoveComparator, Acceptor
     @Override
     public void beforeSort(final int currentPly) {
         long hash = game.getPosition().getZobristHash();
-
         if (tTable.load(hash, entryWorkspace) && hash == entryWorkspace.getHash()) {
             bestMoveEncoded = entryWorkspace.getMove();
+            bestMoveValue = entryWorkspace.getValue();
         } else {
             bestMoveEncoded = 0;
         }
     }
 
-
     @Override
-    public int compare(Move o1, Move o2) {
-        if (bestMoveEncoded != 0 && o1.binaryEncoding() != o2.binaryEncoding()) {
-            if (o1.binaryEncoding() == bestMoveEncoded) {
-                return 1;
-            } else if (o2.binaryEncoding() == bestMoveEncoded) {
-                return -1;
-            }
+    public int score(Move move) {
+        if (bestMoveEncoded != 0 && bestMoveEncoded == move.binaryEncoding()) {
+            return Integer.MAX_VALUE;
         }
-
-        return next.compare(o1, o2);
+        return Integer.MIN_VALUE;
     }
 }

@@ -76,11 +76,19 @@ public class QuiescenceChainBuilder extends AbstractChainBuilder {
         return this;
     }
 
-    public QuiescenceChainBuilder withTranspositionMoveSorter() {
+    public QuiescenceChainBuilder withTranspositionHeadMoveSorter() {
         if (!withTranspositionTable) {
             throw new RuntimeException("You must enable QTranspositionTable first");
         }
-        moveSorterBuilder.withTranspositionTable();
+        moveSorterBuilder.withTranspositionHeadMoveSorter();
+        return this;
+    }
+
+    public QuiescenceChainBuilder withTranspositionTailMoveSorter() {
+        if (!withTranspositionTable) {
+            throw new RuntimeException("You must enable QTranspositionTable first");
+        }
+        moveSorterBuilder.withTranspositionTailMoveSorter();
         return this;
     }
 
@@ -102,16 +110,6 @@ public class QuiescenceChainBuilder extends AbstractChainBuilder {
 
     public QuiescenceChainBuilder withRecaptureSorter() {
         moveSorterBuilder.withRecaptureSorter();
-        return this;
-    }
-
-    public QuiescenceChainBuilder withMvvLvaSorter() {
-        moveSorterBuilder.withMvvLva();
-        return this;
-    }
-
-    public QuiescenceChainBuilder withPromotionSorter() {
-        moveSorterBuilder.withPromotion();
         return this;
     }
 

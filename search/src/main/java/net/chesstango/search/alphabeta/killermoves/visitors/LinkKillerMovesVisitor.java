@@ -2,8 +2,8 @@ package net.chesstango.search.alphabeta.killermoves.visitors;
 
 import net.chesstango.search.Visitor;
 import net.chesstango.search.alphabeta.killermoves.KillerMoves;
-import net.chesstango.search.alphabeta.killermoves.comparators.KillerMoveComparator;
 import net.chesstango.search.alphabeta.killermoves.filters.KillerMoveTracker;
+import net.chesstango.search.alphabeta.killermoves.scores.KillerMoveScorer;
 
 /**
  *
@@ -23,8 +23,8 @@ public class LinkKillerMovesVisitor implements Visitor {
     }
 
     @Override
-    public void visit(KillerMoveComparator killerMoveComparator) {
-        killerMoveComparator.setKillerMoves(killerMoves);
+    public void visit(KillerMoveScorer killerMoveScorer) {
+        killerMoveScorer.setKillerMoves(killerMoves);
     }
 
 }
