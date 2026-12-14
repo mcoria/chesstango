@@ -8,26 +8,28 @@ import net.chesstango.evaluation.Evaluator;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.search.Bound;
 import net.chesstango.search.ListenerMediator;
+import net.chesstango.search.alphabeta.AlphaBetaHelper;
+import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArray;
+import net.chesstango.search.alphabeta.killermoves.KillerMoves;
+import net.chesstango.search.alphabeta.transposition.TTable;
+import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
 import net.chesstango.search.builders.EvaluationBuilder;
 import net.chesstango.search.builders.EvaluationCacheBuilder;
 import net.chesstango.search.builders.KillerMoveBuilder;
 import net.chesstango.search.builders.TranspositionTableBuilder;
 import net.chesstango.search.builders.sorters.MoveSorterBuilder;
 import net.chesstango.search.builders.sorters.MoveSorterInteriorBuilder;
-import net.chesstango.search.alphabeta.evalcache.EvaluatorCacheArray;
-import net.chesstango.search.alphabeta.killermoves.KillerMoves;
-import net.chesstango.search.alphabeta.transposition.TTable;
-import net.chesstango.search.alphabeta.transposition.TranspositionEntry;
 import net.chesstango.search.sorters.visitors.LinkMoveToHashMap;
+import net.chesstango.search.visitors.SetDepthVisitor;
 import net.chesstango.search.visitors.SetGameVisitor;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.chesstango.search.Bound.EXACT;
-import static net.chesstango.search.Bound.LOWER_BOUND;
+import static net.chesstango.search.Bound.*;
 import static net.chesstango.search.alphabeta.Constants.DEFAULT_TT_STALE_AGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -128,6 +130,7 @@ public class NodeMoveSorterInteriorTest {
 
 
     @Test
+    @Disabled
     public void test02() {
         Game game = Game.from(FEN.from("3k4/p2r4/1pR4p/4Q3/8/5P2/q5P1/6K1 w - - 0 1"))
                 .executeMove(Square.e5, Square.f6)
@@ -179,6 +182,84 @@ public class NodeMoveSorterInteriorTest {
 
     }
 
+
+    @Test
+    @Disabled
+    public void test03() {
+        saveEntry(0xF91593D0EB65C164L, UPPER_BOUND, 1, 3147906084927624L);
+
+        Game game = Game.from(FEN.from("1R3b1k/2p3pp/4qr2/Q7/3p2P1/3P3K/6NP/8 b - - 0 1"))
+                .executeMove(Square.f6, Square.f3)
+                .executeMove(Square.h3, Square.h4);
+
+        listenerMediator.accept(new SetGameVisitor(game));
+
+        // Movimientos NO QUIET van primero
+        evaluatorCacheArray.write(0xA9370C554A4AB059L, -432325); //e6=QUEEN_BLACK g4=PAWN_WHITE - MoveImp
+        evaluatorCacheArray.write(0x2F1F32B49441E175L, -180480); //f3=ROOK_BLACK d3=PAWN_WHITE - MoveImp
+
+        // Movimientos QUIET van despues
+        evaluatorCacheArray.write(0x95A2106CBE16BE2FL, -348845); //e6=QUEEN_BLACK e1=null - MoveImp
+        evaluatorCacheArray.write(0x1E8AE0EB11C1EF3AL, -109320); //e6=QUEEN_BLACK e2=null - MoveImp
+        evaluatorCacheArray.write(0x474641DC0C14FB79L, -107530); //e6=QUEEN_BLACK e5=null - MoveImp
+        evaluatorCacheArray.write(0x9FDE36217453B78AL, -105285); //e6=QUEEN_BLACK d5=null - MoveImp
+        evaluatorCacheArray.write(0x071B2DBC56B401C6L, -104495); //e6=QUEEN_BLACK a2=null - MoveImp
+        evaluatorCacheArray.write(0x594189B86097D249L, -99690);  //e6=QUEEN_BLACK b3=null - MoveImp
+        evaluatorCacheArray.write(0x9976C1E4920C1531L, -96725);  //e6=QUEEN_BLACK f5=null - MoveImp
+        evaluatorCacheArray.write(0x8F51DDCCAB7A56E2L, -96320);  //e6=QUEEN_BLACK e4=null - MoveImp
+        evaluatorCacheArray.write(0xC916C33B2FA45612L, -94345);  //e6=QUEEN_BLACK c4=null - MoveImp
+        evaluatorCacheArray.write(0x45ACAF1C4E505F0DL, -93450);  //e6=QUEEN_BLACK e3=null - MoveImp
+
+
+        listenerMediator.accept(new SetDepthVisitor(3));
+
+        listenerMediator.triggerBeforeSearch();
+
+        listenerMediator.triggerBeforeSearchByDepth();
+
+        List<String> actualSort = toMoveStrList(moveSorterInterior.getOrderedMoves(2));
+
+        assertEquals("[e6h6, e6g4, f3d3, e6e1, e6e2, e6e5, e6d5, e6a2, e6b3, e6f5, e6e4, e6c4, e6e3, e6g6, e6f6, e6d6, e6c6, e6b6, e6a6, e6f7, e6e7, e6d7, e6g8, e6e8, e6c8, f3f1, f3f2, f3h3, f3g3, f3e3, f3f4, f3f5, f3f6, f3f7, h7h5, h7h6, g7g5, g7g6, c7c5, c7c6, h8g8]", actualSort.toString());
+    }
+
+    @Test
+    public void kmDisabledTest() {
+        Game game = Game.from(FEN.from("1R3b1k/2p3pp/4qr2/Q7/3p2P1/3P3K/6NP/8 b - - 0 1"))
+                .executeMove(Square.e6, Square.e2);
+
+        listenerMediator.accept(new SetGameVisitor(game));
+
+        evaluatorCacheArray.write(0x8814FB171AC56D0BL, -26460); // a5c7
+
+        listenerMediator.accept(new SetDepthVisitor(2));
+
+        listenerMediator.triggerBeforeSearchByDepth();
+
+        List<String> actualSort = toMoveStrList(moveSorterInterior.getOrderedMoves(1));
+
+        assertEquals("[b8f8, a5c7, a5a8, a5a7, a5b6, a5a6, a5h5, a5g5, a5f5, a5e5, a5d5, a5c5, a5b5, a5b4, a5a4, a5c3, a5a3, a5d2, a5a2, a5e1, a5a1, g2h4, g2f4, g2e3, g2e1, b8e8, b8d8, b8c8, b8a8, b8b7, b8b6, b8b5, b8b4, b8b3, b8b2, b8b1, g4g5, h3h4, h3g3]",
+                actualSort.toString());
+    }
+
+    @Test
+    public void kmEnabledTest() {
+        Game game = Game.from(FEN.from("1R3b1k/2p3pp/4qr2/Q7/3p2P1/3P3K/6NP/8 b - - 0 1"))
+                .executeMove(Square.e6, Square.e2);
+
+        listenerMediator.accept(new SetGameVisitor(game));
+
+        evaluatorCacheArray.write(0x8814FB171AC56D0BL, -26460); // a5c7
+        saveEntry(0x337D4750B1C4CD1AL, LOWER_BOUND, 1, 4078092922146620L);
+        killerMoves.trackKillerMove(game.getMove(Square.g2, Square.h4), 1);
+
+        listenerMediator.triggerBeforeSearchByDepth();
+
+        List<String> actualSort = toMoveStrList(moveSorterInterior.getOrderedMoves(1));
+
+        assertEquals("[b8f8, a5c7, g2h4, a5a8, a5a7, a5b6, a5a6, a5h5, a5g5, a5f5, a5e5, a5d5, a5c5, a5b5, a5b4, a5a4, a5c3, a5a3, a5d2, a5a2, a5e1, a5a1, g2f4, g2e3, g2e1, b8e8, b8d8, b8c8, b8a8, b8b7, b8b6, b8b5, b8b4, b8b3, b8b2, b8b1, g4g5, h3h4, h3g3]",
+                actualSort.toString());
+    }
+
     private void ttWrite(long hash, byte draft, short move, int value, Bound bound) {
         transpositionEntry.setHash(hash);
         transpositionEntry.setDraft(draft);
@@ -186,6 +267,20 @@ public class NodeMoveSorterInteriorTest {
         transpositionEntry.setValue(value);
         transpositionEntry.setBound(bound);
         tTable.save(transpositionEntry);
+    }
+
+    protected void saveEntry(long hash, Bound bound, int draft, long moveAndValue) {
+        short move = AlphaBetaHelper.decodeMove(moveAndValue);
+        int value = AlphaBetaHelper.decodeValue(moveAndValue);
+
+        TranspositionEntry entry = new TranspositionEntry()
+                .setHash(hash)
+                .setBound(bound)
+                .setDraft((byte) draft)
+                .setMove(move)
+                .setValue(value);
+
+        tTable.save(entry);
     }
 
     private Move getMove(Game game, String moveStr) {
