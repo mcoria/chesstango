@@ -25,10 +25,10 @@ import org.junit.platform.suite.api.Suite;
         DetectCycleEnabledTest.class,
         DetectCycleDisabledTest.class,
 
-        AlphaBetaMateIn1Test.class,
-        AlphaBetaMateIn2Test.class,
-        AlphaBetaMateIn3Test.class,
-        AlphaBetaMateIn4Test.class,
+        MateIn1Test.class,
+        MateIn2Test.class,
+        MateIn3Test.class,
+        MateIn4Test.class,
 
         AlphaBetaStopTest.class,
 

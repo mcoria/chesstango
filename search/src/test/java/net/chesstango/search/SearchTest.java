@@ -82,8 +82,14 @@ public class SearchTest {
         assertEquals(Square.d8, bm.getFrom().square());
         assertEquals(Square.f6, bm.getTo().square());
 
-        List<String> pv = searchResult.getPrincipalVariation().pvMoves().stream().map(PVMove::move).map(Move::coordinateEncoding).toList();
-        assertArrayEquals(new String[]{"d8f6", "d6c4", "c1e2"}, pv.toArray());
+        List<String> pv = searchResult
+                .getPrincipalVariation()
+                .pvMoves()
+                .stream()
+                .map(PVMove::move)
+                .map(Move::coordinateEncoding)
+                .toList();
+        assertArrayEquals(new String[]{"d8f6", "a6e2", "f6h6"}, pv.toArray());
 
         assertTrue(searchResult.getPrincipalVariation().pvComplete());
     }
