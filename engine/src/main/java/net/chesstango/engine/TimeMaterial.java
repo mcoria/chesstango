@@ -25,10 +25,7 @@ class TimeMaterial implements TimeMgmt {
 
     @Override
     public boolean keepSearching(Game game, int timeOut, SearchResultByDepth searchResultByDepth) {
-        if(game.getPossibleMoves().size() == 1){
-            return false;
-        }
-        return true;
+        return game.getPossibleMoves().size() != 1;
     }
 
     protected int calculateTime(int time, int inc, int numberOfPieces) {
