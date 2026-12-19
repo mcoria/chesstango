@@ -26,7 +26,7 @@ class TimeFivePercentage implements TimeMgmt {
         return timeOut - searchResultByDepth.getTimeSearching() >= searchResultByDepth.getTimeSearchingLastDepth() * 2;
     }
 
-    protected int calculateTimeOut(int time, int inc) {
+    int calculateTimeOut(int time, int inc) {
         // Avoid allocating more than the remaining clock when the increment is unusually large.
         int allocatedTime = time / 20 + inc / 2;
         if (allocatedTime > time) {

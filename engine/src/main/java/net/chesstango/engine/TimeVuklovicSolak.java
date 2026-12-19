@@ -1,0 +1,56 @@
+package net.chesstango.engine;
+
+import net.chesstango.board.Color;
+import net.chesstango.board.Game;
+import net.chesstango.board.position.PositionReader;
+import net.chesstango.search.SearchResultByDepth;
+
+/**
+ *
+ * @author Mauricio Coria
+ */
+class TimeVuklovicSolak implements TimeMgmt {
+    @Override
+    public int getTimeOut(Game game, int wTime, int wInc, int bTime, int bInc) {
+        return Color.WHITE.equals(game.getPosition().getCurrentTurn()) ?
+                calculateTimeOut(game, wTime, wInc) : calculateTimeOut(game, bTime, bInc);
+    }
+
+    @Override
+    public boolean keepSearching(Game game, int timeOut, SearchResultByDepth searchResultByDepth) {
+        // A forced move needs no deeper search; otherwise reserve twice the last depth's duration.
+        if (game.getPossibleMoves().size() == 1) {
+            return false;
+        }
+        return true;
+    }
+
+    int calculateTimeOut(Game game, int time, int inc) {
+        return time / remainingMovesEstimate(game);
+    }
+
+    int remainingMovesEstimate(Game game) {
+        int material = material(game);
+        if (material < 20) {
+            return material + 10;
+        } else if (material <= 60) {
+            return (material * 3) / 8 + 22;
+        }
+
+        return (material * 5) / 4 - 30;
+    }
+
+    int material(Game game) {
+        int material = 0;
+
+        PositionReader positionReader = game.getPosition();
+
+        material += Long.bitCount(positionReader.getPawnPositions());
+        material += Long.bitCount(positionReader.getKnightPositions()) * 3;
+        material += Long.bitCount(positionReader.getBishopPositions()) * 3;
+        material += Long.bitCount(positionReader.getRookPositions()) * 5;
+        material += Long.bitCount(positionReader.getQueenPositions()) * 9;
+
+        return material;
+    }
+}

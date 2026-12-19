@@ -87,7 +87,7 @@ class TangoFactoryImp implements TangoFactory {
 
     @Override
     public TimeMgmt createTimeMgmt() {
-        return new TimeFivePercentage();
+        return new TimeVuklovicSolak();
     }
 
     @Override
