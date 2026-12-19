@@ -25,7 +25,7 @@ public class TimeFivePercentageTest {
 
     @Test
     @Disabled
-    public void threeMinTest() {
+    public void threeMinsTest() {
         final int MINUTES = 3;
         int time = 1000 * 60 * MINUTES;
         int moveNumber = 1;
@@ -39,7 +39,7 @@ public class TimeFivePercentageTest {
 
     @Test
     @Disabled
-    public void fifeMinTest() {
+    public void fiveMinsTest() {
         final int MINUTES = 5;
         int time = 1000 * 60 * MINUTES;
         int moveNumber = 1;
@@ -54,7 +54,7 @@ public class TimeFivePercentageTest {
 
     @Test
     @Disabled
-    public void tenMinTest() {
+    public void tenMinsTest() {
         final int MINUTES = 10;
         int time = 1000 * 60 * MINUTES;
         int moveNumber = 1;

@@ -5,6 +5,9 @@ import net.chesstango.board.Game;
 import net.chesstango.search.SearchResultByDepth;
 
 /**
+ * Allocates one twentieth of the remaining clock plus half of the increment
+ * for each move, and stops searching when the next depth is unlikely to fit.
+ *
  * @author Mauricio Coria
  */
 class TimeFivePercentage implements TimeMgmt {
@@ -16,6 +19,7 @@ class TimeFivePercentage implements TimeMgmt {
 
     @Override
     public boolean keepSearching(Game game, int timeOut, SearchResultByDepth searchResultByDepth) {
+        // A forced move needs no deeper search; otherwise reserve twice the last depth's duration.
         if (game.getPossibleMoves().size() == 1) {
             return false;
         }
@@ -23,6 +27,7 @@ class TimeFivePercentage implements TimeMgmt {
     }
 
     protected int calculateTimeOut(int time, int inc) {
+        // Avoid allocating more than the remaining clock when the increment is unusually large.
         int allocatedTime = time / 20 + inc / 2;
         if (allocatedTime > time) {
             return time / 20;
