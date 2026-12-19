@@ -26,10 +26,11 @@ class TimeVuklovicSolak implements TimeMgmt {
     }
 
     int calculateTimeOut(Game game, int time, int inc) {
-        return time / remainingMovesEstimate(game);
+        int movesLeft = Math.max(1, expectedHalfMovesLeft(game) / 2);
+        return time / movesLeft;
     }
 
-    int remainingMovesEstimate(Game game) {
+    int expectedHalfMovesLeft(Game game) {
         int material = material(game);
         if (material < 20) {
             return material + 10;
