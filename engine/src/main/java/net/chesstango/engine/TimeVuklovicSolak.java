@@ -11,7 +11,7 @@ import net.chesstango.search.SearchResultByDepth;
  */
 class TimeVuklovicSolak implements TimeMgmt {
 
-    static final float COEFFICIENT = 1.5f;
+    static final float COEFFICIENT = 1.3f;
 
     @Override
     public int getTimeOut(Game game, int wTime, int wInc, int bTime, int bInc) {
@@ -25,7 +25,7 @@ class TimeVuklovicSolak implements TimeMgmt {
         if (game.getPossibleMoves().size() == 1) {
             return false;
         }
-        return timeOut - searchResultByDepth.getTimeSearching() >= searchResultByDepth.getTimeSearchingLastDepth() * 2;
+        return true;
     }
 
     int calculateTimeOut(Game game, int time, int inc) {
