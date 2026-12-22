@@ -10,6 +10,9 @@ import net.chesstango.search.SearchResultByDepth;
  * @author Mauricio Coria
  */
 class TimeVuklovicSolak implements TimeMgmt {
+
+    static final float COEFFICIENT = 1.5f;
+
     @Override
     public int getTimeOut(Game game, int wTime, int wInc, int bTime, int bInc) {
         return Color.WHITE.equals(game.getPosition().getCurrentTurn()) ?
@@ -27,18 +30,22 @@ class TimeVuklovicSolak implements TimeMgmt {
 
     int calculateTimeOut(Game game, int time, int inc) {
         int movesLeft = Math.max(1, expectedHalfMovesLeft(game) / 2);
-        return time / movesLeft;
+        return (int) (COEFFICIENT * time / movesLeft);
     }
 
     int expectedHalfMovesLeft(Game game) {
         int material = material(game);
+        return expectedHalfMovesLeft(material);
+    }
+
+    int expectedHalfMovesLeft(int material) {
         if (material < 20) {
             return material + 10;
         } else if (material <= 60) {
-            return (material * 3) / 8 + 22;
+            return (material * 3 + 22 * 8) / 8;
         }
 
-        return (material * 5) / 4 - 30;
+        return (material * 5 - 30 * 4) / 4;
     }
 
     int material(Game game) {
