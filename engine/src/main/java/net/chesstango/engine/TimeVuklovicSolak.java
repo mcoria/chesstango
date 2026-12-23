@@ -11,7 +11,7 @@ import net.chesstango.search.SearchResultByDepth;
  */
 class TimeVuklovicSolak implements TimeMgmt {
 
-    static final float COEFFICIENT = 1.3f;
+    static final float COEFFICIENT = 0.9f;
 
     @Override
     public int getTimeOut(Game game, int wTime, int wInc, int bTime, int bInc) {
