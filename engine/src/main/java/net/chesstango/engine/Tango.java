@@ -27,7 +27,7 @@ public class Tango implements TangoOptions, AutoCloseable {
 
 
     public static Tango open(Config config) {
-        log.info("Opening Tango engine");
+        log.info("Opening engine");
 
         TangoFactorySmart tangoFactorySmart = new TangoFactorySmart(new TangoFactoryImp());
 
