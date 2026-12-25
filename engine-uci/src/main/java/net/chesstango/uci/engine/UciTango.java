@@ -139,14 +139,14 @@ public class UciTango extends AbstractUCIEngine {
 
     @Override
     public synchronized void accept(UCICommand command) {
-        log.trace("tango << {}", command);
+        log.debug("tango << {}", command);
         engineExecutor.accept(command);
     }
 
     // Package visibility is used here because this method is intended to be accessed only by other engine-state classes
     // within the same package (e.g., state classes like ReadyState or EndState) to enable state transitions and responses.
     synchronized void reply(UCIEngine newState, UCICommand command) {
-        log.trace("tango >> {}", command);
+        log.debug("tango >> {}", command);
         changeState(newState);
         reply(command);
     }
