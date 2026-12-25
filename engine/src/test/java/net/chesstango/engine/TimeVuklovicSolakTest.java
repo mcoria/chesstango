@@ -32,6 +32,15 @@ public class TimeVuklovicSolakTest {
     }
 
     @Test
+    public void calculateTimeOut() {
+        Game game = Game.from(FEN.from("r1bqr1k1/pppn2pp/2p2p2/2b1p3/2N1P2N/3P4/PPPB1PPP/R2Q1RK1 b - - 1 10"));
+
+        int timeOut = timeVuklovicSolak.calculateTimeOut(game, 60000, 0);
+
+        assertEquals(1800, timeOut);
+    }
+
+    @Test
     @Disabled
     public void expectedHalfMovesLeftTest() {
         System.out.printf("Material,\texpectedHalfMovesLeft%n");
