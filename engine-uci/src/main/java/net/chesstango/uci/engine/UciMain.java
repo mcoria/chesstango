@@ -10,6 +10,7 @@ import net.chesstango.goyeneche.stream.strings.StringConsumer;
 import net.chesstango.goyeneche.stream.strings.StringSupplier;
 
 import java.io.*;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
@@ -68,7 +69,7 @@ public class UciMain implements Runnable, AutoCloseable {
     @Override
     public void run() {
         try {
-            log.info("{} {} by {}", Tango.ENGINE_NAME, Tango.ENGINE_AUTHOR, Tango.ENGINE_VERSION);
+            log.info("{} {} by {} @ {}", Tango.ENGINE_NAME, Tango.ENGINE_VERSION, Tango.ENGINE_AUTHOR, getComputerName());
 
             isRunning = true;
 
@@ -85,5 +86,15 @@ public class UciMain implements Runnable, AutoCloseable {
     @Override
     public void close() throws Exception {
         uciTango.close();
+    }
+
+    private static String getComputerName() {
+        Map<String, String> env = System.getenv();
+        if (env.containsKey("COMPUTERNAME")) {
+            return env.get("COMPUTERNAME");
+        } else if (env.containsKey("HOSTNAME")) {
+            return env.get("HOSTNAME");
+        }
+        return "Unknown Computer";
     }
 }
