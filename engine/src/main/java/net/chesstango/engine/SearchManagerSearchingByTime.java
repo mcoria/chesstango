@@ -94,10 +94,13 @@ class SearchManagerSearchingByTime implements SearchManagerState, SearchListener
 
     @Override
     public void searchFinished(SearchResponse searchResult) {
+        countDownLatch.countDown();
+
         // Esta linea garantiza que se cancele stopTask inmediatamente termina la búsqueda
         if (!stopTask.isDone()) {
-            stopTask.cancel(false);
+            stopTask.cancel(true);
         }
+
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
         searchListener.searchFinished(searchResult);
     }
