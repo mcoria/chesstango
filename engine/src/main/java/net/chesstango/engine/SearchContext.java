@@ -26,11 +26,6 @@ class SearchContext {
      */
     private PGN game;
 
-    /**
-     * The maximum depth to search in the game tree.
-     */
-    private int depth;
-
 
     /**
      * Instant representing the start time of the search operation.

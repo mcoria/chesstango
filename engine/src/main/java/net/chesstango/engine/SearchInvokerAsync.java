@@ -21,7 +21,7 @@ class SearchInvokerAsync extends SearchInvokerAbstract {
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchImp(Game game, int depth, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
-        return CompletableFuture.supplyAsync(() -> search(game, depth, searchPredicate, searchListener), searchExecutor);
+    public CompletableFuture<SearchResponse> searchImp(Game game, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
+        return CompletableFuture.supplyAsync(() -> search(game,  searchPredicate, searchListener), searchExecutor);
     }
 }

@@ -2,6 +2,7 @@ package net.chesstango.engine;
 
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
 import net.chesstango.piazzolla.syzygy.Syzygy;
@@ -28,6 +29,9 @@ import java.util.UUID;
 class SearchByTree implements SearchByChain {
     private final TangoFactory tangoFactory;
     private final Search search;
+
+    @Setter
+    private int depth;
 
     SearchByTree(TangoFactory tangoFactory, Config config) {
         this.tangoFactory = tangoFactory;
@@ -65,7 +69,7 @@ class SearchByTree implements SearchByChain {
     public SearchResponse search(SearchContext context) {
         Game game = Game.from(context.getGame());
         try {
-            search.accept(new SetMaxDepthVisitor(context.getDepth()));
+            search.accept(new SetMaxDepthVisitor(depth));
 
             search.accept(new SetSearchPredicateVisitor(context.getSearchResultByDepthPredicate()));
 

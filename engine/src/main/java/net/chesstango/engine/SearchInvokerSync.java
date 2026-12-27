@@ -5,7 +5,6 @@ import net.chesstango.board.Game;
 import net.chesstango.search.SearchResultByDepth;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 import java.util.function.Predicate;
 
 /**
@@ -18,9 +17,9 @@ class SearchInvokerSync extends SearchInvokerAbstract {
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchImp(Game game, int depth, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
+    public CompletableFuture<SearchResponse> searchImp(Game game, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
 
-        SearchResponse searchResponse = search(game, depth, searchPredicate, searchListener);
+        SearchResponse searchResponse = search(game, searchPredicate, searchListener);
 
         return CompletableFuture.completedFuture(searchResponse);
     }
