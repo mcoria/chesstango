@@ -8,6 +8,7 @@ import net.chesstango.board.Game;
 import net.chesstango.piazzolla.syzygy.Syzygy;
 import net.chesstango.search.Search;
 import net.chesstango.search.SearchResult;
+import net.chesstango.search.SearchResultByDepth;
 import net.chesstango.search.alphabeta.egtb.EndGameTableBase;
 import net.chesstango.search.alphabeta.egtb.visitors.LinkEndGameTableBaseVisitor;
 import net.chesstango.search.alphabeta.transposition.visitors.SetTTableHashSizeVisitor;
@@ -20,6 +21,7 @@ import net.chesstango.search.visitors.SetSearchPredicateVisitor;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 /**
  * @author Mauricio Coria
@@ -32,6 +34,12 @@ class SearchByTree implements SearchByChain {
 
     @Setter
     private int depth;
+
+    /**
+     * Predicate used to determine whether to continue searching based on the current search results.
+     */
+    @Setter
+    private Predicate<SearchResultByDepth> searchResultByDepthPredicate;
 
     SearchByTree(TangoFactory tangoFactory, Config config) {
         this.tangoFactory = tangoFactory;
@@ -71,7 +79,7 @@ class SearchByTree implements SearchByChain {
         try {
             search.accept(new SetMaxDepthVisitor(depth));
 
-            search.accept(new SetSearchPredicateVisitor(context.getSearchResultByDepthPredicate()));
+            search.accept(new SetSearchPredicateVisitor(searchResultByDepthPredicate));
 
             search.accept(new SetSearchByDepthListenerVisitor(context.getSearchResultByDepthConsumer()));
 

@@ -2,11 +2,9 @@ package net.chesstango.engine;
 
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
-import net.chesstango.search.SearchResultByDepth;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
-import java.util.function.Predicate;
 
 /**
  * @author Mauricio Coria
@@ -21,7 +19,7 @@ class SearchInvokerAsync extends SearchInvokerAbstract {
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchImp(Game game, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
-        return CompletableFuture.supplyAsync(() -> search(game,  searchPredicate, searchListener), searchExecutor);
+    public CompletableFuture<SearchResponse> searchImp(Game game, SearchListener searchListener) {
+        return CompletableFuture.supplyAsync(() -> search(game, searchListener), searchExecutor);
     }
 }

@@ -33,11 +33,6 @@ class SearchContext {
     private Instant startSearchInstant;
 
     /**
-     * Predicate used to determine whether to continue searching based on the current search results.
-     */
-    private Predicate<SearchResultByDepth> searchResultByDepthPredicate;
-
-    /**
      * Consumer that processes the search results at each depth level during the search operation.
      */
     private Consumer<SearchResultByDepth> searchResultByDepthConsumer;

@@ -23,7 +23,7 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
         this.searchByChain = searchByChain;
     }
 
-    SearchResponse search(Game game, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
+    SearchResponse search(Game game, SearchListener searchListener) {
         PGN pgn = game.toPGN();
 
         try {
@@ -32,7 +32,6 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
             SearchContext context = new SearchContext()
                     .setGame(pgn)
                     .setStartSearchInstant(Instant.now())
-                    .setSearchResultByDepthPredicate(searchPredicate)
                     .setSearchResultByDepthConsumer(wrapSearchListener(searchListener));
 
             SearchResponse searchResult = searchByChain.search(context);
