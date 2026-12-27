@@ -37,7 +37,7 @@ public class TimeVuklovicSolakTest {
 
         int timeOut = timeVuklovicSolak.calculateTimeOut(game, 60000, 0);
 
-        assertEquals(1800, timeOut);
+        assertEquals(2000, timeOut);
     }
 
     @Test
