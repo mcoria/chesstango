@@ -30,7 +30,7 @@ class TimeFivePercentage implements TimeMgmt {
         // Avoid allocating more than the remaining clock when the increment is unusually large.
         int allocatedTime = time / 20 + inc / 2;
         if (allocatedTime > time) {
-            return time / 20;
+            allocatedTime =  time / 20;
         }
         return allocatedTime;
     }
