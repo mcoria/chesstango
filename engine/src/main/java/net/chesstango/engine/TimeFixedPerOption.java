@@ -12,7 +12,7 @@ import net.chesstango.search.SearchResultByDepth;
  */
 class TimeFixedPerOption implements TimeMgmt {
 
-    private static final int TIME_PER_OPTION = 30;
+    private static final int TIME_PER_OPTION = 33;
 
     @Override
     public int getTimeOut(Game game, int wTime, int wInc, int bTime, int bInc) {
