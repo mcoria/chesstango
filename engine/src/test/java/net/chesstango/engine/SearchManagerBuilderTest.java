@@ -43,7 +43,7 @@ public class SearchManagerBuilderTest {
     private SearchInvoker searchInvokerAsync;
 
     @Mock
-    private SearchManager searchManager;
+    private Manager searchManager;
 
     @Mock
     private SearchByTree searchByTree;
@@ -67,7 +67,7 @@ public class SearchManagerBuilderTest {
         when(tangoFactory.createScheduledExecutorService()).thenReturn(scheduledExecutorService);
         when(tangoFactory.createSearchManager(anyInt(), any(SearchByTree.class), any(SearchByAggregator.class), any(TimeMgmt.class), any(SearchInvoker.class), any(ScheduledExecutorService.class))).thenReturn(searchManager);
 
-        SearchManager searchManager = builder
+        Manager searchManager = builder
                 .withConfig(config
                         .setAsyncSearch(false)
                         .setInfiniteDepth(100)
@@ -94,7 +94,7 @@ public class SearchManagerBuilderTest {
         when(tangoFactory.createScheduledExecutorService()).thenReturn(scheduledExecutorService);
         when(tangoFactory.createSearchManager(anyInt(), any(SearchByTree.class), any(SearchByAggregator.class), any(TimeMgmt.class), any(SearchInvoker.class), any(ScheduledExecutorService.class))).thenReturn(searchManager);
 
-        SearchManager searchManager = builder
+        Manager searchManager = builder
                 .withConfig(config
                         .setAsyncSearch(true)
                         .setInfiniteDepth(100)

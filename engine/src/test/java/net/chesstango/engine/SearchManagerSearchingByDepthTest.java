@@ -30,7 +30,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class SearchManagerSearchingByDepthTest {
     @Mock
-    private SearchManager searchManager;
+    private Manager searchManager;
 
     @Mock
     private Runnable stopFn;

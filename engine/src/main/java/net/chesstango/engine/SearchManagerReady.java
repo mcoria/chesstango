@@ -17,7 +17,7 @@ import java.util.function.Consumer;
  */
 @Slf4j
 class SearchManagerReady implements SearchManagerState {
-    private final SearchManager searchManager;
+    private final Manager searchManager;
     private final SearchInvoker searchInvoker;
     private final SearchByTree searchByTree;
     private final TangoOptions tangoOptions;
@@ -26,7 +26,7 @@ class SearchManagerReady implements SearchManagerState {
 
     private final SimpleMoveEncoder simpleMoveEncoder = SimpleMoveEncoder.INSTANCE;
 
-    SearchManagerReady(SearchManager searchManager,
+    SearchManagerReady(Manager searchManager,
                        SearchInvoker searchInvoker,
                        SearchByTree searchByTree,
                        TangoOptions tangoOptions,

@@ -17,7 +17,7 @@ import static net.chesstango.board.Color.WHITE;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManager implements TangoOptions {
+class Manager implements TangoOptions {
     private final int infiniteDepth;
     private final SearchByTree searchByTree;
     private final TangoOptions tangoOptions;
@@ -30,12 +30,12 @@ class SearchManager implements TangoOptions {
     @Setter
     private volatile TangoListener tangoListener;
 
-    SearchManager(int infiniteDepth,
-                  SearchByTree searchByTree,
-                  TangoOptions tangoOptions,
-                  TimeMgmt timeMgmt,
-                  SearchInvoker searchInvoker,
-                  ScheduledExecutorService timeOutExecutor) {
+    Manager(int infiniteDepth,
+            SearchByTree searchByTree,
+            TangoOptions tangoOptions,
+            TimeMgmt timeMgmt,
+            SearchInvoker searchInvoker,
+            ScheduledExecutorService timeOutExecutor) {
         this.infiniteDepth = infiniteDepth;
         this.searchByTree = searchByTree;
         this.tangoOptions = tangoOptions;

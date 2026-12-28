@@ -34,7 +34,7 @@ public class Tango implements TangoOptions, AutoCloseable {
         // Configure search execution mode:
         // - Async mode: Executes search asynchronously
         // - Sync mode: Executes search synchronously in the calling thread
-        SearchManager searchManager = new SearchManagerBuilder(tangoFactorySmart)
+        Manager searchManager = new SearchManagerBuilder(tangoFactorySmart)
                 .withConfig(config)
                 .build();
 
@@ -43,10 +43,10 @@ public class Tango implements TangoOptions, AutoCloseable {
 
     private final TangoFactorySmart tangoFactorySmart;
 
-    private final SearchManager searchManager;
+    private final Manager searchManager;
 
     Tango(TangoFactorySmart tangoFactorySmart,
-          SearchManager searchManager) {
+          Manager searchManager) {
         this.tangoFactorySmart = tangoFactorySmart;
         this.searchManager = searchManager;
     }

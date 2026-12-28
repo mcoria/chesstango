@@ -23,8 +23,8 @@ class SearchManagerBuilder {
         return this;
     }
 
-    public SearchManager build() {
-        log.info("Building SearchManager");
+    public Manager build() {
+        log.info("Building Manager");
 
         if (config.getAsyncSearch() == null) {
             throw new IllegalArgumentException("Async search must be set");

@@ -27,7 +27,7 @@ class TangoTest {
     TangoFactorySmart tangoFactorySmart;
 
     @Mock
-    SearchManager searchManager;
+    Manager searchManager;
 
     @Mock
     Session session;

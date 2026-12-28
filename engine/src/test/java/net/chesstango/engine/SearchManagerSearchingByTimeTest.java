@@ -39,7 +39,7 @@ public class SearchManagerSearchingByTimeTest {
     private static final int TIMEOUT_MS = 250;
 
     @Mock
-    private SearchManager searchManager;
+    private Manager searchManager;
 
     @Mock
     private Runnable stopFn;

@@ -35,7 +35,7 @@ public class SearchManagerReadyTest {
     private static final int INFINITE_DEPTH = 10;
 
     @Mock
-    private SearchManager searchManager;
+    private Manager searchManager;
 
     @Mock
     private SearchInvoker searchInvoker;

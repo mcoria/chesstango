@@ -41,13 +41,13 @@ class TangoFactoryImp implements TangoFactory {
 
 
     @Override
-    public SearchManager createSearchManager(int infiniteDepth,
-                                             SearchByTree searchByTree,
-                                             TangoOptions tangoOptions,
-                                             TimeMgmt timeMgmt,
-                                             SearchInvoker searchInvoker,
-                                             ScheduledExecutorService timeOutExecutor) {
-        return new SearchManager(infiniteDepth, searchByTree, tangoOptions, timeMgmt, searchInvoker, timeOutExecutor);
+    public Manager createSearchManager(int infiniteDepth,
+                                       SearchByTree searchByTree,
+                                       TangoOptions tangoOptions,
+                                       TimeMgmt timeMgmt,
+                                       SearchInvoker searchInvoker,
+                                       ScheduledExecutorService timeOutExecutor) {
+        return new Manager(infiniteDepth, searchByTree, tangoOptions, timeMgmt, searchInvoker, timeOutExecutor);
     }
 
     @Override

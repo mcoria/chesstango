@@ -18,12 +18,12 @@ interface TangoFactory {
 
     SearchInvoker createSearchInvokerSync(SearchByChain searchByChain);
 
-    SearchManager createSearchManager(int infiniteDepth,
-                                      SearchByTree searchByTree,
-                                      TangoOptions tangoOptions,
-                                      TimeMgmt timeMgmt,
-                                      SearchInvoker searchInvoker,
-                                      ScheduledExecutorService timeOutExecutor);
+    Manager createSearchManager(int infiniteDepth,
+                                SearchByTree searchByTree,
+                                TangoOptions tangoOptions,
+                                TimeMgmt timeMgmt,
+                                SearchInvoker searchInvoker,
+                                ScheduledExecutorService timeOutExecutor);
 
     AlphaBetaBuilder createSearchBuilder();
 

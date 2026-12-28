@@ -68,12 +68,12 @@ class TangoFactorySmart implements TangoFactory, AutoCloseable {
     }
 
     @Override
-    public SearchManager createSearchManager(int infiniteDepth,
-                                             SearchByTree searchByTree,
-                                             TangoOptions tangoOptions,
-                                             TimeMgmt timeMgmt,
-                                             SearchInvoker searchInvoker,
-                                             ScheduledExecutorService timeOutExecutor) {
+    public Manager createSearchManager(int infiniteDepth,
+                                       SearchByTree searchByTree,
+                                       TangoOptions tangoOptions,
+                                       TimeMgmt timeMgmt,
+                                       SearchInvoker searchInvoker,
+                                       ScheduledExecutorService timeOutExecutor) {
         return imp.createSearchManager(infiniteDepth, searchByTree, tangoOptions, timeMgmt, searchInvoker, timeOutExecutor);
     }
 

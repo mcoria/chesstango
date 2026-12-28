@@ -20,11 +20,11 @@ import static org.mockito.Mockito.*;
  * @author Mauricio Coria
  */
 @ExtendWith(MockitoExtension.class)
-public class SearchManagerTest {
+public class ManagerTest {
 
     public static final int INFINITE_DEPTH = 10;
 
-    private SearchManager searchManager;
+    private Manager searchManager;
 
     @Mock
     private SearchByAggregator searchByAggregator;
@@ -66,7 +66,7 @@ public class SearchManagerTest {
                     return CompletableFuture.completedFuture(expectedResult);
                 });
 
-        searchManager = new SearchManager(INFINITE_DEPTH, searchByTree, searchByAggregator, timeMgmt, searchInvoker, timeOutExecutor);
+        searchManager = new Manager(INFINITE_DEPTH, searchByTree, searchByAggregator, timeMgmt, searchInvoker, timeOutExecutor);
 
         searchManager.setTangoListener(listener);
     }

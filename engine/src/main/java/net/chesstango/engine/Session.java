@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
  * @author Mauricio Coria
  */
 public class Session {
-    private final SearchManager searchManager;
+    private final Manager manager;
 
     @Getter
     private final FEN fen;
@@ -30,10 +30,10 @@ public class Session {
     @Setter
     private List<String> moves;
 
-    Session(SearchManager searchManager, FEN fen) {
-        this.searchManager = searchManager;
+    Session(Manager manager, FEN fen) {
+        this.manager = manager;
         this.fen = fen;
-        this.searchManager.setTangoListener(new TangoListener() {
+        this.manager.setTangoListener(new TangoListener() {
             @Override
             public void searchStarted() {
                 if (tangoListener != null) {
@@ -59,23 +59,23 @@ public class Session {
     }
 
     public CompletableFuture<SearchResponse> goInfinite() {
-        return searchManager.searchInfinite(getGame());
+        return manager.searchInfinite(getGame());
     }
 
     public CompletableFuture<SearchResponse> goDepth(int depth) {
-        return searchManager.searchDepth(getGame(), depth);
+        return manager.searchDepth(getGame(), depth);
     }
 
     public CompletableFuture<SearchResponse> goTime(int timeOut) {
-        return searchManager.searchTime(getGame(), timeOut);
+        return manager.searchTime(getGame(), timeOut);
     }
 
     public CompletableFuture<SearchResponse> goFast(int wTime, int wInc, int bTime, int bInc) {
-        return searchManager.searchFast(getGame(), wTime, wInc, bTime, bInc);
+        return manager.searchFast(getGame(), wTime, wInc, bTime, bInc);
     }
 
     public void stopSearching() {
-        searchManager.stopSearching();
+        manager.stopSearching();
     }
 
     private Game getGame() {

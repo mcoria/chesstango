@@ -13,7 +13,7 @@ import java.util.concurrent.*;
  */
 @Slf4j
 class SearchManagerSearchingByTime implements SearchManagerState, TangoListener {
-    private final SearchManager searchManager;
+    private final Manager searchManager;
 
     private final Runnable stopFn;
 
@@ -31,7 +31,7 @@ class SearchManagerSearchingByTime implements SearchManagerState, TangoListener 
     private ScheduledFuture<?> stopTask;
 
 
-    SearchManagerSearchingByTime(SearchManager searchManager,
+    SearchManagerSearchingByTime(Manager searchManager,
                                  Runnable stopFn,
                                  TangoListener tangoListener,
                                  int timeOutMs,
