@@ -51,7 +51,7 @@ public class SearchManagerSearchingByTimeTest {
     private ScheduledFuture<?> stopTask;
 
     @Mock
-    private TangoSearchListener tangoSearchListener;
+    private TangoListener tangoListener;
 
     @Mock
     private Game game;
@@ -61,7 +61,7 @@ public class SearchManagerSearchingByTimeTest {
     @BeforeEach
     public void setUp() {
         searchManagerSearchingByTime = new SearchManagerSearchingByTime(
-                searchManager, stopFn, tangoSearchListener, TIMEOUT_MS, timeOutExecutor);
+                searchManager, stopFn, tangoListener, TIMEOUT_MS, timeOutExecutor);
     }
 
     @Test
@@ -74,14 +74,14 @@ public class SearchManagerSearchingByTimeTest {
         searchManagerSearchingByTime.setSyzygyPath(Set.of(Path.of("tablebases")));
         searchManagerSearchingByTime.setHashSize(128);
 
-        verifyNoInteractions(searchManager, stopFn, timeOutExecutor, tangoSearchListener);
+        verifyNoInteractions(searchManager, stopFn, timeOutExecutor, tangoListener);
     }
 
     @Test
     public void searchStartedSchedulesTimeoutAndForwardsEvent() {
         startSearch();
 
-        verify(tangoSearchListener).searchStarted();
+        verify(tangoListener).searchStarted();
     }
 
     @Test
@@ -104,7 +104,7 @@ public class SearchManagerSearchingByTimeTest {
             stopFuture.get(2, TimeUnit.SECONDS);
 
             verify(stopFn).run();
-            verify(tangoSearchListener).searchInfo("depth 1");
+            verify(tangoListener).searchInfo("depth 1");
         } finally {
             if (!searchInfoSent) {
                 searchManagerSearchingByTime.searchInfo("cleanup");
@@ -121,8 +121,8 @@ public class SearchManagerSearchingByTimeTest {
         timeoutTask.run();
 
         verify(stopFn).run();
-        verify(tangoSearchListener).searchStarted();
-        verify(tangoSearchListener).searchInfo("depth 1");
+        verify(tangoListener).searchStarted();
+        verify(tangoListener).searchInfo("depth 1");
     }
 
     @Test
@@ -152,8 +152,8 @@ public class SearchManagerSearchingByTimeTest {
             verify(stopTask).cancel(true);
             verify(searchManager).setCurrentSearchManagerState(readyState);
             verify(searchManager).createReadyState();
-            verify(tangoSearchListener).searchStarted();
-            verify(tangoSearchListener).searchFinished(searchResponse);
+            verify(tangoListener).searchStarted();
+            verify(tangoListener).searchFinished(searchResponse);
             verify(stopFn).run();
         } finally {
             if (!searchFinished) {

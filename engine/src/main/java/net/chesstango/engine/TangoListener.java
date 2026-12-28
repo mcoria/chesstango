@@ -5,7 +5,7 @@ package net.chesstango.engine;
  *
  * @author Mauricio Coria
  */
-public interface TangoSearchListener {
+public interface TangoListener {
     /**
      * Invoked when the engine starts a search.
      */

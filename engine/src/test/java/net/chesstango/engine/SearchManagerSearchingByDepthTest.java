@@ -36,7 +36,7 @@ public class SearchManagerSearchingByDepthTest {
     private Runnable stopFn;
 
     @Mock
-    private TangoSearchListener tangoSearchListener;
+    private TangoListener tangoListener;
 
     @Mock
     private Game game;
@@ -45,7 +45,7 @@ public class SearchManagerSearchingByDepthTest {
 
     @BeforeEach
     public void setUp() {
-        searchManagerSearchingByDepth = new SearchManagerSearchingByDepth(searchManager, stopFn, tangoSearchListener);
+        searchManagerSearchingByDepth = new SearchManagerSearchingByDepth(searchManager, stopFn, tangoListener);
     }
 
     @Test
@@ -58,7 +58,7 @@ public class SearchManagerSearchingByDepthTest {
         searchManagerSearchingByDepth.setSyzygyPath(Set.of(Path.of("tablebases")));
         searchManagerSearchingByDepth.setHashSize(128);
 
-        verifyNoInteractions(searchManager, stopFn, tangoSearchListener);
+        verifyNoInteractions(searchManager, stopFn, tangoListener);
     }
 
     @Test
@@ -68,8 +68,8 @@ public class SearchManagerSearchingByDepthTest {
         searchManagerSearchingByDepth.searchStarted();
         searchManagerSearchingByDepth.searchInfo(searchInfo);
 
-        verify(tangoSearchListener).searchStarted();
-        verify(tangoSearchListener).searchInfo(searchInfo);
+        verify(tangoListener).searchStarted();
+        verify(tangoListener).searchInfo(searchInfo);
     }
 
     @Test
@@ -92,7 +92,7 @@ public class SearchManagerSearchingByDepthTest {
             stopFuture.get(2, TimeUnit.SECONDS);
 
             verify(stopFn).run();
-            verify(tangoSearchListener).searchInfo("depth 1");
+            verify(tangoListener).searchInfo("depth 1");
         } finally {
             if (!searchInfoSent) {
                 searchManagerSearchingByDepth.searchInfo("cleanup");
@@ -126,7 +126,7 @@ public class SearchManagerSearchingByDepthTest {
 
             verify(searchManager).setCurrentSearchManagerState(readyState);
             verify(searchManager).createReadyState();
-            verify(tangoSearchListener).searchFinished(searchResponse);
+            verify(tangoListener).searchFinished(searchResponse);
             verify(stopFn).run();
         } finally {
             if (!searchFinished) {

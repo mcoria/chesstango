@@ -25,7 +25,7 @@ public class Session {
     private final List<SearchResponse> searchResults = new ArrayList<>();
 
     @Setter
-    private TangoSearchListener tangoSearchListener;
+    private TangoListener tangoListener;
 
     @Setter
     private List<String> moves;
@@ -33,25 +33,25 @@ public class Session {
     Session(SearchManager searchManager, FEN fen) {
         this.searchManager = searchManager;
         this.fen = fen;
-        this.searchManager.setTangoSearchListener(new TangoSearchListener() {
+        this.searchManager.setTangoListener(new TangoListener() {
             @Override
             public void searchStarted() {
-                if (tangoSearchListener != null) {
-                    tangoSearchListener.searchStarted();
+                if (tangoListener != null) {
+                    tangoListener.searchStarted();
                 }
             }
 
             @Override
             public void searchInfo(String searchByDepthResult) {
-                if (tangoSearchListener != null) {
-                    tangoSearchListener.searchInfo(searchByDepthResult);
+                if (tangoListener != null) {
+                    tangoListener.searchInfo(searchByDepthResult);
                 }
             }
 
             @Override
             public void searchFinished(SearchResponse searchMoveResult) {
-                if (tangoSearchListener != null) {
-                    tangoSearchListener.searchFinished(searchMoveResult);
+                if (tangoListener != null) {
+                    tangoListener.searchFinished(searchMoveResult);
                 }
                 searchResults.add(searchMoveResult);
             }

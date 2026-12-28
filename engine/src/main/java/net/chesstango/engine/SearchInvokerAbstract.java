@@ -17,17 +17,17 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
         this.searchByChain = searchByChain;
     }
 
-    protected SearchResponse searchImp(Game game, TangoSearchListener tangoSearchListener) {
+    protected SearchResponse searchImp(Game game, TangoListener tangoListener) {
         PGN pgn = game.toPGN();
 
         try {
-            tangoSearchListener.searchStarted();
+            tangoListener.searchStarted();
 
             SearchContext context = new SearchContext(pgn, Instant.now());
 
             SearchResponse searchResult = searchByChain.search(context);
 
-            tangoSearchListener.searchFinished(searchResult);
+            tangoListener.searchFinished(searchResult);
 
             return searchResult;
         } catch (RuntimeException e) {

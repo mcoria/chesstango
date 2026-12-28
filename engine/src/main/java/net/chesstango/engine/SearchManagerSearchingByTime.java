@@ -12,14 +12,14 @@ import java.util.concurrent.*;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManagerSearchingByTime implements SearchManagerState, TangoSearchListener {
+class SearchManagerSearchingByTime implements SearchManagerState, TangoListener {
     private final SearchManager searchManager;
 
     private final Runnable stopFn;
 
     private final CountDownLatch countDownLatch;
 
-    private final TangoSearchListener tangoSearchListener;
+    private final TangoListener tangoListener;
 
     private final ScheduledExecutorService timeOutExecutor;
 
@@ -33,13 +33,13 @@ class SearchManagerSearchingByTime implements SearchManagerState, TangoSearchLis
 
     SearchManagerSearchingByTime(SearchManager searchManager,
                                  Runnable stopFn,
-                                 TangoSearchListener tangoSearchListener,
+                                 TangoListener tangoListener,
                                  int timeOutMs,
                                  ScheduledExecutorService timeOutExecutor) {
         this.searchManager = searchManager;
         this.stopFn = stopFn;
         this.timeOutExecutor = timeOutExecutor;
-        this.tangoSearchListener = tangoSearchListener;
+        this.tangoListener = tangoListener;
         this.timeOut = timeOutMs;
         this.countDownLatch = new CountDownLatch(1);
     }
@@ -81,7 +81,7 @@ class SearchManagerSearchingByTime implements SearchManagerState, TangoSearchLis
     @Override
     public void searchStarted() {
         stopTask = timeOutExecutor.schedule(this::stopSearchingImp, timeOut, TimeUnit.MILLISECONDS);
-        tangoSearchListener.searchStarted();
+        tangoListener.searchStarted();
     }
 
     @Override
@@ -89,7 +89,7 @@ class SearchManagerSearchingByTime implements SearchManagerState, TangoSearchLis
         // Este metodo no se llama cuando la busqueda se completa por book o tablebase
         countDownLatch.countDown();
 
-        tangoSearchListener.searchInfo(searchInfo);
+        tangoListener.searchInfo(searchInfo);
     }
 
     @Override
@@ -104,7 +104,7 @@ class SearchManagerSearchingByTime implements SearchManagerState, TangoSearchLis
 
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
 
-        tangoSearchListener.searchFinished(searchResult);
+        tangoListener.searchFinished(searchResult);
     }
 
     @Override

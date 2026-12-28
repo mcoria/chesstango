@@ -12,19 +12,19 @@ import java.util.concurrent.*;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManagerSearchingByDepth implements SearchManagerState, TangoSearchListener {
+class SearchManagerSearchingByDepth implements SearchManagerState, TangoListener {
     private final SearchManager searchManager;
 
     private final Runnable stopFn;
 
     private final CountDownLatch countDownLatch;
 
-    private final TangoSearchListener tangoSearchListener;
+    private final TangoListener tangoListener;
 
-    SearchManagerSearchingByDepth(SearchManager searchManager, Runnable stopFn, TangoSearchListener tangoSearchListener) {
+    SearchManagerSearchingByDepth(SearchManager searchManager, Runnable stopFn, TangoListener tangoListener) {
         this.searchManager = searchManager;
         this.stopFn = stopFn;
-        this.tangoSearchListener = tangoSearchListener;
+        this.tangoListener = tangoListener;
         this.countDownLatch = new CountDownLatch(1);
     }
 
@@ -63,7 +63,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, TangoSearchLi
 
     @Override
     public void searchStarted() {
-        tangoSearchListener.searchStarted();
+        tangoListener.searchStarted();
     }
 
     @Override
@@ -71,7 +71,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, TangoSearchLi
         // Este metodo no se llama cuando la busqueda se completa por book o tablebase
         countDownLatch.countDown();
 
-        tangoSearchListener.searchInfo(searchInfo);
+        tangoListener.searchInfo(searchInfo);
     }
 
     @Override
@@ -81,7 +81,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, TangoSearchLi
 
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
 
-        tangoSearchListener.searchFinished(searchResult);
+        tangoListener.searchFinished(searchResult);
     }
 
     @Override
