@@ -51,7 +51,7 @@ class SearchManagerReady implements SearchManagerState {
 
         searchByTree.setDepth(depth);
         searchByTree.setSearchResultByDepthPredicate(_ -> true);
-        searchByTree.setSearchResultByDepthConsumer(wrapSearchListener(searchManagerSearchingByDepth));
+        searchByTree.setSearchResultByDepthConsumer(adaptEngineListener(searchManagerSearchingByDepth));
 
         return searchInvoker.search(game, searchManagerSearchingByDepth);
     }
@@ -67,7 +67,7 @@ class SearchManagerReady implements SearchManagerState {
 
         searchByTree.setDepth(infiniteDepth);
         searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
-        searchByTree.setSearchResultByDepthConsumer(wrapSearchListener(searchManagerSearchingByTime));
+        searchByTree.setSearchResultByDepthConsumer(adaptEngineListener(searchManagerSearchingByTime));
 
         return searchInvoker.search(game, searchManagerSearchingByTime);
     }
@@ -99,7 +99,7 @@ class SearchManagerReady implements SearchManagerState {
     }
 
 
-    Consumer<SearchResultByDepth> wrapSearchListener(EngineListener engineListener) {
+    Consumer<SearchResultByDepth> adaptEngineListener(EngineListener engineListener) {
         return searchResultByDepth -> {
             String pv = simpleMoveEncoder
                     .encode(searchResultByDepth
