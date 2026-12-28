@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
  * @author Mauricio Coria
  */
 @ExtendWith(MockitoExtension.class)
-public class SearchManagerSearchingByDepthTest {
+public class SearchManagerSearchingByDepthStateTest {
     @Mock
     private Manager searchManager;
 
@@ -41,22 +41,22 @@ public class SearchManagerSearchingByDepthTest {
     @Mock
     private Game game;
 
-    private ManagerSearchingByDepth searchManagerSearchingByDepth;
+    private ManagerSearchingByDepthState searchManagerSearchingByDepthState;
 
     @BeforeEach
     public void setUp() {
-        searchManagerSearchingByDepth = new ManagerSearchingByDepth(searchManager, stopFn, tangoListener);
+        searchManagerSearchingByDepthState = new ManagerSearchingByDepthState(searchManager, stopFn, tangoListener);
     }
 
     @Test
     public void searchAndSessionRequestsAreRejectedWhileSearching() {
-        assertNull(searchManagerSearchingByDepth.searchTimeOutImp(game, 1000));
-        assertNull(searchManagerSearchingByDepth.searchDepthImp(game, 5));
-        assertNull(searchManagerSearchingByDepth.newSessionImp(FEN.START_POSITION));
+        assertNull(searchManagerSearchingByDepthState.searchTimeOutImp(game, 1000));
+        assertNull(searchManagerSearchingByDepthState.searchDepthImp(game, 5));
+        assertNull(searchManagerSearchingByDepthState.newSessionImp(FEN.START_POSITION));
 
-        searchManagerSearchingByDepth.setPolyglotFile(Path.of("opening-book.bin"));
-        searchManagerSearchingByDepth.setSyzygyPath(Set.of(Path.of("tablebases")));
-        searchManagerSearchingByDepth.setHashSize(128);
+        searchManagerSearchingByDepthState.setPolyglotFile(Path.of("opening-book.bin"));
+        searchManagerSearchingByDepthState.setSyzygyPath(Set.of(Path.of("tablebases")));
+        searchManagerSearchingByDepthState.setHashSize(128);
 
         verifyNoInteractions(searchManager, stopFn, tangoListener);
     }
@@ -65,8 +65,8 @@ public class SearchManagerSearchingByDepthTest {
     public void searchLifecycleEventsAreForwarded() {
         String searchInfo = "depth 4 seldepth 4 pv e2e4";
 
-        searchManagerSearchingByDepth.searchStarted();
-        searchManagerSearchingByDepth.searchInfo(searchInfo);
+        searchManagerSearchingByDepthState.searchStarted();
+        searchManagerSearchingByDepthState.searchInfo(searchInfo);
 
         verify(tangoListener).searchStarted();
         verify(tangoListener).searchInfo(searchInfo);
@@ -78,7 +78,7 @@ public class SearchManagerSearchingByDepthTest {
         CountDownLatch stopStarted = new CountDownLatch(1);
         Future<?> stopFuture = executor.submit(() -> {
             stopStarted.countDown();
-            searchManagerSearchingByDepth.stopSearchingImp();
+            searchManagerSearchingByDepthState.stopSearchingImp();
         });
         boolean searchInfoSent = false;
 
@@ -87,7 +87,7 @@ public class SearchManagerSearchingByDepthTest {
             assertFalse(stopFuture.isDone());
             verifyNoInteractions(stopFn);
 
-            searchManagerSearchingByDepth.searchInfo("depth 1");
+            searchManagerSearchingByDepthState.searchInfo("depth 1");
             searchInfoSent = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
@@ -95,7 +95,7 @@ public class SearchManagerSearchingByDepthTest {
             verify(tangoListener).searchInfo("depth 1");
         } finally {
             if (!searchInfoSent) {
-                searchManagerSearchingByDepth.searchInfo("cleanup");
+                searchManagerSearchingByDepthState.searchInfo("cleanup");
             }
             executor.shutdownNow();
         }
@@ -111,7 +111,7 @@ public class SearchManagerSearchingByDepthTest {
         CountDownLatch stopStarted = new CountDownLatch(1);
         Future<?> stopFuture = executor.submit(() -> {
             stopStarted.countDown();
-            searchManagerSearchingByDepth.stopSearchingImp();
+            searchManagerSearchingByDepthState.stopSearchingImp();
         });
         boolean searchFinished = false;
 
@@ -120,7 +120,7 @@ public class SearchManagerSearchingByDepthTest {
             assertFalse(stopFuture.isDone());
             verifyNoInteractions(stopFn);
 
-            searchManagerSearchingByDepth.searchFinished(searchResponse);
+            searchManagerSearchingByDepthState.searchFinished(searchResponse);
             searchFinished = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
@@ -130,7 +130,7 @@ public class SearchManagerSearchingByDepthTest {
             verify(stopFn).run();
         } finally {
             if (!searchFinished) {
-                searchManagerSearchingByDepth.searchFinished(searchResponse);
+                searchManagerSearchingByDepthState.searchFinished(searchResponse);
             }
             executor.shutdownNow();
         }

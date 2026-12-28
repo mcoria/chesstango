@@ -46,14 +46,14 @@ class ManagerReady implements ManagerState {
 
         log.debug("Searching by depth {}", depth);
 
-        ManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState();
-        searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
+        ManagerSearchingByDepthState searchManagerSearchingByDepthState = searchManager.createSearchingByDepthState();
+        searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepthState);
 
         searchByTree.setDepth(depth);
         searchByTree.setSearchResultByDepthPredicate(_ -> true);
-        searchByTree.setSearchResultByDepthConsumer(adaptEngineListener(searchManagerSearchingByDepth));
+        searchByTree.setSearchResultByDepthConsumer(adaptEngineListener(searchManagerSearchingByDepthState));
 
-        return searchInvoker.search(game, searchManagerSearchingByDepth);
+        return searchInvoker.search(game, searchManagerSearchingByDepthState);
     }
 
     @Override
@@ -62,14 +62,14 @@ class ManagerReady implements ManagerState {
 
         log.debug("Searching by time {} ms", timeOutMs);
 
-        ManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs);
-        searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
+        ManagerSearchingByTimeState searchManagerSearchingByTimeState = searchManager.createSearchingByTimeState(timeOutMs);
+        searchManager.setCurrentSearchManagerState(searchManagerSearchingByTimeState);
 
         searchByTree.setDepth(infiniteDepth);
         searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
-        searchByTree.setSearchResultByDepthConsumer(adaptEngineListener(searchManagerSearchingByTime));
+        searchByTree.setSearchResultByDepthConsumer(adaptEngineListener(searchManagerSearchingByTimeState));
 
-        return searchInvoker.search(game, searchManagerSearchingByTime);
+        return searchInvoker.search(game, searchManagerSearchingByTimeState);
     }
 
     @Override

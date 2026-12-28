@@ -12,7 +12,7 @@ import java.util.concurrent.*;
  * @author Mauricio Coria
  */
 @Slf4j
-class ManagerSearchingByTime implements ManagerState, TangoListener {
+class ManagerSearchingByDepthState implements ManagerState, TangoListener {
     private final Manager searchManager;
 
     private final Runnable stopFn;
@@ -21,29 +21,12 @@ class ManagerSearchingByTime implements ManagerState, TangoListener {
 
     private final TangoListener tangoListener;
 
-    private final ScheduledExecutorService timeOutExecutor;
-
-    /**
-     * Tiempo en milisegundos
-     */
-    private final int timeOut;
-
-    private ScheduledFuture<?> stopTask;
-
-
-    ManagerSearchingByTime(Manager searchManager,
-                           Runnable stopFn,
-                           TangoListener tangoListener,
-                           int timeOutMs,
-                           ScheduledExecutorService timeOutExecutor) {
+    ManagerSearchingByDepthState(Manager searchManager, Runnable stopFn, TangoListener tangoListener) {
         this.searchManager = searchManager;
         this.stopFn = stopFn;
-        this.timeOutExecutor = timeOutExecutor;
         this.tangoListener = tangoListener;
-        this.timeOut = timeOutMs;
         this.countDownLatch = new CountDownLatch(1);
     }
-
 
     @Override
     public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs) {
@@ -80,7 +63,6 @@ class ManagerSearchingByTime implements ManagerState, TangoListener {
 
     @Override
     public void searchStarted() {
-        stopTask = timeOutExecutor.schedule(this::stopSearchingImp, timeOut, TimeUnit.MILLISECONDS);
         tangoListener.searchStarted();
     }
 
@@ -96,11 +78,6 @@ class ManagerSearchingByTime implements ManagerState, TangoListener {
     public void searchFinished(SearchResponse searchResult) {
         // En caso que searchInfo() no fué llamado, y stopTask se encuentra esperando en stopSearchingImp()
         countDownLatch.countDown();
-
-        // Esta linea garantiza que se cancele stopTask inmediatamente termina la búsqueda
-        if (!stopTask.isDone()) {
-            stopTask.cancel(true);
-        }
 
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
 

@@ -35,7 +35,7 @@ import static org.mockito.Mockito.when;
  * @author Mauricio Coria
  */
 @ExtendWith(MockitoExtension.class)
-public class SearchManagerSearchingByTimeTest {
+public class SearchManagerSearchingByTimeStateTest {
     private static final int TIMEOUT_MS = 250;
 
     @Mock
@@ -56,23 +56,23 @@ public class SearchManagerSearchingByTimeTest {
     @Mock
     private Game game;
 
-    private ManagerSearchingByTime searchManagerSearchingByTime;
+    private ManagerSearchingByTimeState searchManagerSearchingByTimeState;
 
     @BeforeEach
     public void setUp() {
-        searchManagerSearchingByTime = new ManagerSearchingByTime(
+        searchManagerSearchingByTimeState = new ManagerSearchingByTimeState(
                 searchManager, stopFn, tangoListener, TIMEOUT_MS, timeOutExecutor);
     }
 
     @Test
     public void searchAndSessionRequestsAreRejectedWhileSearching() {
-        assertNull(searchManagerSearchingByTime.searchTimeOutImp(game, 1000));
-        assertNull(searchManagerSearchingByTime.searchDepthImp(game, 5));
-        assertNull(searchManagerSearchingByTime.newSessionImp(FEN.START_POSITION));
+        assertNull(searchManagerSearchingByTimeState.searchTimeOutImp(game, 1000));
+        assertNull(searchManagerSearchingByTimeState.searchDepthImp(game, 5));
+        assertNull(searchManagerSearchingByTimeState.newSessionImp(FEN.START_POSITION));
 
-        searchManagerSearchingByTime.setPolyglotFile(Path.of("opening-book.bin"));
-        searchManagerSearchingByTime.setSyzygyPath(Set.of(Path.of("tablebases")));
-        searchManagerSearchingByTime.setHashSize(128);
+        searchManagerSearchingByTimeState.setPolyglotFile(Path.of("opening-book.bin"));
+        searchManagerSearchingByTimeState.setSyzygyPath(Set.of(Path.of("tablebases")));
+        searchManagerSearchingByTimeState.setHashSize(128);
 
         verifyNoInteractions(searchManager, stopFn, timeOutExecutor, tangoListener);
     }
@@ -90,7 +90,7 @@ public class SearchManagerSearchingByTimeTest {
         CountDownLatch stopStarted = new CountDownLatch(1);
         Future<?> stopFuture = executor.submit(() -> {
             stopStarted.countDown();
-            searchManagerSearchingByTime.stopSearchingImp();
+            searchManagerSearchingByTimeState.stopSearchingImp();
         });
         boolean searchInfoSent = false;
 
@@ -99,7 +99,7 @@ public class SearchManagerSearchingByTimeTest {
             assertFalse(stopFuture.isDone());
             verifyNoInteractions(stopFn);
 
-            searchManagerSearchingByTime.searchInfo("depth 1");
+            searchManagerSearchingByTimeState.searchInfo("depth 1");
             searchInfoSent = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
@@ -107,7 +107,7 @@ public class SearchManagerSearchingByTimeTest {
             verify(tangoListener).searchInfo("depth 1");
         } finally {
             if (!searchInfoSent) {
-                searchManagerSearchingByTime.searchInfo("cleanup");
+                searchManagerSearchingByTimeState.searchInfo("cleanup");
             }
             executor.shutdownNow();
         }
@@ -117,7 +117,7 @@ public class SearchManagerSearchingByTimeTest {
     public void scheduledTimeoutStopsSearchAfterSearchInfo() {
         Runnable timeoutTask = startSearch();
 
-        searchManagerSearchingByTime.searchInfo("depth 1");
+        searchManagerSearchingByTimeState.searchInfo("depth 1");
         timeoutTask.run();
 
         verify(stopFn).run();
@@ -136,7 +136,7 @@ public class SearchManagerSearchingByTimeTest {
         CountDownLatch stopStarted = new CountDownLatch(1);
         Future<?> stopFuture = executor.submit(() -> {
             stopStarted.countDown();
-            searchManagerSearchingByTime.stopSearchingImp();
+            searchManagerSearchingByTimeState.stopSearchingImp();
         });
         boolean searchFinished = false;
 
@@ -145,7 +145,7 @@ public class SearchManagerSearchingByTimeTest {
             assertFalse(stopFuture.isDone());
             verifyNoInteractions(stopFn);
 
-            searchManagerSearchingByTime.searchFinished(searchResponse);
+            searchManagerSearchingByTimeState.searchFinished(searchResponse);
             searchFinished = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
@@ -157,7 +157,7 @@ public class SearchManagerSearchingByTimeTest {
             verify(stopFn).run();
         } finally {
             if (!searchFinished) {
-                searchManagerSearchingByTime.searchFinished(searchResponse);
+                searchManagerSearchingByTimeState.searchFinished(searchResponse);
             }
             executor.shutdownNow();
         }
@@ -167,7 +167,7 @@ public class SearchManagerSearchingByTimeTest {
         doReturn(stopTask).when(timeOutExecutor)
                 .schedule(any(Runnable.class), anyLong(), eq(TimeUnit.MILLISECONDS));
 
-        searchManagerSearchingByTime.searchStarted();
+        searchManagerSearchingByTimeState.searchStarted();
 
         ArgumentCaptor<Runnable> taskCaptor = ArgumentCaptor.forClass(Runnable.class);
         verify(timeOutExecutor).schedule(taskCaptor.capture(), eq((long) TIMEOUT_MS), eq(TimeUnit.MILLISECONDS));

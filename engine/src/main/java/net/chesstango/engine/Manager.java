@@ -104,11 +104,11 @@ class Manager implements TangoOptions {
         return new ManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
     }
 
-    ManagerSearchingByTime createSearchingByTimeState(int timeOut) {
-        return new ManagerSearchingByTime(this, searchByTree::stopSearching, tangoListener, timeOut, timeOutExecutor);
+    ManagerSearchingByTimeState createSearchingByTimeState(int timeOut) {
+        return new ManagerSearchingByTimeState(this, searchByTree::stopSearching, tangoListener, timeOut, timeOutExecutor);
     }
 
-    ManagerSearchingByDepth createSearchingByDepthState() {
-        return new ManagerSearchingByDepth(this, searchByTree::stopSearching, tangoListener);
+    ManagerSearchingByDepthState createSearchingByDepthState() {
+        return new ManagerSearchingByDepthState(this, searchByTree::stopSearching, tangoListener);
     }
 }
