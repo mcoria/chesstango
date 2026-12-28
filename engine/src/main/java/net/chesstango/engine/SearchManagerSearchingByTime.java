@@ -17,11 +17,11 @@ class SearchManagerSearchingByTime implements SearchManagerState, EngineListener
 
     private final Runnable stopFn;
 
-    private final ScheduledExecutorService timeOutExecutor;
-
     private final CountDownLatch countDownLatch;
 
     private final EngineListener engineListener;
+
+    private final ScheduledExecutorService timeOutExecutor;
 
     /**
      * Tiempo en milisegundos

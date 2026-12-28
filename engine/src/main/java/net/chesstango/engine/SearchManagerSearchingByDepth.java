@@ -68,12 +68,16 @@ class SearchManagerSearchingByDepth implements SearchManagerState, EngineListene
 
     @Override
     public void searchInfo(String searchInfo) {
+        // Este metodo no se llama cuando la busqueda se completa por book o tablebase
         countDownLatch.countDown();
         engineListener.searchInfo(searchInfo);
     }
 
     @Override
     public void searchFinished(SearchResponse searchResult) {
+        // En caso que searchInfo() no fué llamado, y stopTask se encuentra esperando en stopSearchingImp()
+        countDownLatch.countDown();
+
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
         engineListener.searchFinished(searchResult);
     }
