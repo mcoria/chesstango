@@ -3,12 +3,10 @@ package net.chesstango.engine;
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
 import net.chesstango.gardel.fen.FEN;
-import net.chesstango.search.SearchResultByDepth;
 
 import java.nio.file.Path;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Predicate;
 
 /**
  * @author Mauricio Coria
@@ -19,17 +17,20 @@ class SearchManagerReady implements SearchManagerState {
     private final SearchInvoker searchInvoker;
     private final SearchByTree searchByTree;
     private final TangoOptions tangoOptions;
+    private final TimeMgmt timeMgmt;
     private final int infiniteDepth;
 
     SearchManagerReady(SearchManager searchManager,
                        SearchInvoker searchInvoker,
                        SearchByTree searchByTree,
                        TangoOptions tangoOptions,
+                       TimeMgmt timeMgmt,
                        int infiniteDepth) {
         this.searchManager = searchManager;
         this.searchInvoker = searchInvoker;
         this.searchByTree = searchByTree;
         this.tangoOptions = tangoOptions;
+        this.timeMgmt = timeMgmt;
         this.infiniteDepth = infiniteDepth;
     }
 
@@ -52,7 +53,6 @@ class SearchManagerReady implements SearchManagerState {
     @Override
     public CompletableFuture<SearchResponse> searchTimeOutImp(Game game,
                                                               int timeOutMs,
-                                                              Predicate<SearchResultByDepth> searchResultByDepthPredicate,
                                                               SearchListener searchListener) {
 
         log.debug("Searching by time {} ms", timeOutMs);
@@ -61,7 +61,7 @@ class SearchManagerReady implements SearchManagerState {
 
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
         searchByTree.setDepth(infiniteDepth);
-        searchByTree.setSearchResultByDepthPredicate(searchResultByDepthPredicate);
+        searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
 
         return searchInvoker.searchImp(game, searchManagerSearchingByTime);
     }

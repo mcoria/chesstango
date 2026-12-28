@@ -2,10 +2,8 @@ package net.chesstango.engine;
 
 import net.chesstango.board.Game;
 import net.chesstango.gardel.fen.FEN;
-import net.chesstango.search.SearchResultByDepth;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Predicate;
 
 /**
  * @author Mauricio Coria
@@ -13,7 +11,7 @@ import java.util.function.Predicate;
 interface SearchManagerState extends TangoOptions {
     CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth, SearchListener searchListener);
 
-    CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener);
+    CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, SearchListener searchListener);
 
     void stopSearchingImp();
 

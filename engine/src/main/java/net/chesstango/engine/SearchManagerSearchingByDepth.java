@@ -3,12 +3,10 @@ package net.chesstango.engine;
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
 import net.chesstango.gardel.fen.FEN;
-import net.chesstango.search.SearchResultByDepth;
 
 import java.nio.file.Path;
 import java.util.Set;
 import java.util.concurrent.*;
-import java.util.function.Predicate;
 
 /**
  * @author Mauricio Coria
@@ -31,7 +29,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, SearchListene
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
+    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, SearchListener searchListener) {
         log.warn("Search is in progress");
         return null;
     }

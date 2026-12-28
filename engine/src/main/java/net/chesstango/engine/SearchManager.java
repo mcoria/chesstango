@@ -53,7 +53,7 @@ class SearchManager implements TangoOptions {
         if (timeOut <= 0) {
             return searchInfinite(game, searchListener);
         }
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut, searchInfo -> timeMgmt.keepSearching(game, timeOut, searchInfo), searchListener);
+        return currentSearchManagerState.searchTimeOutImp(game, timeOut, searchListener);
     }
 
     synchronized CompletableFuture<SearchResponse> searchFast(Game game, int wTime, int wInc, int bTime, int bInc, SearchListener searchListener) {
@@ -65,7 +65,7 @@ class SearchManager implements TangoOptions {
 
         int timeOut = timeMgmt.getTimeOut(game, wTime, wInc, bTime, bInc);
 
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut, searchInfo -> timeMgmt.keepSearching(game, timeOut, searchInfo), searchListener);
+        return currentSearchManagerState.searchTimeOutImp(game, timeOut, searchListener);
     }
 
     synchronized void stopSearching() {
@@ -97,7 +97,7 @@ class SearchManager implements TangoOptions {
     }
 
     SearchManagerReady createReadyState() {
-        return new SearchManagerReady(this, searchInvoker, searchByTree, tangoOptions, infiniteDepth);
+        return new SearchManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
     }
 
     SearchManagerSearchingByTime createSearchingByTimeState(int timeOut, SearchListener searchListener) {
