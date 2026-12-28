@@ -79,7 +79,7 @@ class ManagerSearchingByDepthState implements ManagerState, TangoListener {
         // En caso que searchInfo() no fué llamado, y stopTask se encuentra esperando en stopSearchingImp()
         countDownLatch.countDown();
 
-        searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
+        searchManager.setManagerState(searchManager.createReadyState());
 
         tangoListener.searchFinished(searchResult);
     }

@@ -84,7 +84,7 @@ public class SearchManagerReadyStateTest {
         CompletableFuture<SearchResponse> actualFuture = searchManagerReadyState.searchDepthImp(game, depth);
 
         assertSame(expectedFuture, actualFuture);
-        verify(searchManager).setCurrentSearchManagerState(searchManagerSearchingByDepthState);
+        verify(searchManager).setManagerState(searchManagerSearchingByDepthState);
         verify(searchByTree).setDepth(depth);
         verify(searchByTree).setSearchResultByDepthPredicate(predicateCaptor.capture());
         verify(searchByTree).setSearchResultByDepthConsumer(consumerCaptor.capture());
@@ -109,7 +109,7 @@ public class SearchManagerReadyStateTest {
         CompletableFuture<SearchResponse> actualFuture = searchManagerReadyState.searchTimeOutImp(game, timeOutMs);
 
         assertSame(expectedFuture, actualFuture);
-        verify(searchManager).setCurrentSearchManagerState(searchManagerSearchingByTimeState);
+        verify(searchManager).setManagerState(searchManagerSearchingByTimeState);
         verify(searchByTree).setDepth(INFINITE_DEPTH);
         verify(searchByTree).setSearchResultByDepthPredicate(predicateCaptor.capture());
         verify(searchByTree).setSearchResultByDepthConsumer(consumerCaptor.capture());

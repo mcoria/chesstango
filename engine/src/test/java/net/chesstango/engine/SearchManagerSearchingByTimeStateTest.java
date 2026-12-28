@@ -150,7 +150,7 @@ public class SearchManagerSearchingByTimeStateTest {
             stopFuture.get(2, TimeUnit.SECONDS);
 
             verify(stopTask).cancel(true);
-            verify(searchManager).setCurrentSearchManagerState(readyState);
+            verify(searchManager).setManagerState(readyState);
             verify(searchManager).createReadyState();
             verify(tangoListener).searchStarted();
             verify(tangoListener).searchFinished(searchResponse);

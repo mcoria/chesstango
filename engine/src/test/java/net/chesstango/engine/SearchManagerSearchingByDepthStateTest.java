@@ -124,7 +124,7 @@ public class SearchManagerSearchingByDepthStateTest {
             searchFinished = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
-            verify(searchManager).setCurrentSearchManagerState(readyState);
+            verify(searchManager).setManagerState(readyState);
             verify(searchManager).createReadyState();
             verify(tangoListener).searchFinished(searchResponse);
             verify(stopFn).run();

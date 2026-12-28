@@ -47,7 +47,7 @@ class ManagerReadyState implements ManagerState {
         log.debug("Searching by depth {}", depth);
 
         ManagerSearchingByDepthState searchManagerSearchingByDepthState = searchManager.createSearchingByDepthState();
-        searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepthState);
+        searchManager.setManagerState(searchManagerSearchingByDepthState);
 
         searchByTree.setDepth(depth);
         searchByTree.setSearchResultByDepthPredicate(_ -> true);
@@ -63,7 +63,7 @@ class ManagerReadyState implements ManagerState {
         log.debug("Searching by time {} ms", timeOutMs);
 
         ManagerSearchingByTimeState searchManagerSearchingByTimeState = searchManager.createSearchingByTimeState(timeOutMs);
-        searchManager.setCurrentSearchManagerState(searchManagerSearchingByTimeState);
+        searchManager.setManagerState(searchManagerSearchingByTimeState);
 
         searchByTree.setDepth(infiniteDepth);
         searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));

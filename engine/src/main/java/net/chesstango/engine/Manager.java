@@ -25,7 +25,7 @@ class Manager implements TangoOptions {
     private final SearchInvoker searchInvoker;
     private final ScheduledExecutorService timeOutExecutor;
 
-    private volatile ManagerState currentSearchManagerState;
+    private volatile ManagerState managerState;
 
     @Setter
     private volatile TangoListener tangoListener;
@@ -42,37 +42,37 @@ class Manager implements TangoOptions {
         this.timeMgmt = timeMgmt;
         this.searchInvoker = searchInvoker;
         this.timeOutExecutor = timeOutExecutor;
-        setCurrentSearchManagerState(createReadyState());
+        setManagerState(createReadyState());
     }
 
     @Override
     public void setPolyglotFile(Path polyglotFile) {
-        currentSearchManagerState.setPolyglotFile(polyglotFile);
+        managerState.setPolyglotFile(polyglotFile);
     }
 
     @Override
     public void setSyzygyPath(Set<Path> syzygyDirs) {
-        currentSearchManagerState.setSyzygyPath(syzygyDirs);
+        managerState.setSyzygyPath(syzygyDirs);
     }
 
     @Override
     public void setHashSize(int hashSizeMB) {
-        currentSearchManagerState.setHashSize(hashSizeMB);
+        managerState.setHashSize(hashSizeMB);
     }
 
     synchronized CompletableFuture<SearchResponse> searchInfinite(Game game) {
-        return currentSearchManagerState.searchDepthImp(game, infiniteDepth);
+        return managerState.searchDepthImp(game, infiniteDepth);
     }
 
     synchronized CompletableFuture<SearchResponse> searchDepth(Game game, int depth) {
-        return currentSearchManagerState.searchDepthImp(game, depth);
+        return managerState.searchDepthImp(game, depth);
     }
 
     synchronized CompletableFuture<SearchResponse> searchTime(Game game, int timeOut) {
         if (timeOut <= 0) {
             return searchInfinite(game);
         }
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut);
+        return managerState.searchTimeOutImp(game, timeOut);
     }
 
     synchronized CompletableFuture<SearchResponse> searchFast(Game game, int wTime, int wInc, int bTime, int bInc) {
@@ -84,20 +84,20 @@ class Manager implements TangoOptions {
 
         int timeOut = timeMgmt.getTimeOut(game, wTime, wInc, bTime, bInc);
 
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut);
+        return managerState.searchTimeOutImp(game, timeOut);
     }
 
     synchronized void stopSearching() {
-        currentSearchManagerState.stopSearchingImp();
+        managerState.stopSearchingImp();
     }
 
     synchronized Session newSession(FEN fen) {
-        return currentSearchManagerState.newSessionImp(fen);
+        return managerState.newSessionImp(fen);
     }
 
-    synchronized void setCurrentSearchManagerState(ManagerState currentSearchManagerState) {
-        log.trace("Changing state from {} to {}", this.currentSearchManagerState != null ? this.currentSearchManagerState.getClass().getSimpleName() : "-", currentSearchManagerState.getClass().getSimpleName());
-        this.currentSearchManagerState = currentSearchManagerState;
+    synchronized void setManagerState(ManagerState currentSearchManagerState) {
+        log.trace("Changing state from {} to {}", this.managerState != null ? this.managerState.getClass().getSimpleName() : "-", currentSearchManagerState.getClass().getSimpleName());
+        this.managerState = currentSearchManagerState;
     }
 
     ManagerReadyState createReadyState() {

@@ -102,7 +102,7 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
             stopTask.cancel(true);
         }
 
-        searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
+        searchManager.setManagerState(searchManager.createReadyState());
 
         tangoListener.searchFinished(searchResult);
     }
