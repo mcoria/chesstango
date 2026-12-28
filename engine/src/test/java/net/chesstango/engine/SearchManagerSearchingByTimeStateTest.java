@@ -128,7 +128,7 @@ public class SearchManagerSearchingByTimeStateTest {
     @Test
     public void searchFinishedCancelsTimeoutReleasesStopAndReturnsManagerToReadyState() throws Exception {
         startSearch();
-        ManagerReady readyState = mock(ManagerReady.class);
+        ManagerReadyState readyState = mock(ManagerReadyState.class);
         SearchResponse searchResponse = mock(SearchResponse.class);
         when(searchManager.createReadyState()).thenReturn(readyState);
 

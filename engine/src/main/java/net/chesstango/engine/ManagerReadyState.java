@@ -16,7 +16,7 @@ import java.util.function.Consumer;
  * @author Mauricio Coria
  */
 @Slf4j
-class ManagerReady implements ManagerState {
+class ManagerReadyState implements ManagerState {
     private final Manager searchManager;
     private final SearchInvoker searchInvoker;
     private final SearchByTree searchByTree;
@@ -26,12 +26,12 @@ class ManagerReady implements ManagerState {
 
     private final SimpleMoveEncoder simpleMoveEncoder = SimpleMoveEncoder.INSTANCE;
 
-    ManagerReady(Manager searchManager,
-                 SearchInvoker searchInvoker,
-                 SearchByTree searchByTree,
-                 TangoOptions tangoOptions,
-                 TimeMgmt timeMgmt,
-                 int infiniteDepth) {
+    ManagerReadyState(Manager searchManager,
+                      SearchInvoker searchInvoker,
+                      SearchByTree searchByTree,
+                      TangoOptions tangoOptions,
+                      TimeMgmt timeMgmt,
+                      int infiniteDepth) {
         this.searchManager = searchManager;
         this.searchInvoker = searchInvoker;
         this.searchByTree = searchByTree;

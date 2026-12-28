@@ -31,7 +31,7 @@ import static org.mockito.Mockito.when;
  * @author Mauricio Coria
  */
 @ExtendWith(MockitoExtension.class)
-public class SearchManagerReadyTest {
+public class SearchManagerReadyStateTest {
     private static final int INFINITE_DEPTH = 10;
 
     @Mock
@@ -64,11 +64,11 @@ public class SearchManagerReadyTest {
     @Captor
     private ArgumentCaptor<Consumer<SearchResultByDepth>> consumerCaptor;
 
-    private ManagerReady searchManagerReady;
+    private ManagerReadyState searchManagerReadyState;
 
     @BeforeEach
     public void setUp() {
-        searchManagerReady = new ManagerReady(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt, INFINITE_DEPTH);
+        searchManagerReadyState = new ManagerReadyState(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt, INFINITE_DEPTH);
     }
 
     @Test
@@ -81,7 +81,7 @@ public class SearchManagerReadyTest {
         when(searchManager.createSearchingByDepthState()).thenReturn(searchManagerSearchingByDepthState);
         when(searchInvoker.search(game, searchManagerSearchingByDepthState)).thenReturn(expectedFuture);
 
-        CompletableFuture<SearchResponse> actualFuture = searchManagerReady.searchDepthImp(game, depth);
+        CompletableFuture<SearchResponse> actualFuture = searchManagerReadyState.searchDepthImp(game, depth);
 
         assertSame(expectedFuture, actualFuture);
         verify(searchManager).setCurrentSearchManagerState(searchManagerSearchingByDepthState);
@@ -106,7 +106,7 @@ public class SearchManagerReadyTest {
         when(searchInvoker.search(game, searchManagerSearchingByTimeState)).thenReturn(expectedFuture);
         when(timeMgmt.keepSearching(game, timeOutMs, searchResultByDepth)).thenReturn(false);
 
-        CompletableFuture<SearchResponse> actualFuture = searchManagerReady.searchTimeOutImp(game, timeOutMs);
+        CompletableFuture<SearchResponse> actualFuture = searchManagerReadyState.searchTimeOutImp(game, timeOutMs);
 
         assertSame(expectedFuture, actualFuture);
         verify(searchManager).setCurrentSearchManagerState(searchManagerSearchingByTimeState);
@@ -123,7 +123,7 @@ public class SearchManagerReadyTest {
 
     @Test
     public void stopSearchingImp_doesNothingWhenReady() {
-        searchManagerReady.stopSearchingImp();
+        searchManagerReadyState.stopSearchingImp();
 
         verifyNoInteractions(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt,
                 searchManagerSearchingByDepthState, searchManagerSearchingByTimeState);
@@ -131,7 +131,7 @@ public class SearchManagerReadyTest {
 
     @Test
     public void newSessionImp_resetsSearchTreeAndUsesRequestedFen() {
-        Session session = searchManagerReady.newSessionImp(FEN.START_POSITION);
+        Session session = searchManagerReadyState.newSessionImp(FEN.START_POSITION);
 
         verify(searchByTree).reset();
         assertSame(FEN.START_POSITION, session.getFen());
@@ -143,9 +143,9 @@ public class SearchManagerReadyTest {
         Set<Path> syzygyDirs = Set.of(Path.of("tablebases"));
         int hashSizeMb = 128;
 
-        searchManagerReady.setPolyglotFile(polyglotFile);
-        searchManagerReady.setSyzygyPath(syzygyDirs);
-        searchManagerReady.setHashSize(hashSizeMb);
+        searchManagerReadyState.setPolyglotFile(polyglotFile);
+        searchManagerReadyState.setSyzygyPath(syzygyDirs);
+        searchManagerReadyState.setHashSize(hashSizeMb);
 
         verify(tangoOptions).setPolyglotFile(polyglotFile);
         verify(tangoOptions).setSyzygyPath(syzygyDirs);

@@ -103,7 +103,7 @@ public class SearchManagerSearchingByDepthStateTest {
 
     @Test
     public void searchFinishedReleasesStopAndReturnsManagerToReadyState() throws Exception {
-        ManagerReady readyState = mock(ManagerReady.class);
+        ManagerReadyState readyState = mock(ManagerReadyState.class);
         SearchResponse searchResponse = mock(SearchResponse.class);
         when(searchManager.createReadyState()).thenReturn(readyState);
 

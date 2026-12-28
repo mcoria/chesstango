@@ -100,8 +100,8 @@ class Manager implements TangoOptions {
         this.currentSearchManagerState = currentSearchManagerState;
     }
 
-    ManagerReady createReadyState() {
-        return new ManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
+    ManagerReadyState createReadyState() {
+        return new ManagerReadyState(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
     }
 
     ManagerSearchingByTimeState createSearchingByTimeState(int timeOut) {
