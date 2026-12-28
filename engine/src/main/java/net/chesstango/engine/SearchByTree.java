@@ -32,6 +32,9 @@ class SearchByTree implements SearchByChain {
     private final TangoFactory tangoFactory;
     private final Search search;
 
+    /**
+     * The maximum depth to search in the game tree.
+     */
     @Setter
     private int depth;
 
@@ -40,6 +43,8 @@ class SearchByTree implements SearchByChain {
      */
     @Setter
     private Predicate<SearchResultByDepth> searchResultByDepthPredicate;
+
+
 
     SearchByTree(TangoFactory tangoFactory, Config config) {
         this.tangoFactory = tangoFactory;

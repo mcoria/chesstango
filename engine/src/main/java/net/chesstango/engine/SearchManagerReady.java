@@ -45,6 +45,7 @@ class SearchManagerReady implements SearchManagerState {
 
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
         searchByTree.setDepth(depth);
+        searchByTree.setSearchResultByDepthPredicate(searchResultByDepthPredicate);
 
         return searchInvoker.searchImp(game, searchManagerSearchingByDepth);
     }
@@ -61,6 +62,7 @@ class SearchManagerReady implements SearchManagerState {
 
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
         searchByTree.setDepth(infiniteDepth);
+        searchByTree.setSearchResultByDepthPredicate(searchResultByDepthPredicate);
 
         return searchInvoker.searchImp(game, searchManagerSearchingByTime);
     }
