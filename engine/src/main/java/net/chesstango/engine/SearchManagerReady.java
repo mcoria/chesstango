@@ -37,11 +37,11 @@ class SearchManagerReady implements SearchManagerState {
     @Override
     public CompletableFuture<SearchResponse> searchDepthImp(Game game,
                                                             int depth,
-                                                            SearchListener searchListener) {
+                                                            EngineListener engineListener) {
 
         log.debug("Searching by depth {}", depth);
 
-        SearchManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState(searchListener);
+        SearchManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState(engineListener);
 
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
         searchByTree.setDepth(depth);
@@ -53,11 +53,11 @@ class SearchManagerReady implements SearchManagerState {
     @Override
     public CompletableFuture<SearchResponse> searchTimeOutImp(Game game,
                                                               int timeOutMs,
-                                                              SearchListener searchListener) {
+                                                              EngineListener engineListener) {
 
         log.debug("Searching by time {} ms", timeOutMs);
 
-        SearchManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs, searchListener);
+        SearchManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs, engineListener);
 
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
         searchByTree.setDepth(infiniteDepth);

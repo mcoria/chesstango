@@ -6,7 +6,7 @@ package net.chesstango.engine;
  *
  * @author Mauricio Coria
  */
-public interface SearchListener {
+public interface EngineListener {
     default void searchStarted(){
     }
 

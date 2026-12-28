@@ -56,31 +56,31 @@ class SearchManager implements TangoOptions {
         currentSearchManagerState.setHashSize(hashSizeMB);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchInfinite(Game game, SearchListener searchListener) {
-        return currentSearchManagerState.searchDepthImp(game, infiniteDepth, searchListener);
+    synchronized CompletableFuture<SearchResponse> searchInfinite(Game game, EngineListener engineListener) {
+        return currentSearchManagerState.searchDepthImp(game, infiniteDepth, engineListener);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchDepth(Game game, int depth, SearchListener searchListener) {
-        return currentSearchManagerState.searchDepthImp(game, depth, searchListener);
+    synchronized CompletableFuture<SearchResponse> searchDepth(Game game, int depth, EngineListener engineListener) {
+        return currentSearchManagerState.searchDepthImp(game, depth, engineListener);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchTime(Game game, int timeOut, SearchListener searchListener) {
+    synchronized CompletableFuture<SearchResponse> searchTime(Game game, int timeOut, EngineListener engineListener) {
         if (timeOut <= 0) {
-            return searchInfinite(game, searchListener);
+            return searchInfinite(game, engineListener);
         }
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut, searchListener);
+        return currentSearchManagerState.searchTimeOutImp(game, timeOut, engineListener);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchFast(Game game, int wTime, int wInc, int bTime, int bInc, SearchListener searchListener) {
+    synchronized CompletableFuture<SearchResponse> searchFast(Game game, int wTime, int wInc, int bTime, int bInc, EngineListener engineListener) {
         if (WHITE.equals(game.getPosition().getCurrentTurn()) && (wTime <= 0 || wInc < 0)) {
-            return searchInfinite(game, searchListener);
+            return searchInfinite(game, engineListener);
         } else if (BLACK.equals(game.getPosition().getCurrentTurn()) && (bTime <= 0 || bInc < 0)) {
-            return searchInfinite(game, searchListener);
+            return searchInfinite(game, engineListener);
         }
 
         int timeOut = timeMgmt.getTimeOut(game, wTime, wInc, bTime, bInc);
 
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut, searchListener);
+        return currentSearchManagerState.searchTimeOutImp(game, timeOut, engineListener);
     }
 
     synchronized void stopSearching() {
@@ -100,11 +100,11 @@ class SearchManager implements TangoOptions {
         return new SearchManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
     }
 
-    SearchManagerSearchingByTime createSearchingByTimeState(int timeOut, SearchListener searchListener) {
-        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, timeOutExecutor, searchListener, timeOut);
+    SearchManagerSearchingByTime createSearchingByTimeState(int timeOut, EngineListener engineListener) {
+        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, timeOutExecutor, engineListener, timeOut);
     }
 
-    SearchManagerSearchingByDepth createSearchingByDepthState(SearchListener searchListener) {
-        return new SearchManagerSearchingByDepth(this, searchByTree::stopSearching, searchListener);
+    SearchManagerSearchingByDepth createSearchingByDepthState(EngineListener engineListener) {
+        return new SearchManagerSearchingByDepth(this, searchByTree::stopSearching, engineListener);
     }
 }

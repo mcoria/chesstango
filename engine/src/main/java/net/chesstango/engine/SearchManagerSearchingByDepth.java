@@ -12,30 +12,30 @@ import java.util.concurrent.*;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManagerSearchingByDepth implements SearchManagerState, SearchListener {
+class SearchManagerSearchingByDepth implements SearchManagerState, EngineListener {
     private final SearchManager searchManager;
 
     private final Runnable stopFn;
 
     private final CountDownLatch countDownLatch;
 
-    private final SearchListener searchListener;
+    private final EngineListener engineListener;
 
-    SearchManagerSearchingByDepth(SearchManager searchManager, Runnable stopFn, SearchListener searchListener) {
+    SearchManagerSearchingByDepth(SearchManager searchManager, Runnable stopFn, EngineListener engineListener) {
         this.searchManager = searchManager;
         this.stopFn = stopFn;
-        this.searchListener = searchListener;
+        this.engineListener = engineListener;
         this.countDownLatch = new CountDownLatch(1);
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, SearchListener searchListener) {
+    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, EngineListener engineListener) {
         log.warn("Search is in progress");
         return null;
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth, SearchListener searchListener) {
+    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth, EngineListener engineListener) {
         log.warn("Search is in progress");
         return null;
     }
@@ -63,19 +63,19 @@ class SearchManagerSearchingByDepth implements SearchManagerState, SearchListene
 
     @Override
     public void searchStarted() {
-        searchListener.searchStarted();
+        engineListener.searchStarted();
     }
 
     @Override
     public void searchInfo(String searchInfo) {
         countDownLatch.countDown();
-        searchListener.searchInfo(searchInfo);
+        engineListener.searchInfo(searchInfo);
     }
 
     @Override
     public void searchFinished(SearchResponse searchResult) {
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
-        searchListener.searchFinished(searchResult);
+        engineListener.searchFinished(searchResult);
     }
 
     @Override

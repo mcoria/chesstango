@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Color;
 import net.chesstango.board.Game;
 import net.chesstango.board.position.PositionReader;
-import net.chesstango.engine.SearchListener;
+import net.chesstango.engine.EngineListener;
 import net.chesstango.engine.SearchResponse;
 import net.chesstango.engine.Session;
 import net.chesstango.engine.Tango;
@@ -21,7 +21,7 @@ import java.util.stream.Stream;
  * @author Mauricio Coria
  */
 @Slf4j
-public class LichessGame implements Runnable, SearchListener {
+public class LichessGame implements Runnable, EngineListener {
     private final LichessClient client;
     private final String gameId;
     private final Tango tango;
@@ -103,7 +103,7 @@ public class LichessGame implements Runnable, SearchListener {
 
         this.session = tango.newSession(startPosition);
 
-        this.session.setSearchListener(this);
+        this.session.setEngineListener(this);
 
         gameState(gameFullEvent.state());
     }

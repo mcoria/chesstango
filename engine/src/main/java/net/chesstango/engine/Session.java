@@ -8,7 +8,6 @@ import net.chesstango.gardel.fen.FEN;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 
 /**
  * @author Mauricio Coria
@@ -25,10 +24,10 @@ public class Session {
 
     private final SearchManager searchManager;
 
-    private final SearchListener sessionSearchListener;
+    private final EngineListener sessionEngineListener;
 
     @Setter
-    private SearchListener searchListener;
+    private EngineListener engineListener;
 
     @Setter
     private List<String> moves;
@@ -37,25 +36,25 @@ public class Session {
         this.searchManager = searchManager;
         this.fen = fen;
 
-        this.sessionSearchListener = new SearchListener() {
+        this.sessionEngineListener = new EngineListener() {
             @Override
             public void searchStarted() {
-                if (searchListener != null) {
-                    searchListener.searchStarted();
+                if (engineListener != null) {
+                    engineListener.searchStarted();
                 }
             }
 
             @Override
             public void searchInfo(String searchByDepthResult) {
-                if (searchListener != null) {
-                    searchListener.searchInfo(searchByDepthResult);
+                if (engineListener != null) {
+                    engineListener.searchInfo(searchByDepthResult);
                 }
             }
 
             @Override
             public void searchFinished(SearchResponse searchMoveResult) {
-                if (searchListener != null) {
-                    searchListener.searchFinished(searchMoveResult);
+                if (engineListener != null) {
+                    engineListener.searchFinished(searchMoveResult);
                 }
                 searchResults.add(searchMoveResult);
             }
@@ -63,19 +62,19 @@ public class Session {
     }
 
     public CompletableFuture<SearchResponse> goInfinite() {
-        return searchManager.searchInfinite(getGame(), sessionSearchListener);
+        return searchManager.searchInfinite(getGame(), sessionEngineListener);
     }
 
     public CompletableFuture<SearchResponse> goDepth(int depth) {
-        return searchManager.searchDepth(getGame(), depth, sessionSearchListener);
+        return searchManager.searchDepth(getGame(), depth, sessionEngineListener);
     }
 
     public CompletableFuture<SearchResponse> goTime(int timeOut) {
-        return searchManager.searchTime(getGame(), timeOut, sessionSearchListener);
+        return searchManager.searchTime(getGame(), timeOut, sessionEngineListener);
     }
 
     public CompletableFuture<SearchResponse> goFast(int wTime, int wInc, int bTime, int bInc) {
-        return searchManager.searchFast(getGame(), wTime, wInc, bTime, bInc, sessionSearchListener);
+        return searchManager.searchFast(getGame(), wTime, wInc, bTime, bInc, sessionEngineListener);
     }
 
     public void stopSearching() {

@@ -9,7 +9,6 @@ import net.chesstango.search.SearchResultByDepth;
 
 import java.time.Instant;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
 
 /**
  * @author Mauricio Coria
@@ -23,20 +22,20 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
         this.searchByChain = searchByChain;
     }
 
-    SearchResponse search(Game game, SearchListener searchListener) {
+    SearchResponse search(Game game, EngineListener engineListener) {
         PGN pgn = game.toPGN();
 
         try {
-            searchListener.searchStarted();
+            engineListener.searchStarted();
 
             SearchContext context = new SearchContext()
                     .setGame(pgn)
                     .setStartSearchInstant(Instant.now())
-                    .setSearchResultByDepthConsumer(wrapSearchListener(searchListener));
+                    .setSearchResultByDepthConsumer(wrapSearchListener(engineListener));
 
             SearchResponse searchResult = searchByChain.search(context);
 
-            searchListener.searchFinished(searchResult);
+            engineListener.searchFinished(searchResult);
 
             return searchResult;
         } catch (RuntimeException e) {
@@ -45,7 +44,7 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
         }
     }
 
-    Consumer<SearchResultByDepth> wrapSearchListener(SearchListener searchListener) {
+    Consumer<SearchResultByDepth> wrapSearchListener(EngineListener engineListener) {
         return searchResultByDepth -> {
             String pv = simpleMoveEncoder
                     .encode(searchResultByDepth
@@ -57,7 +56,7 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
                     );
             String infoStr = String.format("depth %d seldepth %d pv %s", searchResultByDepth.getDepth(), searchResultByDepth.getDepth(), pv);
 
-            searchListener.searchInfo(infoStr);
+            engineListener.searchInfo(infoStr);
         };
     }
 }

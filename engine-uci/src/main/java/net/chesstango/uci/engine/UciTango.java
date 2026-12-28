@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.engine.Config;
-import net.chesstango.engine.SearchListener;
+import net.chesstango.engine.EngineListener;
 import net.chesstango.engine.Session;
 import net.chesstango.engine.Tango;
 import net.chesstango.gardel.fen.FEN;
@@ -220,8 +220,8 @@ public class UciTango extends AbstractUCIEngine {
         });
     }
 
-    void setSessionSearchListener(SearchListener searchListener) {
-        session.setSearchListener(searchListener);
+    void setSessionSearchListener(EngineListener engineListener) {
+        session.setEngineListener(engineListener);
     }
 
     void setPolyglotFile(String polyglotFileStr) {
