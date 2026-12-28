@@ -12,7 +12,7 @@ import java.util.concurrent.*;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManagerSearchingByDepth implements SearchManagerState, TangoListener {
+class ManagerSearchingByDepth implements ManagerState, TangoListener {
     private final Manager searchManager;
 
     private final Runnable stopFn;
@@ -21,7 +21,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, TangoListener
 
     private final TangoListener tangoListener;
 
-    SearchManagerSearchingByDepth(Manager searchManager, Runnable stopFn, TangoListener tangoListener) {
+    ManagerSearchingByDepth(Manager searchManager, Runnable stopFn, TangoListener tangoListener) {
         this.searchManager = searchManager;
         this.stopFn = stopFn;
         this.tangoListener = tangoListener;

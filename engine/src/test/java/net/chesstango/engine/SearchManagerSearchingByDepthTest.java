@@ -41,11 +41,11 @@ public class SearchManagerSearchingByDepthTest {
     @Mock
     private Game game;
 
-    private SearchManagerSearchingByDepth searchManagerSearchingByDepth;
+    private ManagerSearchingByDepth searchManagerSearchingByDepth;
 
     @BeforeEach
     public void setUp() {
-        searchManagerSearchingByDepth = new SearchManagerSearchingByDepth(searchManager, stopFn, tangoListener);
+        searchManagerSearchingByDepth = new ManagerSearchingByDepth(searchManager, stopFn, tangoListener);
     }
 
     @Test
@@ -103,7 +103,7 @@ public class SearchManagerSearchingByDepthTest {
 
     @Test
     public void searchFinishedReleasesStopAndReturnsManagerToReadyState() throws Exception {
-        SearchManagerReady readyState = mock(SearchManagerReady.class);
+        ManagerReady readyState = mock(ManagerReady.class);
         SearchResponse searchResponse = mock(SearchResponse.class);
         when(searchManager.createReadyState()).thenReturn(readyState);
 

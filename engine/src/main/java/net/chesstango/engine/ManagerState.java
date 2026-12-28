@@ -8,7 +8,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * @author Mauricio Coria
  */
-interface SearchManagerState extends TangoOptions {
+interface ManagerState extends TangoOptions {
     CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth);
 
     CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs);

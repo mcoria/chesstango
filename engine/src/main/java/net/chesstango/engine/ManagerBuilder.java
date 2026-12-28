@@ -8,17 +8,17 @@ import java.util.concurrent.ScheduledExecutorService;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManagerBuilder {
+class ManagerBuilder {
     private final TangoFactory tangoFactory;
 
     private Config config;
 
 
-    SearchManagerBuilder(TangoFactory tangoFactory) {
+    ManagerBuilder(TangoFactory tangoFactory) {
         this.tangoFactory = tangoFactory;
     }
 
-    public SearchManagerBuilder withConfig(Config config) {
+    public ManagerBuilder withConfig(Config config) {
         this.config = config;
         return this;
     }

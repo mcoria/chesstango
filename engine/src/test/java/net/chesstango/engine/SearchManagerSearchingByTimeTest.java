@@ -56,11 +56,11 @@ public class SearchManagerSearchingByTimeTest {
     @Mock
     private Game game;
 
-    private SearchManagerSearchingByTime searchManagerSearchingByTime;
+    private ManagerSearchingByTime searchManagerSearchingByTime;
 
     @BeforeEach
     public void setUp() {
-        searchManagerSearchingByTime = new SearchManagerSearchingByTime(
+        searchManagerSearchingByTime = new ManagerSearchingByTime(
                 searchManager, stopFn, tangoListener, TIMEOUT_MS, timeOutExecutor);
     }
 
@@ -128,7 +128,7 @@ public class SearchManagerSearchingByTimeTest {
     @Test
     public void searchFinishedCancelsTimeoutReleasesStopAndReturnsManagerToReadyState() throws Exception {
         startSearch();
-        SearchManagerReady readyState = mock(SearchManagerReady.class);
+        ManagerReady readyState = mock(ManagerReady.class);
         SearchResponse searchResponse = mock(SearchResponse.class);
         when(searchManager.createReadyState()).thenReturn(readyState);
 

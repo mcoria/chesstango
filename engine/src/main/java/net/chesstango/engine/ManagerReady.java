@@ -16,7 +16,7 @@ import java.util.function.Consumer;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchManagerReady implements SearchManagerState {
+class ManagerReady implements ManagerState {
     private final Manager searchManager;
     private final SearchInvoker searchInvoker;
     private final SearchByTree searchByTree;
@@ -26,12 +26,12 @@ class SearchManagerReady implements SearchManagerState {
 
     private final SimpleMoveEncoder simpleMoveEncoder = SimpleMoveEncoder.INSTANCE;
 
-    SearchManagerReady(Manager searchManager,
-                       SearchInvoker searchInvoker,
-                       SearchByTree searchByTree,
-                       TangoOptions tangoOptions,
-                       TimeMgmt timeMgmt,
-                       int infiniteDepth) {
+    ManagerReady(Manager searchManager,
+                 SearchInvoker searchInvoker,
+                 SearchByTree searchByTree,
+                 TangoOptions tangoOptions,
+                 TimeMgmt timeMgmt,
+                 int infiniteDepth) {
         this.searchManager = searchManager;
         this.searchInvoker = searchInvoker;
         this.searchByTree = searchByTree;
@@ -46,7 +46,7 @@ class SearchManagerReady implements SearchManagerState {
 
         log.debug("Searching by depth {}", depth);
 
-        SearchManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState();
+        ManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState();
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
 
         searchByTree.setDepth(depth);
@@ -62,7 +62,7 @@ class SearchManagerReady implements SearchManagerState {
 
         log.debug("Searching by time {} ms", timeOutMs);
 
-        SearchManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs);
+        ManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs);
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
 
         searchByTree.setDepth(infiniteDepth);

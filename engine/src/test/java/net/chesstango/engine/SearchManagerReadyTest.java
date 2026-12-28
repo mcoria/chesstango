@@ -50,10 +50,10 @@ public class SearchManagerReadyTest {
     private TimeMgmt timeMgmt;
 
     @Mock
-    private SearchManagerSearchingByDepth searchManagerSearchingByDepth;
+    private ManagerSearchingByDepth searchManagerSearchingByDepth;
 
     @Mock
-    private SearchManagerSearchingByTime searchManagerSearchingByTime;
+    private ManagerSearchingByTime searchManagerSearchingByTime;
 
     @Mock
     private Game game;
@@ -64,11 +64,11 @@ public class SearchManagerReadyTest {
     @Captor
     private ArgumentCaptor<Consumer<SearchResultByDepth>> consumerCaptor;
 
-    private SearchManagerReady searchManagerReady;
+    private ManagerReady searchManagerReady;
 
     @BeforeEach
     public void setUp() {
-        searchManagerReady = new SearchManagerReady(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt, INFINITE_DEPTH);
+        searchManagerReady = new ManagerReady(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt, INFINITE_DEPTH);
     }
 
     @Test

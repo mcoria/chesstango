@@ -18,9 +18,9 @@ import static org.mockito.Mockito.when;
  * @author Mauricio Coria
  */
 @ExtendWith(MockitoExtension.class)
-public class SearchManagerBuilderTest {
+public class ManagerBuilderTest {
 
-    private SearchManagerBuilder builder;
+    private ManagerBuilder builder;
 
     private Config config;
 
@@ -54,7 +54,7 @@ public class SearchManagerBuilderTest {
 
     @BeforeEach
     public void setup() {
-        builder = new SearchManagerBuilder(tangoFactory);
+        builder = new ManagerBuilder(tangoFactory);
         config = Config.create();
     }
 

@@ -25,7 +25,7 @@ class Manager implements TangoOptions {
     private final SearchInvoker searchInvoker;
     private final ScheduledExecutorService timeOutExecutor;
 
-    private volatile SearchManagerState currentSearchManagerState;
+    private volatile ManagerState currentSearchManagerState;
 
     @Setter
     private volatile TangoListener tangoListener;
@@ -95,20 +95,20 @@ class Manager implements TangoOptions {
         return currentSearchManagerState.newSessionImp(fen);
     }
 
-    synchronized void setCurrentSearchManagerState(SearchManagerState currentSearchManagerState) {
+    synchronized void setCurrentSearchManagerState(ManagerState currentSearchManagerState) {
         log.trace("Changing state from {} to {}", this.currentSearchManagerState != null ? this.currentSearchManagerState.getClass().getSimpleName() : "-", currentSearchManagerState.getClass().getSimpleName());
         this.currentSearchManagerState = currentSearchManagerState;
     }
 
-    SearchManagerReady createReadyState() {
-        return new SearchManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
+    ManagerReady createReadyState() {
+        return new ManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
     }
 
-    SearchManagerSearchingByTime createSearchingByTimeState(int timeOut) {
-        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, tangoListener, timeOut, timeOutExecutor);
+    ManagerSearchingByTime createSearchingByTimeState(int timeOut) {
+        return new ManagerSearchingByTime(this, searchByTree::stopSearching, tangoListener, timeOut, timeOutExecutor);
     }
 
-    SearchManagerSearchingByDepth createSearchingByDepthState() {
-        return new SearchManagerSearchingByDepth(this, searchByTree::stopSearching, tangoListener);
+    ManagerSearchingByDepth createSearchingByDepthState() {
+        return new ManagerSearchingByDepth(this, searchByTree::stopSearching, tangoListener);
     }
 }

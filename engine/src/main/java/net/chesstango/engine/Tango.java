@@ -34,7 +34,7 @@ public class Tango implements TangoOptions, AutoCloseable {
         // Configure search execution mode:
         // - Async mode: Executes search asynchronously
         // - Sync mode: Executes search synchronously in the calling thread
-        Manager searchManager = new SearchManagerBuilder(tangoFactorySmart)
+        Manager searchManager = new ManagerBuilder(tangoFactorySmart)
                 .withConfig(config)
                 .build();
 
@@ -43,31 +43,31 @@ public class Tango implements TangoOptions, AutoCloseable {
 
     private final TangoFactorySmart tangoFactorySmart;
 
-    private final Manager searchManager;
+    private final Manager manager;
 
     Tango(TangoFactorySmart tangoFactorySmart,
-          Manager searchManager) {
+          Manager manager) {
         this.tangoFactorySmart = tangoFactorySmart;
-        this.searchManager = searchManager;
+        this.manager = manager;
     }
 
     public Session newSession(FEN fen) {
-        return searchManager.newSession(fen);
+        return manager.newSession(fen);
     }
 
     @Override
     public void setPolyglotFile(Path polyglotFile) {
-        searchManager.setPolyglotFile(polyglotFile);
+        manager.setPolyglotFile(polyglotFile);
     }
 
     @Override
     public void setSyzygyPath(Set<Path> syzygyDirs) {
-        searchManager.setSyzygyPath(syzygyDirs);
+        manager.setSyzygyPath(syzygyDirs);
     }
 
     @Override
     public void setHashSize(int hashSizeMB) {
-        searchManager.setHashSize(hashSizeMB);
+        manager.setHashSize(hashSizeMB);
     }
 
     @Override
