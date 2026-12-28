@@ -17,7 +17,7 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
         this.searchByChain = searchByChain;
     }
 
-    SearchResponse search(Game game, EngineListener engineListener) {
+    protected SearchResponse searchImp(Game game, EngineListener engineListener) {
         PGN pgn = game.toPGN();
 
         try {
