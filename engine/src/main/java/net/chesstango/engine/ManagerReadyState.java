@@ -17,7 +17,7 @@ import java.util.function.Consumer;
  */
 @Slf4j
 class ManagerReadyState implements ManagerState {
-    private final Manager searchManager;
+    private final Manager manager;
     private final SearchInvoker searchInvoker;
     private final SearchByTree searchByTree;
     private final TangoOptions tangoOptions;
@@ -26,13 +26,13 @@ class ManagerReadyState implements ManagerState {
 
     private final SimpleMoveEncoder simpleMoveEncoder = SimpleMoveEncoder.INSTANCE;
 
-    ManagerReadyState(Manager searchManager,
+    ManagerReadyState(Manager manager,
                       SearchInvoker searchInvoker,
                       SearchByTree searchByTree,
                       TangoOptions tangoOptions,
                       TimeMgmt timeMgmt,
                       int infiniteDepth) {
-        this.searchManager = searchManager;
+        this.manager = manager;
         this.searchInvoker = searchInvoker;
         this.searchByTree = searchByTree;
         this.tangoOptions = tangoOptions;
@@ -46,8 +46,8 @@ class ManagerReadyState implements ManagerState {
 
         log.debug("Searching by depth {}", depth);
 
-        ManagerSearchingByDepthState searchManagerSearchingByDepthState = searchManager.createSearchingByDepthState();
-        searchManager.setManagerState(searchManagerSearchingByDepthState);
+        ManagerSearchingByDepthState searchManagerSearchingByDepthState = manager.createSearchingByDepthState();
+        manager.setManagerState(searchManagerSearchingByDepthState);
 
         searchByTree.setDepth(depth);
         searchByTree.setSearchResultByDepthPredicate(_ -> true);
@@ -62,8 +62,8 @@ class ManagerReadyState implements ManagerState {
 
         log.debug("Searching by time {} ms", timeOutMs);
 
-        ManagerSearchingByTimeState searchManagerSearchingByTimeState = searchManager.createSearchingByTimeState(timeOutMs);
-        searchManager.setManagerState(searchManagerSearchingByTimeState);
+        ManagerSearchingByTimeState searchManagerSearchingByTimeState = manager.createSearchingByTimeState(timeOutMs);
+        manager.setManagerState(searchManagerSearchingByTimeState);
 
         searchByTree.setDepth(infiniteDepth);
         searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
@@ -80,7 +80,7 @@ class ManagerReadyState implements ManagerState {
     @Override
     public Session newSessionImp(FEN fen) {
         searchByTree.reset();
-        return new Session(searchManager, fen);
+        return new Session(manager, fen);
     }
 
     @Override

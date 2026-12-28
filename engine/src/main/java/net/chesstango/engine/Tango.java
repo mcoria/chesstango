@@ -34,11 +34,11 @@ public class Tango implements TangoOptions, AutoCloseable {
         // Configure search execution mode:
         // - Async mode: Executes search asynchronously
         // - Sync mode: Executes search synchronously in the calling thread
-        Manager searchManager = new ManagerBuilder(tangoFactorySmart)
+        Manager manager = new ManagerBuilder(tangoFactorySmart)
                 .withConfig(config)
                 .build();
 
-        return new Tango(tangoFactorySmart, searchManager);
+        return new Tango(tangoFactorySmart, manager);
     }
 
     private final TangoFactorySmart tangoFactorySmart;

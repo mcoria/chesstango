@@ -24,7 +24,7 @@ public class ManagerTest {
 
     public static final int INFINITE_DEPTH = 10;
 
-    private Manager searchManager;
+    private Manager manager;
 
     @Mock
     private SearchByAggregator searchByAggregator;
@@ -66,9 +66,9 @@ public class ManagerTest {
                     return CompletableFuture.completedFuture(expectedResult);
                 });
 
-        searchManager = new Manager(INFINITE_DEPTH, searchByTree, searchByAggregator, timeMgmt, searchInvoker, timeOutExecutor);
+        manager = new Manager(INFINITE_DEPTH, searchByTree, searchByAggregator, timeMgmt, searchInvoker, timeOutExecutor);
 
-        searchManager.setTangoListener(listener);
+        manager.setTangoListener(listener);
     }
 
     @AfterEach
@@ -78,7 +78,7 @@ public class ManagerTest {
 
     @Test
     public void test_SearchInfinite() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchInfinite(game);
+        Future<SearchResponse> searchResultFuture = manager.searchInfinite(game);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -90,7 +90,7 @@ public class ManagerTest {
 
     @Test
     public void test_SearchDepth() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchDepth(game, 3);
+        Future<SearchResponse> searchResultFuture = manager.searchDepth(game, 3);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -101,7 +101,7 @@ public class ManagerTest {
 
     @Test
     public void test_SearchTime_NoTimeOut() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchTime(game, 10000);
+        Future<SearchResponse> searchResultFuture = manager.searchTime(game, 10000);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -112,7 +112,7 @@ public class ManagerTest {
 
     @Test
     public void test_SearchTime_TimeOut() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchTime(game, 100);
+        Future<SearchResponse> searchResultFuture = manager.searchTime(game, 100);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, times(1)).stopSearching();
@@ -125,7 +125,7 @@ public class ManagerTest {
     public void test_SearchFast_NoTimeOut() {
         when(timeMgmt.getTimeOut(any(Game.class), any(Integer.class), any(Integer.class), any(Integer.class), any(Integer.class))).thenReturn(5000);
 
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 60000, 0, 60000, 0);
+        Future<SearchResponse> searchResultFuture = manager.searchFast (game, 60000, 0, 60000, 0);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -138,7 +138,7 @@ public class ManagerTest {
     public void test_SearchFast_TimeOut() {
         when(timeMgmt.getTimeOut(any(Game.class), any(Integer.class), any(Integer.class), any(Integer.class), any(Integer.class))).thenReturn(100);
 
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 60000, 0, 60000, 0);
+        Future<SearchResponse> searchResultFuture = manager.searchFast (game, 60000, 0, 60000, 0);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, times(1)).stopSearching();
@@ -150,7 +150,7 @@ public class ManagerTest {
     @Test
     public void test_SearchFast_ZeroTime() {
         // Observar que wTime = 0, lo cual es un valor invalido
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 0, 0, 60000, 0);
+        Future<SearchResponse> searchResultFuture = manager.searchFast (game, 0, 0, 60000, 0);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -162,7 +162,7 @@ public class ManagerTest {
     @Test
     public void test_SearchFast_NegativeTime() {
         // Observar que wTime = 0, lo cual es un valor invalido
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, -60000, 0, 60000, 0);
+        Future<SearchResponse> searchResultFuture = manager.searchFast (game, -60000, 0, 60000, 0);
 
         verify(searchInvoker).search(eq(game), any(TangoListener.class));
         verify(searchByTree, never()).stopSearching();

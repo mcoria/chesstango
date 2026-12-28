@@ -35,7 +35,7 @@ public class SearchManagerReadyStateTest {
     private static final int INFINITE_DEPTH = 10;
 
     @Mock
-    private Manager searchManager;
+    private Manager manager;
 
     @Mock
     private SearchInvoker searchInvoker;
@@ -68,7 +68,7 @@ public class SearchManagerReadyStateTest {
 
     @BeforeEach
     public void setUp() {
-        searchManagerReadyState = new ManagerReadyState(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt, INFINITE_DEPTH);
+        searchManagerReadyState = new ManagerReadyState(manager, searchInvoker, searchByTree, tangoOptions, timeMgmt, INFINITE_DEPTH);
     }
 
     @Test
@@ -78,13 +78,13 @@ public class SearchManagerReadyStateTest {
         SearchResponse expectedResponse = mock(SearchResponse.class);
         CompletableFuture<SearchResponse> expectedFuture = CompletableFuture.completedFuture(expectedResponse);
 
-        when(searchManager.createSearchingByDepthState()).thenReturn(searchManagerSearchingByDepthState);
+        when(manager.createSearchingByDepthState()).thenReturn(searchManagerSearchingByDepthState);
         when(searchInvoker.search(game, searchManagerSearchingByDepthState)).thenReturn(expectedFuture);
 
         CompletableFuture<SearchResponse> actualFuture = searchManagerReadyState.searchDepthImp(game, depth);
 
         assertSame(expectedFuture, actualFuture);
-        verify(searchManager).setManagerState(searchManagerSearchingByDepthState);
+        verify(manager).setManagerState(searchManagerSearchingByDepthState);
         verify(searchByTree).setDepth(depth);
         verify(searchByTree).setSearchResultByDepthPredicate(predicateCaptor.capture());
         verify(searchByTree).setSearchResultByDepthConsumer(consumerCaptor.capture());
@@ -102,14 +102,14 @@ public class SearchManagerReadyStateTest {
         SearchResponse expectedResponse = mock(SearchResponse.class);
         CompletableFuture<SearchResponse> expectedFuture = CompletableFuture.completedFuture(expectedResponse);
 
-        when(searchManager.createSearchingByTimeState(timeOutMs)).thenReturn(searchManagerSearchingByTimeState);
+        when(manager.createSearchingByTimeState(timeOutMs)).thenReturn(searchManagerSearchingByTimeState);
         when(searchInvoker.search(game, searchManagerSearchingByTimeState)).thenReturn(expectedFuture);
         when(timeMgmt.keepSearching(game, timeOutMs, searchResultByDepth)).thenReturn(false);
 
         CompletableFuture<SearchResponse> actualFuture = searchManagerReadyState.searchTimeOutImp(game, timeOutMs);
 
         assertSame(expectedFuture, actualFuture);
-        verify(searchManager).setManagerState(searchManagerSearchingByTimeState);
+        verify(manager).setManagerState(searchManagerSearchingByTimeState);
         verify(searchByTree).setDepth(INFINITE_DEPTH);
         verify(searchByTree).setSearchResultByDepthPredicate(predicateCaptor.capture());
         verify(searchByTree).setSearchResultByDepthConsumer(consumerCaptor.capture());
@@ -125,7 +125,7 @@ public class SearchManagerReadyStateTest {
     public void stopSearchingImp_doesNothingWhenReady() {
         searchManagerReadyState.stopSearchingImp();
 
-        verifyNoInteractions(searchManager, searchInvoker, searchByTree, tangoOptions, timeMgmt,
+        verifyNoInteractions(manager, searchInvoker, searchByTree, tangoOptions, timeMgmt,
                 searchManagerSearchingByDepthState, searchManagerSearchingByTimeState);
     }
 

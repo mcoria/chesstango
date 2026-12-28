@@ -13,7 +13,7 @@ import java.util.concurrent.*;
  */
 @Slf4j
 class ManagerSearchingByDepthState implements ManagerState, TangoListener {
-    private final Manager searchManager;
+    private final Manager manager;
 
     private final Runnable stopFn;
 
@@ -21,8 +21,8 @@ class ManagerSearchingByDepthState implements ManagerState, TangoListener {
 
     private final TangoListener tangoListener;
 
-    ManagerSearchingByDepthState(Manager searchManager, Runnable stopFn, TangoListener tangoListener) {
-        this.searchManager = searchManager;
+    ManagerSearchingByDepthState(Manager manager, Runnable stopFn, TangoListener tangoListener) {
+        this.manager = manager;
         this.stopFn = stopFn;
         this.tangoListener = tangoListener;
         this.countDownLatch = new CountDownLatch(1);
@@ -79,7 +79,7 @@ class ManagerSearchingByDepthState implements ManagerState, TangoListener {
         // En caso que searchInfo() no fué llamado, y stopTask se encuentra esperando en stopSearchingImp()
         countDownLatch.countDown();
 
-        searchManager.setManagerState(searchManager.createReadyState());
+        manager.setManagerState(manager.createReadyState());
 
         tangoListener.searchFinished(searchResult);
     }

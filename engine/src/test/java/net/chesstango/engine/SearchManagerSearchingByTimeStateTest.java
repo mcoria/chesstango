@@ -39,7 +39,7 @@ public class SearchManagerSearchingByTimeStateTest {
     private static final int TIMEOUT_MS = 250;
 
     @Mock
-    private Manager searchManager;
+    private Manager manager;
 
     @Mock
     private Runnable stopFn;
@@ -61,7 +61,7 @@ public class SearchManagerSearchingByTimeStateTest {
     @BeforeEach
     public void setUp() {
         searchManagerSearchingByTimeState = new ManagerSearchingByTimeState(
-                searchManager, stopFn, tangoListener, TIMEOUT_MS, timeOutExecutor);
+                manager, stopFn, tangoListener, TIMEOUT_MS, timeOutExecutor);
     }
 
     @Test
@@ -74,7 +74,7 @@ public class SearchManagerSearchingByTimeStateTest {
         searchManagerSearchingByTimeState.setSyzygyPath(Set.of(Path.of("tablebases")));
         searchManagerSearchingByTimeState.setHashSize(128);
 
-        verifyNoInteractions(searchManager, stopFn, timeOutExecutor, tangoListener);
+        verifyNoInteractions(manager, stopFn, timeOutExecutor, tangoListener);
     }
 
     @Test
@@ -130,7 +130,7 @@ public class SearchManagerSearchingByTimeStateTest {
         startSearch();
         ManagerReadyState readyState = mock(ManagerReadyState.class);
         SearchResponse searchResponse = mock(SearchResponse.class);
-        when(searchManager.createReadyState()).thenReturn(readyState);
+        when(manager.createReadyState()).thenReturn(readyState);
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CountDownLatch stopStarted = new CountDownLatch(1);
@@ -150,8 +150,8 @@ public class SearchManagerSearchingByTimeStateTest {
             stopFuture.get(2, TimeUnit.SECONDS);
 
             verify(stopTask).cancel(true);
-            verify(searchManager).setManagerState(readyState);
-            verify(searchManager).createReadyState();
+            verify(manager).setManagerState(readyState);
+            verify(manager).createReadyState();
             verify(tangoListener).searchStarted();
             verify(tangoListener).searchFinished(searchResponse);
             verify(stopFn).run();

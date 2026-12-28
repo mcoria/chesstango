@@ -43,7 +43,7 @@ public class ManagerBuilderTest {
     private SearchInvoker searchInvokerAsync;
 
     @Mock
-    private Manager searchManager;
+    private Manager manager;
 
     @Mock
     private SearchByTree searchByTree;
@@ -65,16 +65,16 @@ public class ManagerBuilderTest {
         when(tangoFactory.createSearchInvokerSync(any(SearchByChain.class))).thenReturn(searchInvokerSync);
         when(tangoFactory.createTimeMgmt()).thenReturn(timeMgmt);
         when(tangoFactory.createScheduledExecutorService()).thenReturn(scheduledExecutorService);
-        when(tangoFactory.createSearchManager(anyInt(), any(SearchByTree.class), any(SearchByAggregator.class), any(TimeMgmt.class), any(SearchInvoker.class), any(ScheduledExecutorService.class))).thenReturn(searchManager);
+        when(tangoFactory.createSearchManager(anyInt(), any(SearchByTree.class), any(SearchByAggregator.class), any(TimeMgmt.class), any(SearchInvoker.class), any(ScheduledExecutorService.class))).thenReturn(manager);
 
-        Manager searchManager = builder
+        Manager manager = builder
                 .withConfig(config
                         .setAsyncSearch(false)
                         .setInfiniteDepth(100)
                 )
                 .build();
 
-        assertNotNull(searchManager);
+        assertNotNull(manager);
 
         verify(tangoFactory).createSearchByTree(eq(config));
         verify(tangoFactory).createSearchByAggregator(eq(config), eq(searchByTree));
@@ -92,16 +92,16 @@ public class ManagerBuilderTest {
         when(tangoFactory.createSearchInvokerAsync(any(SearchByChain.class), any(ExecutorService.class))).thenReturn(searchInvokerAsync);
         when(tangoFactory.createTimeMgmt()).thenReturn(timeMgmt);
         when(tangoFactory.createScheduledExecutorService()).thenReturn(scheduledExecutorService);
-        when(tangoFactory.createSearchManager(anyInt(), any(SearchByTree.class), any(SearchByAggregator.class), any(TimeMgmt.class), any(SearchInvoker.class), any(ScheduledExecutorService.class))).thenReturn(searchManager);
+        when(tangoFactory.createSearchManager(anyInt(), any(SearchByTree.class), any(SearchByAggregator.class), any(TimeMgmt.class), any(SearchInvoker.class), any(ScheduledExecutorService.class))).thenReturn(manager);
 
-        Manager searchManager = builder
+        Manager manager = builder
                 .withConfig(config
                         .setAsyncSearch(true)
                         .setInfiniteDepth(100)
                 )
                 .build();
 
-        assertNotNull(searchManager);
+        assertNotNull(manager);
 
         verify(tangoFactory).createSearchByTree(eq(config));
         verify(tangoFactory).createSearchByAggregator(eq(config), eq(searchByTree));

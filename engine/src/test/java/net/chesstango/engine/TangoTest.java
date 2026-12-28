@@ -27,20 +27,20 @@ class TangoTest {
     TangoFactorySmart tangoFactorySmart;
 
     @Mock
-    Manager searchManager;
+    Manager manager;
 
     @Mock
     Session session;
 
     @BeforeEach
     void setup() {
-        tango = new Tango(tangoFactorySmart, searchManager);
+        tango = new Tango(tangoFactorySmart, manager);
     }
 
     @Test
     void testNewSession() {
         // Arrange
-        when(searchManager.newSession(any())).thenReturn(session);
+        when(manager.newSession(any())).thenReturn(session);
 
         // Act
         Session newSession = tango.newSession(FEN.START_POSITION);
@@ -49,7 +49,7 @@ class TangoTest {
         assertEquals(session, newSession);
 
         // Assert
-        verify(searchManager).newSession(FEN.START_POSITION);
+        verify(manager).newSession(FEN.START_POSITION);
     }
 
     @Test
@@ -61,7 +61,7 @@ class TangoTest {
         tango.setPolyglotFile(polyglotFilePath);
 
         // Assert
-        verify(searchManager).setPolyglotFile(polyglotFilePath);
+        verify(manager).setPolyglotFile(polyglotFilePath);
     }
 
     @Test
@@ -73,6 +73,6 @@ class TangoTest {
         tango.setSyzygyPath(Set.of(syzygyPath));
 
         // Assert
-        verify(searchManager).setSyzygyPath(Set.of(syzygyPath));
+        verify(manager).setSyzygyPath(Set.of(syzygyPath));
     }
 }

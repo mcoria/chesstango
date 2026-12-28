@@ -30,7 +30,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class SearchManagerSearchingByDepthStateTest {
     @Mock
-    private Manager searchManager;
+    private Manager manager;
 
     @Mock
     private Runnable stopFn;
@@ -45,7 +45,7 @@ public class SearchManagerSearchingByDepthStateTest {
 
     @BeforeEach
     public void setUp() {
-        searchManagerSearchingByDepthState = new ManagerSearchingByDepthState(searchManager, stopFn, tangoListener);
+        searchManagerSearchingByDepthState = new ManagerSearchingByDepthState(manager, stopFn, tangoListener);
     }
 
     @Test
@@ -58,7 +58,7 @@ public class SearchManagerSearchingByDepthStateTest {
         searchManagerSearchingByDepthState.setSyzygyPath(Set.of(Path.of("tablebases")));
         searchManagerSearchingByDepthState.setHashSize(128);
 
-        verifyNoInteractions(searchManager, stopFn, tangoListener);
+        verifyNoInteractions(manager, stopFn, tangoListener);
     }
 
     @Test
@@ -105,7 +105,7 @@ public class SearchManagerSearchingByDepthStateTest {
     public void searchFinishedReleasesStopAndReturnsManagerToReadyState() throws Exception {
         ManagerReadyState readyState = mock(ManagerReadyState.class);
         SearchResponse searchResponse = mock(SearchResponse.class);
-        when(searchManager.createReadyState()).thenReturn(readyState);
+        when(manager.createReadyState()).thenReturn(readyState);
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         CountDownLatch stopStarted = new CountDownLatch(1);
@@ -124,8 +124,8 @@ public class SearchManagerSearchingByDepthStateTest {
             searchFinished = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
-            verify(searchManager).setManagerState(readyState);
-            verify(searchManager).createReadyState();
+            verify(manager).setManagerState(readyState);
+            verify(manager).createReadyState();
             verify(tangoListener).searchFinished(searchResponse);
             verify(stopFn).run();
         } finally {

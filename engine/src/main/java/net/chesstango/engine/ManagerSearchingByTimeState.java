@@ -13,7 +13,7 @@ import java.util.concurrent.*;
  */
 @Slf4j
 class ManagerSearchingByTimeState implements ManagerState, TangoListener {
-    private final Manager searchManager;
+    private final Manager manager;
 
     private final Runnable stopFn;
 
@@ -31,12 +31,12 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
     private ScheduledFuture<?> stopTask;
 
 
-    ManagerSearchingByTimeState(Manager searchManager,
+    ManagerSearchingByTimeState(Manager manager,
                                 Runnable stopFn,
                                 TangoListener tangoListener,
                                 int timeOutMs,
                                 ScheduledExecutorService timeOutExecutor) {
-        this.searchManager = searchManager;
+        this.manager = manager;
         this.stopFn = stopFn;
         this.timeOutExecutor = timeOutExecutor;
         this.tangoListener = tangoListener;
@@ -102,7 +102,7 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
             stopTask.cancel(true);
         }
 
-        searchManager.setManagerState(searchManager.createReadyState());
+        manager.setManagerState(manager.createReadyState());
 
         tangoListener.searchFinished(searchResult);
     }
