@@ -33,9 +33,9 @@ class SearchManagerSearchingByTime implements SearchManagerState, EngineListener
 
     SearchManagerSearchingByTime(SearchManager searchManager,
                                  Runnable stopFn,
-                                 ScheduledExecutorService timeOutExecutor,
                                  EngineListener engineListener,
-                                 int timeOutMs) {
+                                 int timeOutMs,
+                                 ScheduledExecutorService timeOutExecutor) {
         this.searchManager = searchManager;
         this.stopFn = stopFn;
         this.timeOutExecutor = timeOutExecutor;

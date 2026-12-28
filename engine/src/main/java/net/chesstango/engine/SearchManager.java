@@ -105,7 +105,7 @@ class SearchManager implements TangoOptions {
     }
 
     SearchManagerSearchingByTime createSearchingByTimeState(int timeOut) {
-        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, timeOutExecutor, engineListener, timeOut);
+        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, engineListener, timeOut, timeOutExecutor);
     }
 
     SearchManagerSearchingByDepth createSearchingByDepthState() {

@@ -61,7 +61,7 @@ public class SearchManagerSearchingByTimeTest {
     @BeforeEach
     public void setUp() {
         searchManagerSearchingByTime = new SearchManagerSearchingByTime(
-                searchManager, stopFn, timeOutExecutor, engineListener, TIMEOUT_MS);
+                searchManager, stopFn, engineListener, TIMEOUT_MS, timeOutExecutor);
     }
 
     @Test
