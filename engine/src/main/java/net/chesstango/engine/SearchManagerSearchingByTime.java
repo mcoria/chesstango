@@ -88,6 +88,7 @@ class SearchManagerSearchingByTime implements SearchManagerState, EngineListener
     public void searchInfo(String searchInfo) {
         // Este metodo no se llama cuando la busqueda se completa por book o tablebase
         countDownLatch.countDown();
+
         engineListener.searchInfo(searchInfo);
     }
 
@@ -102,6 +103,7 @@ class SearchManagerSearchingByTime implements SearchManagerState, EngineListener
         }
 
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
+
         engineListener.searchFinished(searchResult);
     }
 

@@ -70,6 +70,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, EngineListene
     public void searchInfo(String searchInfo) {
         // Este metodo no se llama cuando la busqueda se completa por book o tablebase
         countDownLatch.countDown();
+
         engineListener.searchInfo(searchInfo);
     }
 
@@ -79,6 +80,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, EngineListene
         countDownLatch.countDown();
 
         searchManager.setCurrentSearchManagerState(searchManager.createReadyState());
+
         engineListener.searchFinished(searchResult);
     }
 
