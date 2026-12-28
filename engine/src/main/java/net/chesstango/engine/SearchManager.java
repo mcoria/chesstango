@@ -42,11 +42,11 @@ class SearchManager implements TangoOptions {
     }
 
     synchronized CompletableFuture<SearchResponse> searchInfinite(Game game, SearchListener searchListener) {
-        return currentSearchManagerState.searchDepthImp(game, infiniteDepth, _ -> true, searchListener);
+        return currentSearchManagerState.searchDepthImp(game, infiniteDepth, searchListener);
     }
 
     synchronized CompletableFuture<SearchResponse> searchDepth(Game game, int depth, SearchListener searchListener) {
-        return currentSearchManagerState.searchDepthImp(game, depth, _ -> true, searchListener);
+        return currentSearchManagerState.searchDepthImp(game, depth, searchListener);
     }
 
     synchronized CompletableFuture<SearchResponse> searchTime(Game game, int timeOut, SearchListener searchListener) {

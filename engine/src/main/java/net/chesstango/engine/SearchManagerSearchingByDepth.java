@@ -37,7 +37,7 @@ class SearchManagerSearchingByDepth implements SearchManagerState, SearchListene
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth, Predicate<SearchResultByDepth> searchPredicate, SearchListener searchListener) {
+    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth, SearchListener searchListener) {
         log.warn("Search is in progress");
         return null;
     }
