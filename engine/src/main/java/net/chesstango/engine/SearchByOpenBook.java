@@ -36,10 +36,10 @@ class SearchByOpenBook implements SearchByChain {
     public SearchResponse search(SearchContext context) {
         SearchResponse searchResponse = null;
         if (book != null) {
-            Game game = Game.from(context.getGame());
+            Game game = Game.from(context.game());
             Optional<PolyglotEntry> polyglotEntryOpt = searchByBook(game);
             if (polyglotEntryOpt.isPresent()) {
-                long timeSearching = Duration.between(context.getStartSearchInstant(), Instant.now()).toMillis();
+                long timeSearching = Duration.between(context.startSearchInstant(), Instant.now()).toMillis();
                 searchResponse = createSearchResponse(game, polyglotEntryOpt.get(), timeSearching);
             }
         }

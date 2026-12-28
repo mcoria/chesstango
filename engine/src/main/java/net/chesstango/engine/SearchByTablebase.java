@@ -34,10 +34,10 @@ class SearchByTablebase implements SearchByChain {
     public SearchResponse search(SearchContext context) {
         SearchResponse searchResponse = null;
         if (syzygy != null) {
-            Game game = Game.from(context.getGame());
+            Game game = Game.from(context.game());
             int syzygyResult = searchSyzygyTableBases(game);
             if (syzygyResult != TB_RESULT_FAILED) {
-                long timeSearching = Duration.between(context.getStartSearchInstant(), Instant.now()).toMillis();
+                long timeSearching = Duration.between(context.startSearchInstant(), Instant.now()).toMillis();
                 searchResponse = createSearchResponse(game, syzygyResult, timeSearching);
             }
         }

@@ -87,7 +87,7 @@ class SearchByTree implements SearchByChain {
      */
     @Override
     public SearchResponse search(SearchContext context) {
-        Game game = Game.from(context.getGame());
+        Game game = Game.from(context.game());
         try {
             search.accept(new SetMaxDepthVisitor(depth));
 
@@ -99,7 +99,7 @@ class SearchByTree implements SearchByChain {
 
             log.debug("Tree search move found: {}", searchResult.getBestMove().coordinateEncoding());
 
-            long timeSearching = Duration.between(context.getStartSearchInstant(), Instant.now()).toMillis();
+            long timeSearching = Duration.between(context.startSearchInstant(), Instant.now()).toMillis();
 
             return new SearchByTreeResult(searchResult.getBestMove(), searchResult, timeSearching);
         } catch (RuntimeException e) {

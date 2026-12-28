@@ -40,9 +40,7 @@ public class SearchByOpenBookTest {
 
         Game game = Game.from(FEN.from("r2qkbnr/pp1n1pp1/2p1p2p/3pPb2/3P4/2P2N2/PP2BPPP/RNBQK2R w KQkq - 0 7"));
 
-        SearchContext context = new SearchContext()
-                .setStartSearchInstant(Instant.now())
-                .setGame(game.toPGN());
+        SearchContext context = new SearchContext(game.toPGN(), Instant.now());
 
         SearchResponse response = searchByOpenBook.search(context);
 

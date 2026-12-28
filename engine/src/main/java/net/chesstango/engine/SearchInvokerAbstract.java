@@ -2,13 +2,9 @@ package net.chesstango.engine;
 
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
-import net.chesstango.board.representations.move.SimpleMoveEncoder;
 import net.chesstango.gardel.pgn.PGN;
-import net.chesstango.search.PVMove;
-import net.chesstango.search.SearchResultByDepth;
 
 import java.time.Instant;
-import java.util.function.Consumer;
 
 /**
  * @author Mauricio Coria
@@ -27,9 +23,7 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
         try {
             engineListener.searchStarted();
 
-            SearchContext context = new SearchContext()
-                    .setGame(pgn)
-                    .setStartSearchInstant(Instant.now());
+            SearchContext context = new SearchContext(pgn, Instant.now());
 
             SearchResponse searchResult = searchByChain.search(context);
 

@@ -20,6 +20,7 @@ class SearchInvokerAsync extends SearchInvokerAbstract {
 
     @Override
     public CompletableFuture<SearchResponse> searchImp(Game game, EngineListener engineListener) {
+        log.trace("Searching Async");
         return CompletableFuture.supplyAsync(() -> search(game, engineListener), searchExecutor);
     }
 }

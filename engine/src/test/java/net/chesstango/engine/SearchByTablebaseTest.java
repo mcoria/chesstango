@@ -42,9 +42,7 @@ public class SearchByTablebaseTest {
         when(syzygy.tb_probe_root(any(SyzygyPosition.class), any(int[].class))).thenReturn(0x2002D30);
 
         Game game = Game.from(FEN.from("8/8/8/8/8/8/2Rk4/1K6 b - - 0 1"));
-        SearchContext searchContext = new SearchContext()
-                .setStartSearchInstant(Instant.now())
-                .setGame(game.toPGN());
+        SearchContext searchContext = new SearchContext(game.toPGN(), Instant.now());
 
         SearchResponse result = searchByTablebase.search(searchContext);
 
@@ -60,9 +58,7 @@ public class SearchByTablebaseTest {
         when(syzygy.tb_probe_root(any(SyzygyPosition.class), any(int[].class))).thenReturn(0x1B029A4);
 
         Game game = Game.from(FEN.from("8/8/8/8/8/4k3/2R5/1K6 w - - 0 1"));
-        SearchContext searchContext = new SearchContext()
-                .setStartSearchInstant(Instant.now())
-                .setGame(game.toPGN());
+        SearchContext searchContext = new SearchContext(game.toPGN(), Instant.now());
 
         SearchResponse result = searchByTablebase.search(searchContext);
 
@@ -78,9 +74,7 @@ public class SearchByTablebaseTest {
         when(syzygy.tb_probe_root(any(SyzygyPosition.class), any(int[].class))).thenReturn(0x1DBE2);
 
         Game game = Game.from(FEN.from("8/6P1/8/7K/3k4/8/8/1q6 w - - 0 1"));
-        SearchContext searchContext = new SearchContext()
-                .setStartSearchInstant(Instant.now())
-                .setGame(game.toPGN());
+        SearchContext searchContext = new SearchContext(game.toPGN(), Instant.now());
 
         SearchResponse result = searchByTablebase.search(searchContext);
 
