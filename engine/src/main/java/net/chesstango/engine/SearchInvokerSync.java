@@ -15,10 +15,10 @@ class SearchInvokerSync extends SearchInvokerAbstract {
     }
 
     @Override
-    public CompletableFuture<SearchResponse> search(Game game, EngineListener engineListener) {
+    public CompletableFuture<SearchResponse> search(Game game, TangoSearchListener tangoSearchListener) {
         log.trace("Searching Sync");
 
-        SearchResponse searchResponse = searchImp(game, engineListener);
+        SearchResponse searchResponse = searchImp(game, tangoSearchListener);
 
         return CompletableFuture.completedFuture(searchResponse);
     }

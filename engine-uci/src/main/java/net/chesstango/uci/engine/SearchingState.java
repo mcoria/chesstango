@@ -2,7 +2,7 @@ package net.chesstango.uci.engine;
 
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-import net.chesstango.engine.EngineListener;
+import net.chesstango.engine.TangoSearchListener;
 import net.chesstango.engine.SearchResponse;
 import net.chesstango.goyeneche.UCIEngine;
 import net.chesstango.goyeneche.requests.*;
@@ -18,7 +18,7 @@ import net.chesstango.goyeneche.responses.UCIResponse;
  * @author Mauricio Coria
  */
 @Slf4j
-class SearchingState implements UCIEngine, EngineListener {
+class SearchingState implements UCIEngine, TangoSearchListener {
     private final UciTango uciTango;
 
     @Setter

@@ -13,19 +13,19 @@ import java.util.concurrent.CompletableFuture;
  * @author Mauricio Coria
  */
 public class Session {
+    private final SearchManager searchManager;
+
     @Getter
     private final FEN fen;
 
     /**
-     * Resultado de las busquedas efectuadas durante el juego.
+     * Resultados de busquedas efectuadas durante la session.
      */
     @Getter
     private final List<SearchResponse> searchResults = new ArrayList<>();
 
-    private final SearchManager searchManager;
-
     @Setter
-    private EngineListener engineListener;
+    private TangoSearchListener tangoSearchListener;
 
     @Setter
     private List<String> moves;
@@ -33,25 +33,25 @@ public class Session {
     Session(SearchManager searchManager, FEN fen) {
         this.searchManager = searchManager;
         this.fen = fen;
-        this.searchManager.setEngineListener(new EngineListener() {
+        this.searchManager.setTangoSearchListener(new TangoSearchListener() {
             @Override
             public void searchStarted() {
-                if (engineListener != null) {
-                    engineListener.searchStarted();
+                if (tangoSearchListener != null) {
+                    tangoSearchListener.searchStarted();
                 }
             }
 
             @Override
             public void searchInfo(String searchByDepthResult) {
-                if (engineListener != null) {
-                    engineListener.searchInfo(searchByDepthResult);
+                if (tangoSearchListener != null) {
+                    tangoSearchListener.searchInfo(searchByDepthResult);
                 }
             }
 
             @Override
             public void searchFinished(SearchResponse searchMoveResult) {
-                if (engineListener != null) {
-                    engineListener.searchFinished(searchMoveResult);
+                if (tangoSearchListener != null) {
+                    tangoSearchListener.searchFinished(searchMoveResult);
                 }
                 searchResults.add(searchMoveResult);
             }

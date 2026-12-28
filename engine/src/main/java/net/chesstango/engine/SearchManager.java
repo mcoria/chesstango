@@ -28,7 +28,7 @@ class SearchManager implements TangoOptions {
     private volatile SearchManagerState currentSearchManagerState;
 
     @Setter
-    private volatile EngineListener engineListener;
+    private volatile TangoSearchListener tangoSearchListener;
 
     SearchManager(int infiniteDepth,
                   SearchByTree searchByTree,
@@ -105,10 +105,10 @@ class SearchManager implements TangoOptions {
     }
 
     SearchManagerSearchingByTime createSearchingByTimeState(int timeOut) {
-        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, engineListener, timeOut, timeOutExecutor);
+        return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, tangoSearchListener, timeOut, timeOutExecutor);
     }
 
     SearchManagerSearchingByDepth createSearchingByDepthState() {
-        return new SearchManagerSearchingByDepth(this, searchByTree::stopSearching, engineListener);
+        return new SearchManagerSearchingByDepth(this, searchByTree::stopSearching, tangoSearchListener);
     }
 }

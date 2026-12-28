@@ -10,5 +10,5 @@ import java.util.concurrent.CompletableFuture;
 @FunctionalInterface
 interface SearchInvoker {
     CompletableFuture<SearchResponse> search(Game game,
-                                             EngineListener engineListener);
+                                             TangoSearchListener tangoSearchListener);
 }

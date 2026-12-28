@@ -99,7 +99,7 @@ class SearchManagerReady implements SearchManagerState {
     }
 
 
-    Consumer<SearchResultByDepth> adaptEngineListener(EngineListener engineListener) {
+    Consumer<SearchResultByDepth> adaptEngineListener(TangoSearchListener tangoSearchListener) {
         return searchResultByDepth -> {
             String pv = simpleMoveEncoder
                     .encode(searchResultByDepth
@@ -111,7 +111,7 @@ class SearchManagerReady implements SearchManagerState {
                     );
             String infoStr = String.format("depth %d seldepth %d pv %s", searchResultByDepth.getDepth(), searchResultByDepth.getDepth(), pv);
 
-            engineListener.searchInfo(infoStr);
+            tangoSearchListener.searchInfo(infoStr);
         };
     }
 }

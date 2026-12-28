@@ -1,11 +1,11 @@
 package net.chesstango.engine;
 
 /**
- * Receives notifications about the lifecycle and progress of an engine search.
+ * Receives notifications about the engine search lifecycle.
  *
  * @author Mauricio Coria
  */
-public interface EngineListener {
+public interface TangoSearchListener {
     /**
      * Invoked when the engine starts a search.
      */

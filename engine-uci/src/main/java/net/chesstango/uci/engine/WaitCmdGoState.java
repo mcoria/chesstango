@@ -52,7 +52,7 @@ class WaitCmdGoState implements UCIEngine {
 
     @Override
     public void do_go(ReqGo cmdGo) {
-        uciTango.setSessionSearchListener(searchingState);
+        uciTango.setEngineListener(searchingState);
 
         uciTango.changeState(searchingState);
 
