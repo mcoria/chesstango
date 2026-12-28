@@ -67,6 +67,8 @@ public class SearchManagerTest {
                 });
 
         searchManager = new SearchManager(INFINITE_DEPTH, searchByTree, searchByAggregator, timeMgmt, searchInvoker, timeOutExecutor);
+
+        searchManager.setEngineListener(listener);
     }
 
     @AfterEach
@@ -76,7 +78,7 @@ public class SearchManagerTest {
 
     @Test
     public void test_SearchInfinite() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchInfinite(game, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchInfinite(game);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -88,7 +90,7 @@ public class SearchManagerTest {
 
     @Test
     public void test_SearchDepth() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchDepth(game, 3, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchDepth(game, 3);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -99,7 +101,7 @@ public class SearchManagerTest {
 
     @Test
     public void test_SearchTime_NoTimeOut() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchTime(game, 10000, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchTime(game, 10000);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -110,7 +112,7 @@ public class SearchManagerTest {
 
     @Test
     public void test_SearchTime_TimeOut() {
-        Future<SearchResponse> searchResultFuture = searchManager.searchTime(game, 100, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchTime(game, 100);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, times(1)).stopSearching();
@@ -123,7 +125,7 @@ public class SearchManagerTest {
     public void test_SearchFast_NoTimeOut() {
         when(timeMgmt.getTimeOut(any(Game.class), any(Integer.class), any(Integer.class), any(Integer.class), any(Integer.class))).thenReturn(5000);
 
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 60000, 0, 60000, 0, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 60000, 0, 60000, 0);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -136,7 +138,7 @@ public class SearchManagerTest {
     public void test_SearchFast_TimeOut() {
         when(timeMgmt.getTimeOut(any(Game.class), any(Integer.class), any(Integer.class), any(Integer.class), any(Integer.class))).thenReturn(100);
 
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 60000, 0, 60000, 0, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 60000, 0, 60000, 0);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, times(1)).stopSearching();
@@ -148,7 +150,7 @@ public class SearchManagerTest {
     @Test
     public void test_SearchFast_ZeroTime() {
         // Observar que wTime = 0, lo cual es un valor invalido
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 0, 0, 60000, 0, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, 0, 0, 60000, 0);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, never()).stopSearching();
@@ -160,7 +162,7 @@ public class SearchManagerTest {
     @Test
     public void test_SearchFast_NegativeTime() {
         // Observar que wTime = 0, lo cual es un valor invalido
-        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, -60000, 0, 60000, 0, listener);
+        Future<SearchResponse> searchResultFuture = searchManager.searchFast (game, -60000, 0, 60000, 0);
 
         verify(searchInvoker).searchImp(eq(game), any(EngineListener.class));
         verify(searchByTree, never()).stopSearching();

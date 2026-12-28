@@ -29,13 +29,13 @@ class SearchManagerSearchingByDepth implements SearchManagerState, EngineListene
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs, EngineListener engineListener) {
+    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs) {
         log.warn("Search is in progress");
         return null;
     }
 
     @Override
-    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth, EngineListener engineListener) {
+    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth) {
         log.warn("Search is in progress");
         return null;
     }

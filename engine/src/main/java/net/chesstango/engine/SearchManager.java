@@ -1,5 +1,6 @@
 package net.chesstango.engine;
 
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
 import net.chesstango.gardel.fen.FEN;
@@ -25,6 +26,9 @@ class SearchManager implements TangoOptions {
     private final ScheduledExecutorService timeOutExecutor;
 
     private volatile SearchManagerState currentSearchManagerState;
+
+    @Setter
+    private volatile EngineListener engineListener;
 
     SearchManager(int infiniteDepth,
                   SearchByTree searchByTree,
@@ -56,31 +60,31 @@ class SearchManager implements TangoOptions {
         currentSearchManagerState.setHashSize(hashSizeMB);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchInfinite(Game game, EngineListener engineListener) {
-        return currentSearchManagerState.searchDepthImp(game, infiniteDepth, engineListener);
+    synchronized CompletableFuture<SearchResponse> searchInfinite(Game game) {
+        return currentSearchManagerState.searchDepthImp(game, infiniteDepth);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchDepth(Game game, int depth, EngineListener engineListener) {
-        return currentSearchManagerState.searchDepthImp(game, depth, engineListener);
+    synchronized CompletableFuture<SearchResponse> searchDepth(Game game, int depth) {
+        return currentSearchManagerState.searchDepthImp(game, depth);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchTime(Game game, int timeOut, EngineListener engineListener) {
+    synchronized CompletableFuture<SearchResponse> searchTime(Game game, int timeOut) {
         if (timeOut <= 0) {
-            return searchInfinite(game, engineListener);
+            return searchInfinite(game);
         }
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut, engineListener);
+        return currentSearchManagerState.searchTimeOutImp(game, timeOut);
     }
 
-    synchronized CompletableFuture<SearchResponse> searchFast(Game game, int wTime, int wInc, int bTime, int bInc, EngineListener engineListener) {
+    synchronized CompletableFuture<SearchResponse> searchFast(Game game, int wTime, int wInc, int bTime, int bInc) {
         if (WHITE.equals(game.getPosition().getCurrentTurn()) && (wTime <= 0 || wInc < 0)) {
-            return searchInfinite(game, engineListener);
+            return searchInfinite(game);
         } else if (BLACK.equals(game.getPosition().getCurrentTurn()) && (bTime <= 0 || bInc < 0)) {
-            return searchInfinite(game, engineListener);
+            return searchInfinite(game);
         }
 
         int timeOut = timeMgmt.getTimeOut(game, wTime, wInc, bTime, bInc);
 
-        return currentSearchManagerState.searchTimeOutImp(game, timeOut, engineListener);
+        return currentSearchManagerState.searchTimeOutImp(game, timeOut);
     }
 
     synchronized void stopSearching() {
@@ -100,11 +104,11 @@ class SearchManager implements TangoOptions {
         return new SearchManagerReady(this, searchInvoker, searchByTree, tangoOptions, timeMgmt, infiniteDepth);
     }
 
-    SearchManagerSearchingByTime createSearchingByTimeState(int timeOut, EngineListener engineListener) {
+    SearchManagerSearchingByTime createSearchingByTimeState(int timeOut) {
         return new SearchManagerSearchingByTime(this, searchByTree::stopSearching, timeOutExecutor, engineListener, timeOut);
     }
 
-    SearchManagerSearchingByDepth createSearchingByDepthState(EngineListener engineListener) {
+    SearchManagerSearchingByDepth createSearchingByDepthState() {
         return new SearchManagerSearchingByDepth(this, searchByTree::stopSearching, engineListener);
     }
 }

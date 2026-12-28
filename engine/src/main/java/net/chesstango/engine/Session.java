@@ -59,22 +59,24 @@ public class Session {
                 searchResults.add(searchMoveResult);
             }
         };
+
+        searchManager.setEngineListener(sessionEngineListener);
     }
 
     public CompletableFuture<SearchResponse> goInfinite() {
-        return searchManager.searchInfinite(getGame(), sessionEngineListener);
+        return searchManager.searchInfinite(getGame());
     }
 
     public CompletableFuture<SearchResponse> goDepth(int depth) {
-        return searchManager.searchDepth(getGame(), depth, sessionEngineListener);
+        return searchManager.searchDepth(getGame(), depth);
     }
 
     public CompletableFuture<SearchResponse> goTime(int timeOut) {
-        return searchManager.searchTime(getGame(), timeOut, sessionEngineListener);
+        return searchManager.searchTime(getGame(), timeOut);
     }
 
     public CompletableFuture<SearchResponse> goFast(int wTime, int wInc, int bTime, int bInc) {
-        return searchManager.searchFast(getGame(), wTime, wInc, bTime, bInc, sessionEngineListener);
+        return searchManager.searchFast(getGame(), wTime, wInc, bTime, bInc);
     }
 
     public void stopSearching() {

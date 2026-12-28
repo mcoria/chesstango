@@ -36,32 +36,30 @@ class SearchManagerReady implements SearchManagerState {
 
     @Override
     public CompletableFuture<SearchResponse> searchDepthImp(Game game,
-                                                            int depth,
-                                                            EngineListener engineListener) {
+                                                            int depth) {
 
         log.debug("Searching by depth {}", depth);
 
-        SearchManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState(engineListener);
-
-        searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
         searchByTree.setDepth(depth);
         searchByTree.setSearchResultByDepthPredicate(_ -> true);
+
+        SearchManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState();
+        searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
 
         return searchInvoker.searchImp(game, searchManagerSearchingByDepth);
     }
 
     @Override
     public CompletableFuture<SearchResponse> searchTimeOutImp(Game game,
-                                                              int timeOutMs,
-                                                              EngineListener engineListener) {
+                                                              int timeOutMs) {
 
         log.debug("Searching by time {} ms", timeOutMs);
 
-        SearchManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs, engineListener);
-
-        searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
         searchByTree.setDepth(infiniteDepth);
         searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
+
+        SearchManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs);
+        searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
 
         return searchInvoker.searchImp(game, searchManagerSearchingByTime);
     }
