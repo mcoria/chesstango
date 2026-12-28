@@ -2,11 +2,15 @@ package net.chesstango.engine;
 
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.board.Game;
+import net.chesstango.board.representations.move.SimpleMoveEncoder;
 import net.chesstango.gardel.fen.FEN;
+import net.chesstango.search.PVMove;
+import net.chesstango.search.SearchResultByDepth;
 
 import java.nio.file.Path;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 /**
  * @author Mauricio Coria
@@ -19,6 +23,8 @@ class SearchManagerReady implements SearchManagerState {
     private final TangoOptions tangoOptions;
     private final TimeMgmt timeMgmt;
     private final int infiniteDepth;
+
+    private final SimpleMoveEncoder simpleMoveEncoder = SimpleMoveEncoder.INSTANCE;
 
     SearchManagerReady(SearchManager searchManager,
                        SearchInvoker searchInvoker,
@@ -40,11 +46,12 @@ class SearchManagerReady implements SearchManagerState {
 
         log.debug("Searching by depth {}", depth);
 
-        searchByTree.setDepth(depth);
-        searchByTree.setSearchResultByDepthPredicate(_ -> true);
-
         SearchManagerSearchingByDepth searchManagerSearchingByDepth = searchManager.createSearchingByDepthState();
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByDepth);
+
+        searchByTree.setDepth(depth);
+        searchByTree.setSearchResultByDepthPredicate(_ -> true);
+        searchByTree.setSearchResultByDepthConsumer(wrapSearchListener(searchManagerSearchingByDepth));
 
         return searchInvoker.searchImp(game, searchManagerSearchingByDepth);
     }
@@ -55,11 +62,12 @@ class SearchManagerReady implements SearchManagerState {
 
         log.debug("Searching by time {} ms", timeOutMs);
 
-        searchByTree.setDepth(infiniteDepth);
-        searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
-
         SearchManagerSearchingByTime searchManagerSearchingByTime = searchManager.createSearchingByTimeState(timeOutMs);
         searchManager.setCurrentSearchManagerState(searchManagerSearchingByTime);
+
+        searchByTree.setDepth(infiniteDepth);
+        searchByTree.setSearchResultByDepthPredicate(searchInfo -> timeMgmt.keepSearching(game, timeOutMs, searchInfo));
+        searchByTree.setSearchResultByDepthConsumer(wrapSearchListener(searchManagerSearchingByTime));
 
         return searchInvoker.searchImp(game, searchManagerSearchingByTime);
     }
@@ -88,5 +96,22 @@ class SearchManagerReady implements SearchManagerState {
     @Override
     public void setHashSize(int hashSizeMB) {
         tangoOptions.setHashSize(hashSizeMB);
+    }
+
+
+    Consumer<SearchResultByDepth> wrapSearchListener(EngineListener engineListener) {
+        return searchResultByDepth -> {
+            String pv = simpleMoveEncoder
+                    .encode(searchResultByDepth
+                            .getPrincipalVariation()
+                            .pvMoves()
+                            .stream()
+                            .map(PVMove::move)
+                            .toList()
+                    );
+            String infoStr = String.format("depth %d seldepth %d pv %s", searchResultByDepth.getDepth(), searchResultByDepth.getDepth(), pv);
+
+            engineListener.searchInfo(infoStr);
+        };
     }
 }

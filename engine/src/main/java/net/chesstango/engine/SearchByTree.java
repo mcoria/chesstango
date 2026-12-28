@@ -21,6 +21,7 @@ import net.chesstango.search.visitors.SetSearchPredicateVisitor;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 /**
@@ -44,6 +45,12 @@ class SearchByTree implements SearchByChain {
     @Setter
     private Predicate<SearchResultByDepth> searchResultByDepthPredicate;
 
+
+    /**
+     * Consumer that processes the search results at each depth level during the search operation.
+     */
+    @Setter
+    private Consumer<SearchResultByDepth> searchResultByDepthConsumer;
 
 
     SearchByTree(TangoFactory tangoFactory, Config config) {
@@ -86,7 +93,7 @@ class SearchByTree implements SearchByChain {
 
             search.accept(new SetSearchPredicateVisitor(searchResultByDepthPredicate));
 
-            search.accept(new SetSearchByDepthListenerVisitor(context.getSearchResultByDepthConsumer()));
+            search.accept(new SetSearchByDepthListenerVisitor(searchResultByDepthConsumer));
 
             SearchResult searchResult = search.startSearch(game);
 

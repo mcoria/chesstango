@@ -31,9 +31,4 @@ class SearchContext {
      * Instant representing the start time of the search operation.
      */
     private Instant startSearchInstant;
-
-    /**
-     * Consumer that processes the search results at each depth level during the search operation.
-     */
-    private Consumer<SearchResultByDepth> searchResultByDepthConsumer;
 }
