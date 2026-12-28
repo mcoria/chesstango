@@ -41,6 +41,21 @@ class SearchManager implements TangoOptions {
         setCurrentSearchManagerState(createReadyState());
     }
 
+    @Override
+    public void setPolyglotFile(Path polyglotFile) {
+        currentSearchManagerState.setPolyglotFile(polyglotFile);
+    }
+
+    @Override
+    public void setSyzygyPath(Set<Path> syzygyDirs) {
+        currentSearchManagerState.setSyzygyPath(syzygyDirs);
+    }
+
+    @Override
+    public void setHashSize(int hashSizeMB) {
+        currentSearchManagerState.setHashSize(hashSizeMB);
+    }
+
     synchronized CompletableFuture<SearchResponse> searchInfinite(Game game, SearchListener searchListener) {
         return currentSearchManagerState.searchDepthImp(game, infiniteDepth, searchListener);
     }
@@ -74,21 +89,6 @@ class SearchManager implements TangoOptions {
 
     synchronized Session newSession(FEN fen) {
         return currentSearchManagerState.newSessionImp(fen);
-    }
-
-    @Override
-    public void setPolyglotFile(Path polyglotFile) {
-        currentSearchManagerState.setPolyglotFile(polyglotFile);
-    }
-
-    @Override
-    public void setSyzygyPath(Set<Path> syzygyDirs) {
-        currentSearchManagerState.setSyzygyPath(syzygyDirs);
-    }
-
-    @Override
-    public void setHashSize(int hashSizeMB) {
-        currentSearchManagerState.setHashSize(hashSizeMB);
     }
 
     synchronized void setCurrentSearchManagerState(SearchManagerState currentSearchManagerState) {
