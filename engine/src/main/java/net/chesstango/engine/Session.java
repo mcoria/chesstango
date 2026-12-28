@@ -24,8 +24,6 @@ public class Session {
 
     private final SearchManager searchManager;
 
-    private final EngineListener sessionEngineListener;
-
     @Setter
     private EngineListener engineListener;
 
@@ -35,8 +33,7 @@ public class Session {
     Session(SearchManager searchManager, FEN fen) {
         this.searchManager = searchManager;
         this.fen = fen;
-
-        this.sessionEngineListener = new EngineListener() {
+        this.searchManager.setEngineListener(new EngineListener() {
             @Override
             public void searchStarted() {
                 if (engineListener != null) {
@@ -58,9 +55,7 @@ public class Session {
                 }
                 searchResults.add(searchMoveResult);
             }
-        };
-
-        searchManager.setEngineListener(sessionEngineListener);
+        });
     }
 
     public CompletableFuture<SearchResponse> goInfinite() {
