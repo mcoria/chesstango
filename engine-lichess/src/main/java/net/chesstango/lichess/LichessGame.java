@@ -103,7 +103,7 @@ public class LichessGame implements Runnable, TangoListener {
 
         this.session = tango.newSession(startPosition);
 
-        this.session.setTangoListener(this);
+        this.tango.setTangoListener(this);
 
         gameState(gameFullEvent.state());
     }

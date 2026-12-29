@@ -55,6 +55,10 @@ public class Tango implements AutoCloseable {
         return manager.newSession(fen);
     }
 
+    public void setTangoListener(TangoListener tangoListener) {
+        manager.setTangoListener(tangoListener);
+    }
+
     public void setPolyglotFile(Path polyglotFile) {
         manager.setPolyglotFile(polyglotFile);
     }

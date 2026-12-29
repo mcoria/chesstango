@@ -54,8 +54,6 @@ class WaitCmdGoState implements UCIEngine {
 
     @Override
     public void do_go(ReqGo cmdGo) {
-        uciTango.setEngineListener(searchingState);
-
         uciTango.changeState(searchingState);
 
         cmdGo.execute(cmdGoExecutor);

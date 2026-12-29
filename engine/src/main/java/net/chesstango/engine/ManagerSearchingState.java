@@ -71,7 +71,6 @@ class ManagerSearchingState implements ManagerState, TangoListener {
     }
 
 
-
     @Override
     public void setPolyglotFile(Path polyglotFile) {
         log.warn("Search is in progress");

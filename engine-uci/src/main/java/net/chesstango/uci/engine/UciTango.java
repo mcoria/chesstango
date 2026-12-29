@@ -121,6 +121,8 @@ public class UciTango extends AbstractUCIEngine {
 
         searchingState.setWaitCmdPositionState(waitCmdPositionState);
 
+        tango.setTangoListener(searchingState);
+
         // set the initial state to wait for the UCI command
         changeState(waitCmdUciState);
     }
@@ -186,10 +188,6 @@ public class UciTango extends AbstractUCIEngine {
 
     void stopSearching() {
         session.stopSearching();
-    }
-
-    void setEngineListener(TangoListener tangoListener) {
-        session.setTangoListener(tangoListener);
     }
 
     void setPolyglotFile(String polyglotFileStr) {

@@ -64,8 +64,4 @@ public class Session {
         searchResults.add(response);
         return response;
     }
-
-    public void setTangoListener(TangoListener tangoListener) {
-        manager.setTangoListener(tangoListener);
-    }
 }
