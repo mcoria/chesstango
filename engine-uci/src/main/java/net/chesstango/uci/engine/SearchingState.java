@@ -1,6 +1,8 @@
 package net.chesstango.uci.engine;
 
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import net.chesstango.engine.SearchResponse;
 import net.chesstango.engine.TangoListener;
 import net.chesstango.goyeneche.UCIEngine;
 import net.chesstango.goyeneche.requests.*;
@@ -18,6 +20,9 @@ import net.chesstango.goyeneche.responses.UCIResponse;
 @Slf4j
 class SearchingState implements UCIEngine, TangoListener {
     private final UciTango uciTango;
+
+    @Setter
+    private WaitCmdPositionState waitCmdPositionState;
 
     SearchingState(UciTango uciTango) {
         this.uciTango = uciTango;
@@ -57,6 +62,14 @@ class SearchingState implements UCIEngine, TangoListener {
     @Override
     public void searchInfo(String searchInfo) {
         uciTango.reply(this, UCIResponse.info(searchInfo));
+    }
+
+    Void onSearchCompleted(SearchResponse response) {
+        String selectedMoveStr = response.move().coordinateEncoding();
+
+        uciTango.reply(waitCmdPositionState, UCIResponse.bestMove(selectedMoveStr));
+
+        return null;
     }
 
 }

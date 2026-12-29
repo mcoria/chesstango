@@ -2,7 +2,6 @@ package net.chesstango.uci.engine;
 
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-import net.chesstango.engine.SearchResponse;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.goyeneche.UCIEngine;
 import net.chesstango.goyeneche.requests.*;
@@ -10,7 +9,7 @@ import net.chesstango.goyeneche.responses.UCIResponse;
 
 /**
  * The WaitCmdGoState class represents a specific state in the State design pattern implementation for the UCI engine workflow in a chess engine.
- * It handles the "go" command and transitions the UCI engine to the SearchingState after processing the command.
+ * It handles the "go" command and transitions the UCI engine to the SearchingState as intermediate state.
  *
  * @author Mauricio Coria
  */
@@ -96,7 +95,7 @@ class WaitCmdGoState implements UCIEngine {
         uciTango
                 .getSession()
                 .goInfinite()
-                .thenApply(this::reply)
+                .thenApply(searchingState::onSearchCompleted)
                 .exceptionally(e -> handleGoException("goInfinite", e));
     }
 
@@ -104,35 +103,27 @@ class WaitCmdGoState implements UCIEngine {
     void goDepth(int depth) {
         uciTango.getSession()
                 .goDepth(depth)
-                .thenApply(this::reply)
+                .thenApply(searchingState::onSearchCompleted)
                 .exceptionally(e -> handleGoException("goDepth", e));
     }
 
     void goTime(int timeOut) {
         uciTango.getSession()
                 .goTime(timeOut)
-                .thenApply(this::reply)
+                .thenApply(searchingState::onSearchCompleted)
                 .exceptionally(e -> handleGoException("goTime", e));
     }
 
     void goFast(int wTime, int bTime, int wInc, int bInc) {
         uciTango.getSession()
                 .goFast(wTime, wInc, bTime, bInc)
-                .thenApply(this::reply)
+                .thenApply(searchingState::onSearchCompleted)
                 .exceptionally(e -> handleGoException("goFast", e));
     }
 
     Void handleGoException(String goName, Throwable e) {
         log.error("Error during {}", goName, e);
         System.exit(-1);
-        return null;
-    }
-
-    Void reply(SearchResponse response) {
-        String selectedMoveStr = response.move().coordinateEncoding();
-
-        uciTango.reply(waitCmdPositionState, UCIResponse.bestMove(selectedMoveStr));
-
         return null;
     }
 }

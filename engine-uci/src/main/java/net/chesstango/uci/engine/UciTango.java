@@ -3,7 +3,10 @@ package net.chesstango.uci.engine;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
-import net.chesstango.engine.*;
+import net.chesstango.engine.Config;
+import net.chesstango.engine.Session;
+import net.chesstango.engine.Tango;
+import net.chesstango.engine.TangoListener;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.goyeneche.AbstractUCIEngine;
 import net.chesstango.goyeneche.UCICommand;
@@ -115,6 +118,8 @@ public class UciTango extends AbstractUCIEngine {
 
         waitCmdGoState.setSearchingState(searchingState);
         waitCmdGoState.setWaitCmdPositionState(waitCmdPositionState);
+
+        searchingState.setWaitCmdPositionState(waitCmdPositionState);
 
         // set the initial state to wait for the UCI command
         changeState(waitCmdUciState);
