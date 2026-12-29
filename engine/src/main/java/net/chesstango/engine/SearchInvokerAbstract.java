@@ -27,7 +27,7 @@ abstract class SearchInvokerAbstract implements SearchInvoker {
 
             SearchResponse searchResult = searchByChain.search(context);
 
-            tangoListener.searchFinished(searchResult);
+            tangoListener.searchFinished();
 
             return searchResult;
         } catch (RuntimeException e) {

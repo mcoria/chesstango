@@ -145,7 +145,7 @@ public class SearchManagerSearchingByTimeStateTest {
             assertFalse(stopFuture.isDone());
             verifyNoInteractions(stopFn);
 
-            searchManagerSearchingByTimeState.searchFinished(searchResponse);
+            searchManagerSearchingByTimeState.searchFinished();
             searchFinished = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
@@ -153,11 +153,11 @@ public class SearchManagerSearchingByTimeStateTest {
             verify(manager).setManagerState(readyState);
             verify(manager).createReadyState();
             verify(tangoListener).searchStarted();
-            verify(tangoListener).searchFinished(searchResponse);
+            verify(tangoListener).searchFinished();
             verify(stopFn).run();
         } finally {
             if (!searchFinished) {
-                searchManagerSearchingByTimeState.searchFinished(searchResponse);
+                searchManagerSearchingByTimeState.searchFinished();
             }
             executor.shutdownNow();
         }

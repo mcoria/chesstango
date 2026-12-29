@@ -120,17 +120,17 @@ public class SearchManagerSearchingByDepthStateTest {
             assertFalse(stopFuture.isDone());
             verifyNoInteractions(stopFn);
 
-            searchManagerSearchingByDepthState.searchFinished(searchResponse);
+            searchManagerSearchingByDepthState.searchFinished();
             searchFinished = true;
             stopFuture.get(2, TimeUnit.SECONDS);
 
             verify(manager).setManagerState(readyState);
             verify(manager).createReadyState();
-            verify(tangoListener).searchFinished(searchResponse);
+            verify(tangoListener).searchFinished();
             verify(stopFn).run();
         } finally {
             if (!searchFinished) {
-                searchManagerSearchingByDepthState.searchFinished(searchResponse);
+                searchManagerSearchingByDepthState.searchFinished();
             }
             executor.shutdownNow();
         }

@@ -1,10 +1,14 @@
 package net.chesstango.uci.engine;
 
+import net.chesstango.board.moves.Move;
 import net.chesstango.engine.Config;
+import net.chesstango.engine.SearchResponse;
 import net.chesstango.engine.Session;
 import net.chesstango.engine.Tango;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.goyeneche.requests.UCIRequest;
+import net.chesstango.goyeneche.responses.UCIResponse;
+import net.chesstango.goyeneche.stream.UCIOutputStream;
 import net.chesstango.goyeneche.stream.UCIOutputStreamToStringAdapter;
 import net.chesstango.goyeneche.stream.strings.StringConsumer;
 import org.junit.jupiter.api.Test;
@@ -17,11 +21,13 @@ import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 import static net.chesstango.uci.engine.UciOption.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.when;
 
 /**
  * @author Mauricio Coria
@@ -106,7 +112,12 @@ public class UciTangoTest {
 
     @Test
     public void shouldExecutePositionWithSingleMove() {
+        SearchResponse searchResponse = mock(SearchResponse.class);
+        Move move = mock(Move.class);
         when(tango.newSession(any())).thenReturn(session);
+        when(session.goInfinite()).thenReturn(CompletableFuture.completedFuture(searchResponse));
+        when(searchResponse.move()).thenReturn(move);
+        when(move.coordinateEncoding()).thenReturn("e7e5");
 
         UCIOutputStreamToStringAdapter outputStream = new UCIOutputStreamToStringAdapter(new StringConsumer(new OutputStreamWriter(System.out)));
 
@@ -127,7 +138,12 @@ public class UciTangoTest {
 
     @Test
     public void shouldExecutePositionWithLongMoveSequence() {
+        SearchResponse searchResponse = mock(SearchResponse.class);
+        Move move = mock(Move.class);
         when(tango.newSession(any())).thenReturn(session);
+        when(session.goDepth(5)).thenReturn(CompletableFuture.completedFuture(searchResponse));
+        when(searchResponse.move()).thenReturn(move);
+        when(move.coordinateEncoding()).thenReturn("e7e5");
 
         UCIOutputStreamToStringAdapter outputStream = new UCIOutputStreamToStringAdapter(new StringConsumer(new OutputStreamWriter(System.out)));
 
@@ -148,7 +164,12 @@ public class UciTangoTest {
 
     @Test
     public void shouldExecutePositionWithComplexGameMoves() {
+        SearchResponse searchResponse = mock(SearchResponse.class);
+        Move move = mock(Move.class);
         when(tango.newSession(any())).thenReturn(session);
+        when(session.goFast(1000, 10, 2000, 20)).thenReturn(CompletableFuture.completedFuture(searchResponse));
+        when(searchResponse.move()).thenReturn(move);
+        when(move.coordinateEncoding()).thenReturn("e7e5");
 
         UCIOutputStreamToStringAdapter outputStream = new UCIOutputStreamToStringAdapter(new StringConsumer(new OutputStreamWriter(System.out)));
 

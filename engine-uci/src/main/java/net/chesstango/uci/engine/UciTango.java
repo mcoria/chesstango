@@ -3,10 +3,7 @@ package net.chesstango.uci.engine;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
-import net.chesstango.engine.Config;
-import net.chesstango.engine.TangoListener;
-import net.chesstango.engine.Session;
-import net.chesstango.engine.Tango;
+import net.chesstango.engine.*;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.goyeneche.AbstractUCIEngine;
 import net.chesstango.goyeneche.UCICommand;
@@ -119,8 +116,6 @@ public class UciTango extends AbstractUCIEngine {
         waitCmdGoState.setSearchingState(searchingState);
         waitCmdGoState.setWaitCmdPositionState(waitCmdPositionState);
 
-        searchingState.setWaitCmdPositionState(waitCmdPositionState);
-
         // set the initial state to wait for the UCI command
         changeState(waitCmdUciState);
     }
@@ -186,38 +181,6 @@ public class UciTango extends AbstractUCIEngine {
 
     void stopSearching() {
         session.stopSearching();
-    }
-
-    void goInfinite() {
-        session.goInfinite().exceptionally(e -> {
-            log.error("Error during goInfinite", e);
-            System.exit(-1);
-            return null;
-        });
-    }
-
-    void goDepth(int depth) {
-        session.goDepth(depth).exceptionally(e -> {
-            log.error("Error during goDepth", e);
-            System.exit(-1);
-            return null;
-        });
-    }
-
-    void goTime(int timeOut) {
-        session.goTime(timeOut).exceptionally(e -> {
-            log.error("Error during goTime", e);
-            System.exit(-1);
-            return null;
-        });
-    }
-
-    void goFast(int wTime, int bTime, int wInc, int bInc) {
-        session.goFast(wTime, wInc, bTime, bInc).exceptionally(e -> {
-            log.error("Error during goTime", e);
-            System.exit(-1);
-            return null;
-        });
     }
 
     void setEngineListener(TangoListener tangoListener) {

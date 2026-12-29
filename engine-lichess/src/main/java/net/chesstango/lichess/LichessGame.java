@@ -81,8 +81,8 @@ public class LichessGame implements Runnable, TangoListener {
     }
 
     @Override
-    public void searchFinished(SearchResponse searchResult) {
-        log.info("[{}] Search finished {}", gameId, searchResult);
+    public void searchFinished() {
+        log.info("[{}] Search finished", gameId);
     }
 
     private void gameFull(GameStateEvent.Full gameFullEvent) {

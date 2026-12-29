@@ -62,7 +62,7 @@ public class ManagerTest {
                     Thread.sleep(1000);
                     listener.searchInfo("Info");
                     Thread.sleep(1000);
-                    listener.searchFinished(expectedResult);
+                    listener.searchFinished();
                     return CompletableFuture.completedFuture(expectedResult);
                 });
 
@@ -183,6 +183,6 @@ public class ManagerTest {
     private void assertSearchListener() {
         verify(listener).searchStarted();
         verify(listener).searchInfo("Info");
-        verify(listener).searchFinished(expectedResult);
+        verify(listener).searchFinished();
     }
 }

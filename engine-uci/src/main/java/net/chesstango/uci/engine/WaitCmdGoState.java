@@ -1,6 +1,8 @@
 package net.chesstango.uci.engine;
 
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import net.chesstango.engine.SearchResponse;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.goyeneche.UCIEngine;
 import net.chesstango.goyeneche.requests.*;
@@ -12,6 +14,7 @@ import net.chesstango.goyeneche.responses.UCIResponse;
  *
  * @author Mauricio Coria
  */
+@Slf4j
 class WaitCmdGoState implements UCIEngine {
     private final ReqGoExecutor cmdGoExecutor;
 
@@ -28,22 +31,22 @@ class WaitCmdGoState implements UCIEngine {
         this.cmdGoExecutor = new ReqGoExecutor() {
             @Override
             public void go(ReqGoInfinite cmdGoInfinite) {
-                uciTango.goInfinite();
+                goInfinite();
             }
 
             @Override
             public void go(ReqGoDepth cmdGoDepth) {
-                uciTango.goDepth(cmdGoDepth.getDepth());
+                goDepth(cmdGoDepth.getDepth());
             }
 
             @Override
             public void go(ReqGoTime cmdGoTime) {
-                uciTango.goTime(cmdGoTime.getTimeOut());
+                goTime(cmdGoTime.getTimeOut());
             }
 
             @Override
             public void go(ReqGoFast cmdGoFast) {
-                uciTango.goFast(cmdGoFast.getWTime(), cmdGoFast.getBTime(), cmdGoFast.getWInc(), cmdGoFast.getBInc());
+                goFast(cmdGoFast.getWTime(), cmdGoFast.getBTime(), cmdGoFast.getWInc(), cmdGoFast.getBInc());
             }
         };
 
@@ -86,5 +89,50 @@ class WaitCmdGoState implements UCIEngine {
     @Override
     public void do_quit(ReqQuit cmdQuit) {
         uciTango.changeState(new EndState());
+    }
+
+
+    void goInfinite() {
+        uciTango
+                .getSession()
+                .goInfinite()
+                .thenApply(this::reply)
+                .exceptionally(e -> handleGoException("goInfinite", e));
+    }
+
+
+    void goDepth(int depth) {
+        uciTango.getSession()
+                .goDepth(depth)
+                .thenApply(this::reply)
+                .exceptionally(e -> handleGoException("goDepth", e));
+    }
+
+    void goTime(int timeOut) {
+        uciTango.getSession()
+                .goTime(timeOut)
+                .thenApply(this::reply)
+                .exceptionally(e -> handleGoException("goTime", e));
+    }
+
+    void goFast(int wTime, int bTime, int wInc, int bInc) {
+        uciTango.getSession()
+                .goFast(wTime, wInc, bTime, bInc)
+                .thenApply(this::reply)
+                .exceptionally(e -> handleGoException("goFast", e));
+    }
+
+    Void handleGoException(String goName, Throwable e) {
+        log.error("Error during {}", goName, e);
+        System.exit(-1);
+        return null;
+    }
+
+    Void reply(SearchResponse response) {
+        String selectedMoveStr = response.move().coordinateEncoding();
+
+        uciTango.reply(waitCmdPositionState, UCIResponse.bestMove(selectedMoveStr));
+
+        return null;
     }
 }

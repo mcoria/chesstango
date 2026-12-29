@@ -22,9 +22,7 @@ public interface TangoListener {
 
     /**
      * Invoked when the engine finishes a search.
-     *
-     * @param searchResponse the result of the completed search
      */
-    default void searchFinished(SearchResponse searchResponse) {
+    default void searchFinished() {
     }
 }

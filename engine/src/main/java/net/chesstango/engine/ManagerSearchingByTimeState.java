@@ -93,7 +93,7 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
     }
 
     @Override
-    public void searchFinished(SearchResponse searchResult) {
+    public void searchFinished() {
         // En caso que searchInfo() no fué llamado, y stopTask se encuentra esperando en stopSearchingImp()
         countDownLatch.countDown();
 
@@ -104,7 +104,7 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
 
         manager.setManagerState(manager.createReadyState());
 
-        tangoListener.searchFinished(searchResult);
+        tangoListener.searchFinished();
     }
 
     @Override

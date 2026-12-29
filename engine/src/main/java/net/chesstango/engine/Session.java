@@ -25,53 +25,31 @@ public class Session {
     private final List<SearchResponse> searchResults = new ArrayList<>();
 
     @Setter
-    private TangoListener tangoListener;
-
-    @Setter
     private List<String> moves;
 
     Session(Manager manager, FEN fen) {
         this.manager = manager;
         this.fen = fen;
-        this.manager.setTangoListener(new TangoListener() {
-            @Override
-            public void searchStarted() {
-                if (tangoListener != null) {
-                    tangoListener.searchStarted();
-                }
-            }
-
-            @Override
-            public void searchInfo(String searchByDepthResult) {
-                if (tangoListener != null) {
-                    tangoListener.searchInfo(searchByDepthResult);
-                }
-            }
-
-            @Override
-            public void searchFinished(SearchResponse searchMoveResult) {
-                if (tangoListener != null) {
-                    tangoListener.searchFinished(searchMoveResult);
-                }
-                searchResults.add(searchMoveResult);
-            }
-        });
     }
 
     public CompletableFuture<SearchResponse> goInfinite() {
-        return manager.searchInfinite(getGame());
+        return manager.searchInfinite(getGame())
+                .thenApply(this::addSearchResult);
     }
 
     public CompletableFuture<SearchResponse> goDepth(int depth) {
-        return manager.searchDepth(getGame(), depth);
+        return manager.searchDepth(getGame(), depth)
+                .thenApply(this::addSearchResult);
     }
 
     public CompletableFuture<SearchResponse> goTime(int timeOut) {
-        return manager.searchTime(getGame(), timeOut);
+        return manager.searchTime(getGame(), timeOut)
+                .thenApply(this::addSearchResult);
     }
 
     public CompletableFuture<SearchResponse> goFast(int wTime, int wInc, int bTime, int bInc) {
-        return manager.searchFast(getGame(), wTime, wInc, bTime, bInc);
+        return manager.searchFast(getGame(), wTime, wInc, bTime, bInc)
+                .thenApply(this::addSearchResult);
     }
 
     public void stopSearching() {
@@ -80,5 +58,14 @@ public class Session {
 
     private Game getGame() {
         return Game.from(fen, moves);
+    }
+
+    private SearchResponse addSearchResult(SearchResponse response) {
+        searchResults.add(response);
+        return response;
+    }
+
+    public void setTangoListener(TangoListener tangoListener) {
+        manager.setTangoListener(tangoListener);
     }
 }
