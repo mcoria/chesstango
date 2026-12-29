@@ -1,26 +1,16 @@
 package net.chesstango.engine;
 
 import lombok.extern.slf4j.Slf4j;
-import net.chesstango.board.Game;
-import net.chesstango.gardel.fen.FEN;
 
-import java.nio.file.Path;
-import java.util.Set;
-import java.util.concurrent.*;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author Mauricio Coria
  */
 @Slf4j
-class ManagerSearchingByTimeState implements ManagerState, TangoListener {
-    private final Manager manager;
-
-    private final Runnable stopFn;
-
-    private final CountDownLatch countDownLatch;
-
-    private final TangoListener tangoListener;
-
+class ManagerSearchingByTimeState extends ManagerSearchingState {
     private final ScheduledExecutorService timeOutExecutor;
 
     /**
@@ -30,66 +20,20 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
 
     private ScheduledFuture<?> stopTask;
 
-
     ManagerSearchingByTimeState(Manager manager,
                                 Runnable stopFn,
                                 TangoListener tangoListener,
                                 int timeOutMs,
                                 ScheduledExecutorService timeOutExecutor) {
-        this.manager = manager;
-        this.stopFn = stopFn;
+        super(manager, stopFn, tangoListener);
         this.timeOutExecutor = timeOutExecutor;
-        this.tangoListener = tangoListener;
         this.timeOut = timeOutMs;
-        this.countDownLatch = new CountDownLatch(1);
-    }
-
-
-    @Override
-    public CompletableFuture<SearchResponse> searchTimeOutImp(Game game, int timeOutMs) {
-        log.warn("Search is in progress");
-        return null;
-    }
-
-    @Override
-    public CompletableFuture<SearchResponse> searchDepthImp(Game game, int depth) {
-        log.warn("Search is in progress");
-        return null;
-    }
-
-    @Override
-    public void stopSearchingImp() {
-        log.debug("Stopping search");
-        try {
-            // Espera que al menos se complete un ciclo
-            // Aca se puede dar la interrupcion
-            countDownLatch.await();
-
-            stopFn.run();
-        } catch (InterruptedException e) {
-            // Si ocurre la excepcion quiere decir que terminó normalmente y el thread fué interrumpido, por lo tanto no es necesario triggerStopSearching()
-            log.warn("Stopping interrupted");
-        }
-    }
-
-    @Override
-    public Session newSessionImp(FEN fen) {
-        log.warn("Search is in progress");
-        return null;
     }
 
     @Override
     public void searchStarted() {
         stopTask = timeOutExecutor.schedule(this::stopSearchingImp, timeOut, TimeUnit.MILLISECONDS);
         tangoListener.searchStarted();
-    }
-
-    @Override
-    public void searchInfo(String searchInfo) {
-        // Este metodo no se llama cuando la busqueda se completa por book o tablebase
-        countDownLatch.countDown();
-
-        tangoListener.searchInfo(searchInfo);
     }
 
     @Override
@@ -105,20 +49,5 @@ class ManagerSearchingByTimeState implements ManagerState, TangoListener {
         manager.setManagerState(manager.createReadyState());
 
         tangoListener.searchFinished();
-    }
-
-    @Override
-    public void setPolyglotFile(Path polyglotFile) {
-        log.warn("Search is in progress");
-    }
-
-    @Override
-    public void setSyzygyPath(Set<Path> syzygyDirs) {
-        log.warn("Search is in progress");
-    }
-
-    @Override
-    public void setHashSize(int hashSizeMB) {
-        log.warn("Search is in progress");
     }
 }
