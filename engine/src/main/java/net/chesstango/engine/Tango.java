@@ -16,7 +16,7 @@ import static net.chesstango.search.alphabeta.Constants.DEFAULT_TT_STALE_AGE;
  * @author Mauricio Corial
  */
 @Slf4j
-public class Tango implements TangoOptions, AutoCloseable {
+public class Tango implements AutoCloseable {
     public static final Properties PROPERTIES = loadProperties();
     public static final String ENGINE_VERSION = PROPERTIES.getProperty("version");
     public static final String ENGINE_NAME = PROPERTIES.getProperty("engine_name");
@@ -55,17 +55,14 @@ public class Tango implements TangoOptions, AutoCloseable {
         return manager.newSession(fen);
     }
 
-    @Override
     public void setPolyglotFile(Path polyglotFile) {
         manager.setPolyglotFile(polyglotFile);
     }
 
-    @Override
     public void setSyzygyPath(Set<Path> syzygyDirs) {
         manager.setSyzygyPath(syzygyDirs);
     }
 
-    @Override
     public void setHashSize(int hashSizeMB) {
         manager.setHashSize(hashSizeMB);
     }

@@ -6,7 +6,7 @@ import java.util.Set;
 /**
  * @author Mauricio Corial
  */
-public interface TangoOptions {
+interface TangoOptions {
     void setPolyglotFile(Path polyglotFile);
 
     void setSyzygyPath(Set<Path> syzygyDirs);
